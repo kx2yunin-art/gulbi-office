@@ -1,6 +1,6 @@
 {
-  "version": 2,
-  "updatedAt": "2026-11-28T20:18:00+09:00",
+  "version": 3,
+  "updatedAt": "2026-11-29T07:50:00+09:00",
   "office": {
     "title": "굴비 비서실",
     "ownerLabel": "굴비 회장님"
@@ -57,6 +57,76 @@
       ]
     }
   },
+  "externalOffices": [
+    {
+      "id": "buoy",
+      "order": 1,
+      "emoji": "🛟",
+      "name": "부이 본부",
+      "org": "GULBI Holdings / Works",
+      "tag": "외부 비서실",
+      "status": "협업 중",
+      "active": true,
+      "sync": {
+        "name": "AI 협업 보드",
+        "state": "노션 연동 완료"
+      },
+      "members": [
+        {
+          "name": "콜리",
+          "role": "실장",
+          "emoji": "🥦",
+          "lead": true
+        },
+        {
+          "name": "애플",
+          "role": "팀원",
+          "emoji": "🍎",
+          "lead": false
+        },
+        {
+          "name": "쿠키",
+          "role": "팀원",
+          "emoji": "🍪",
+          "lead": false
+        }
+      ]
+    },
+    {
+      "id": "keyring",
+      "order": 2,
+      "emoji": "🔑",
+      "name": "키링 본부",
+      "org": "GULBI Holdings / Works",
+      "tag": "외부 비서실",
+      "status": "협업 중",
+      "active": true,
+      "sync": {
+        "name": "AI 협업 보드",
+        "state": "노션 연동 완료"
+      },
+      "members": [
+        {
+          "name": "모찌",
+          "role": "실장",
+          "emoji": "🍡",
+          "lead": true
+        },
+        {
+          "name": "뽁숭",
+          "role": "팀원",
+          "emoji": "🐹",
+          "lead": false
+        },
+        {
+          "name": "쿵떡",
+          "role": "팀원",
+          "emoji": "🍙",
+          "lead": false
+        }
+      ]
+    }
+  ],
   "rooms": {
     "hq": {
       "order": 1,

@@ -7,7 +7,7 @@
 <meta name="robots" content="noindex, nofollow" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-<title>굴비 비서실</title>
+<title>굴비 비서실 🎄</title>
 <style>
   :root{
     --cream:#f7edde; --card:#fffdf8;
@@ -433,14 +433,154 @@
   .livetask .em{font-size:15px;line-height:1.2;}
   .livetask b{display:block;font-size:12.5px;font-weight:800;}
   .livetask small{color:var(--ink-soft);font-size:10.5px;}
+
+  /* ===== 🎄 Christmas 2026 theme ===== */
+  :root{
+    --xmas-red:#a8332f; --xmas-red-2:#bd4a3f;
+    --xmas-green:#2f5d43; --xmas-green-2:#3d7355; --xmas-green-ink:#244634;
+    --xmas-gold:#c39a3f; --xmas-gold-2:#e2c77f; --xmas-gold-soft:#f6ead0;
+  }
+
+  /* 따뜻한 겨울 톤 + 은은한 그린·레드 기운 */
+  body{
+    background:
+      radial-gradient(880px 420px at 6% -6%, #e8f2ea 0%, rgba(232,242,234,0) 58%),
+      radial-gradient(760px 380px at 98% 0%, #fcece8 0%, rgba(252,236,232,0) 55%),
+      radial-gradient(1100px 520px at 50% -8%, #fff8ec 0%, rgba(255,248,236,0) 62%),
+      linear-gradient(180deg,#f9f1e4 0%, #f4e9d8 55%, #efe2cf 100%);
+  }
+
+  /* 눈송이 캔버스 (클릭은 그대로 통과) */
+  #snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:60;display:block;}
+
+  /* 시즌 배너 */
+  .xmasbar{
+    display:flex;align-items:center;gap:8px;margin:1px 0 11px;padding:8px 12px;border-radius:14px;
+    background:linear-gradient(100deg,#2b5540 0%,#3d7355 52%,#2b5540 100%);
+    border:1px solid #244634;color:#f7f2e3;position:relative;overflow:hidden;
+    box-shadow:0 4px 12px rgba(36,70,52,.20), inset 0 1px 0 rgba(255,255,255,.14);
+  }
+  .xmasbar:before{
+    content:"";position:absolute;inset:0;pointer-events:none;
+    background:radial-gradient(120px 60px at 8% 120%, rgba(226,199,127,.35), rgba(226,199,127,0) 70%),
+               radial-gradient(140px 70px at 96% -20%, rgba(189,74,63,.35), rgba(189,74,63,0) 70%);
+  }
+  .xmasbar .x-em{font-size:14px;line-height:1;position:relative;}
+  .xmasbar b{font-size:11.5px;font-weight:800;letter-spacing:.02em;position:relative;white-space:nowrap;}
+  .xmasbar .x-line{flex:1;height:1px;background:linear-gradient(90deg,rgba(255,255,255,0),rgba(226,199,127,.8),rgba(255,255,255,0));position:relative;}
+  .xmasbar .x-d{
+    font-size:10px;font-weight:800;color:#f7e6b4;background:rgba(255,255,255,.10);
+    border:1px solid rgba(247,230,180,.5);border-radius:999px;padding:2px 8px;white-space:nowrap;
+    font-variant-numeric:tabular-nums;position:relative;
+  }
+  .xmasbar .x-d.today{color:#fff;background:rgba(189,74,63,.85);border-color:#e8b9ad;}
+
+  /* 헤더: 리스 장식 · 트리 포인트 */
+  .avatar{
+    background:radial-gradient(circle at 32% 26%,#fffdf7,#eef6ee 64%,#dbe9dc);
+    border:1px solid #cfe0d0;
+    box-shadow:0 3px 10px rgba(47,93,67,.16), inset 0 0 0 2px #fffdf7, 0 0 0 2px #ecdfbe;
+  }
+  .hd h1{display:flex;align-items:center;gap:5px;}
+  .hd h1 .tree{font-size:15px;line-height:1;filter:drop-shadow(0 1px 1px rgba(47,93,67,.18));}
+  .hd .badge{border-color:#e6dcc2;box-shadow:0 1px 0 #fff inset, 0 0 0 2px rgba(195,154,63,.12);}
+
+  /* 히어로 카드: 홀리데이 배지 · 트리 워터마크 */
+  .hero{border-color:#e6dfc9;background:linear-gradient(158deg,#fffaf0 0%,#fdf3e3 48%,#f4ead4 100%);}
+  .hero:before{
+    content:"🎄";position:absolute;right:11px;top:6px;font-size:22px;line-height:1;
+    opacity:.42;transform:rotate(6deg);filter:saturate(.9);pointer-events:none;
+  }
+  .hero-badge{color:#2f5d43;border-color:#d5e1d2;background:#fffdf7d9;}
+
+  /* 섹션 제목: 레드 → 골드 → 그린 마커 */
+  .sec h2{display:flex;align-items:center;gap:6px;}
+  .sec h2:before{
+    content:"";flex:0 0 auto;width:3px;height:12px;border-radius:2px;
+    background:linear-gradient(180deg,var(--xmas-red) 0%,var(--xmas-gold) 48%,var(--xmas-green) 100%);
+    box-shadow:0 0 0 1px rgba(195,154,63,.12);
+  }
+
+  /* 카드 상단 골드 헤어라인 */
+  .stat,.roomrow,.staff,.task,.memo,.order-card,.xoffice{
+    background-image:linear-gradient(90deg,
+      rgba(195,154,63,0) 0%, rgba(195,154,63,.48) 20%, rgba(195,154,63,.62) 50%,
+      rgba(195,154,63,.48) 80%, rgba(195,154,63,0) 100%);
+    background-repeat:no-repeat;background-size:100% 2px;background-position:top center;
+  }
+
+  /* 스위치·주요 버튼: 포레스트 그린 + 골드 테두리 / 홀리데이 레드 */
+  .tab.active{
+    background:linear-gradient(180deg,var(--xmas-green-2),var(--xmas-green));
+    border-color:var(--xmas-green-ink);
+    box-shadow:0 4px 12px rgba(36,70,52,.26), inset 0 0 0 1px rgba(226,199,127,.42);
+  }
+  .whochip.on{
+    background:linear-gradient(180deg,var(--xmas-green-2),var(--xmas-green));border-color:var(--xmas-green-ink);
+    box-shadow:0 3px 9px rgba(36,70,52,.24), inset 0 0 0 1px rgba(226,199,127,.4);
+  }
+  .whochip.on em{color:#e8f1e4;}
+  .sendbtn{
+    background:linear-gradient(180deg,var(--xmas-red-2),#8d2a26);
+    box-shadow:0 5px 14px rgba(141,42,38,.26), inset 0 0 0 1px rgba(226,199,127,.4);
+  }
+  .lockbtn{
+    background:linear-gradient(180deg,var(--xmas-green-2),var(--xmas-green));
+    box-shadow:0 5px 14px rgba(36,70,52,.24), inset 0 0 0 1px rgba(226,199,127,.4);
+  }
+  .addbtn{
+    background:linear-gradient(180deg,var(--xmas-green-2),var(--xmas-green));
+    box-shadow:0 4px 10px rgba(36,70,52,.22), inset 0 0 0 1px rgba(226,199,127,.38);
+  }
+  .livebar:before{background:linear-gradient(180deg,var(--xmas-red),var(--xmas-gold) 52%,var(--xmas-green));}
+  .pin.sel{
+    background:linear-gradient(180deg,var(--xmas-green-2),var(--xmas-green));border-color:var(--xmas-green-ink);
+    box-shadow:0 3px 10px rgba(36,70,52,.3), inset 0 0 0 1px rgba(226,199,127,.45);
+  }
+  .pin{border-color:rgba(216,196,158,.95);}
+
+  /* 외부 비서실 카드 */
+  .xoffice{
+    background-color:var(--card);border:1px solid #e7dfc8;border-radius:18px;padding:12px 12px 11px;
+    box-shadow:var(--shadow);margin-bottom:9px;
+  }
+  .xo-top{display:flex;align-items:center;gap:10px;}
+  .xo-ic{
+    width:40px;height:40px;border-radius:13px;display:grid;place-items:center;font-size:20px;flex:0 0 auto;
+    background:linear-gradient(160deg,#fffdf7,#eef5ee);border:1px solid #d9e5d7;
+    box-shadow:inset 0 1px 0 #fff;
+  }
+  .xo-tx{flex:1;min-width:0;}
+  .xo-tx b{display:block;font-size:13px;font-weight:800;letter-spacing:-.02em;}
+  .xo-tx small{display:block;font-size:10.3px;color:var(--muted);margin-top:1px;}
+  .xo-sync{
+    font-size:9.6px;font-weight:800;color:#2f6b45;background:#eaf4ec;border:1px solid #cfe3d3;
+    border-radius:999px;padding:3px 8px;white-space:nowrap;flex:0 0 auto;
+  }
+  .xo-mem{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px;}
+  .xo-mem li{
+    display:inline-flex;align-items:center;gap:5px;font-size:11px;color:var(--ink);
+    background:#fbf6ec;border:1px solid #eee2cc;border-radius:999px;padding:4px 9px 4px 7px;
+  }
+  .xo-mem li .em{font-size:12.5px;line-height:1;}
+  .xo-mem li b{font-size:11.2px;font-weight:800;}
+  .xo-mem li em{font-style:normal;font-size:9.6px;font-weight:700;color:var(--muted);}
+  .xo-mem li.lead{background:linear-gradient(180deg,#fff8e3,#f7e7bf);border-color:#e2c77f;}
+  .xo-mem li.lead em{color:#8a6b1f;font-weight:800;}
+  .xo-foot{margin:9px 0 0;font-size:10.3px;color:var(--ink-soft);}
+  .xo-foot b{color:var(--xmas-green);}
+
+  /* 시즌 푸터 */
+  footer .xmasline{display:block;margin-top:4px;font-size:10px;letter-spacing:.18em;color:#bcae94;}
 </style>
 </head>
 <body class="motion">
+<canvas id="snow" aria-hidden="true"></canvas>
 <div class="app">
   <header class="hd">
     <div class="avatar" aria-hidden="true">🐟</div>
     <div>
-      <h1>굴비 비서실</h1>
+      <h1>굴비 비서실 <span class="tree" aria-hidden="true">🎄</span></h1>
       <p class="sub"><span class="dot"></span>굴비 회장님 전용</p>
     </div>
     <div class="badge" id="clockBadge" title="실시간 시계">
@@ -448,6 +588,14 @@
       <span class="bd-day" id="clockDay">11/27 (금)</span>
     </div>
   </header>
+
+  <div class="xmasbar" aria-label="크리스마스 카운트다운">
+    <span class="x-em" aria-hidden="true">🎄</span>
+    <b>메리 크리스마스</b>
+    <span class="x-line" aria-hidden="true"></span>
+    <span class="x-d" id="xmasCount">D-26</span>
+    <span class="x-em" aria-hidden="true">🎁</span>
+  </div>
 
   <nav class="tabs" role="tablist" aria-label="비서실 메뉴">
     <button class="tab active" role="tab" aria-selected="true" data-tab="map"><span class="em">🗺️</span>오피스 맵</button>
@@ -472,7 +620,7 @@
       <div class="hero">
         <span class="hero-badge">🐟 굴비 비서실 본부</span>
         <h2>회장님, 보리 실장과 팀원들이<br>대기 중이에요</h2>
-        <p>보리 실장 아래 쫄따구 1·2호가 있어요. 방을 눌러 보세요.</p>
+        <p>보리 실장 아래 쫄따구 1·2호, 그리고 부이·키링 외부 2본부가 노션 보드로 함께해요. 방을 눌러 보세요.</p>
       </div>
 
       <div class="chips">
@@ -497,8 +645,8 @@
     <section class="pane" id="pane-staff" role="tabpanel" aria-label="비서현황">
       <div class="hero">
         <span class="hero-badge">🧑‍💼 근무 현황</span>
-        <h2>회장님, 비서실은 3명 체제로 돌아가요</h2>
-        <p>보리 실장이 총괄하고, 쫄따구 1·2호가 데스크를 맡아요.</p>
+        <h2>회장님, 피클 본부 3명 + 외부 2본부가<br>함께 움직여요</h2>
+        <p>보리 실장이 총괄하고, 부이·키링 본부는 노션 협업 보드로 이어져 있어요.</p>
       </div>
       <div class="stats">
         <div class="stat"><b id="statTasks">7</b><span>예약 작업</span></div>
@@ -508,8 +656,12 @@
       <div class="org" id="org"></div>
       <div class="sec"><h2>비서 명단</h2><span id="staffCount">3명</span></div>
       <div id="staffList"></div>
+
+      <div class="sec"><h2>🏢 외부 비서실</h2><span id="externalCount">2본부</span></div>
+      <div id="externalList"></div>
+
       <div class="note">
-        <b>이 화면은 현황판이에요.</b> 실제로 일은 보리가 하고, 망고·체리는 비서실 놀이 설정으로 붙인 이름이에요. 화면의 숫자와 일정은 지금 이 순간을 기준으로 1초마다 다시 계산돼요.
+        <b>이 화면은 현황판이에요.</b> 실제로 일은 보리가 하고, 망고·체리는 비서실 놀이 설정으로 붙인 이름이에요. 외부 비서실(부이·키링)은 노션 <b>AI 협업 보드</b>로 함께 일하는 이웃 비서실이고, 화면의 숫자와 일정은 지금 이 순간을 기준으로 1초마다 다시 계산돼요.
       </div>
     </section>
 
@@ -572,7 +724,9 @@
     </section>
   </main>
 
-  <footer>보리 · 굴비 회장님 전용 비서실<br>실시간 현황판 · <span id="footStamp">—</span></footer>
+  <footer>보리 · 굴비 회장님 전용 비서실 🎄<br>실시간 현황판 · <span id="footStamp">—</span>
+    <span class="xmasline" aria-hidden="true">✦ 🎁 ✦ 🔔 ✦</span>
+  </footer>
 </div>
 
 <div class="backdrop" id="backdrop"></div>
@@ -650,6 +804,7 @@
   function tasksOf(){ return (DATA && Array.isArray(DATA.tasks)) ? DATA.tasks : []; }
   function completedOf(){ return (DATA && Array.isArray(DATA.completed)) ? DATA.completed : []; }
   function liveOf(){ return (DATA && Array.isArray(DATA.liveTasks)) ? DATA.liveTasks : []; }
+  function externalOf(){ return asList(DATA && DATA.externalOffices); }
 
   function resultTime(v){
     if (!v) return "";
@@ -973,13 +1128,51 @@
     }
 
     var scount = $("#staffCount");
-    if (scount) scount.textContent = staff.length + "명";
+    if (scount){
+      var ext = externalOf();
+      var extMembers = 0;
+      ext.forEach(function(o){ if (Array.isArray(o.members)) extMembers += o.members.length; });
+      scount.textContent = staff.length + "명" + (ext.length ? " · 외부 " + extMembers + "명" : "");
+    }
 
     var chip = $("#chipStaff");
     if (chip){
       var bosses = staff.filter(function(s){ return s.boss; }).length;
       chip.textContent = "👑 실장 " + bosses + " · 쫄따구 " + Math.max(0, staff.length - bosses);
     }
+  }
+
+  /* ---------- render: 외부 비서실 (부이·키링) ---------- */
+  /* 이름 · 본부 · 직책 · 연동 상태만 표시 (전화번호 등 개인정보는 내리지 않음) */
+  function renderExternal(){
+    var box = $("#externalList");
+    var list = externalOf();
+    var chip = $("#chipExternal");
+    if (chip) chip.textContent = list.length ? "🏢 외부 " + list.length + "본부" : "🏢 외부 비서실";
+    if (!box) return;
+    if (!list.length){
+      box.innerHTML = '<div class="empty">외부 비서실 정보를 불러오는 중이에요.</div>';
+      return;
+    }
+    box.innerHTML = list.map(function(o){
+      var mem = Array.isArray(o.members) ? o.members : [];
+      var syncState = (o.sync && o.sync.state) ? o.sync.state : (o.status || "연동 확인 중");
+      return '<div class="xoffice">' +
+        '<div class="xo-top">' +
+          '<span class="xo-ic">' + esc(o.emoji || "🏢") + '</span>' +
+          '<div class="xo-tx"><b>' + esc(o.name) + '</b><small>' + esc(o.org || "") + '</small></div>' +
+          '<span class="xo-sync">' + (o.active === false ? "○ " : "● ") + esc(syncState) + '</span>' +
+        '</div>' +
+        '<ul class="xo-mem">' + mem.map(function(m){
+          return '<li' + (m.lead ? ' class="lead"' : '') + '>' +
+            '<span class="em" aria-hidden="true">' + esc(m.emoji || "•") + '</span>' +
+            '<b>' + esc(m.name) + '</b><em>' + esc(m.role || "") + '</em></li>';
+        }).join("") + '</ul>' +
+        '<p class="xo-foot">🤝 노션 <b>' + esc((o.sync && o.sync.name) || "AI 협업 보드") + '</b> 연동 완료 · 같은 보드에서 함께 일해요.</p>' +
+      '</div>';
+    }).join("");
+    var c = $("#externalCount");
+    if (c) c.textContent = list.length + "본부";
   }
 
   /* ---------- render: tasks ---------- */
@@ -1063,6 +1256,7 @@
   function renderAll(){
     renderRooms();
     renderStaff();
+    renderExternal();
     renderTasks();
     if (openKey && DATA && !roomsOf().some(function(r){ return r.id === openKey; })) closeSheet();
     renderSheet();
@@ -1291,8 +1485,24 @@
     clockTime: $("#clockTime"), clockDay: $("#clockDay"), footStamp: $("#footStamp"),
     lbCd: $("#lbCd"), lbEm: $("#lbEm"), lbTitle: $("#lbTitle"), lbSub: $("#lbSub"),
     livebar: $("#livebar"), statTasks: $("#statTasks"), statToday: $("#statToday"),
-    statNext: $("#statNext"), statNextSub: $("#statNextSub")
+    statNext: $("#statNext"), statNextSub: $("#statNextSub"), xmas: $("#xmasCount")
   };
+
+  /* 크리스마스 카운트다운 (12/25 지나면 내년 크리스마스로) */
+  function updateXmas(now){
+    if (!$c.xmas) return;
+    var day = startOfDay(now);
+    var x = new Date(day.getFullYear(), 11, 25);
+    if (day > x) x = new Date(day.getFullYear() + 1, 11, 25);
+    var isToday = day.getFullYear() === x.getFullYear() && day.getMonth() === 11 && day.getDate() === 25;
+    if (isToday){
+      setText($c.xmas, "오늘 · 크리스마스");
+      if ($c.xmas.className !== "x-d today") $c.xmas.className = "x-d today";
+      return;
+    }
+    setText($c.xmas, "D-" + Math.round((x - day) / 86400000));
+    if ($c.xmas.className !== "x-d") $c.xmas.className = "x-d";
+  }
 
   function paintCd(el, ms){
     if (!el) return;
@@ -1311,6 +1521,7 @@
     setText($c.clockTime, hhmmss(now));
     setText($c.clockDay, (now.getMonth()+1) + "/" + pad2(now.getDate()) + " (" + WEEK_KO[now.getDay()] + ")");
     setText($c.footStamp, mdhm(now) + ":" + pad2(now.getSeconds()));
+    updateXmas(now);
     updateSyncLine();
 
     if (!DATA) return;
@@ -1397,7 +1608,7 @@
     lastSync = new Date();
     syncError = null;
     var sig;
-    try{ sig = JSON.stringify([json.updatedAt, json.staff, json.rooms, json.tasks, json.completed, json.taskResults, json.liveTasks]); }
+    try{ sig = JSON.stringify([json.updatedAt, json.staff, json.externalOffices, json.rooms, json.tasks, json.completed, json.taskResults, json.liveTasks]); }
     catch(e){ sig = String(Math.random()); }
     if (sig !== signature){
       signature = sig;
@@ -1449,6 +1660,75 @@
     var hint = $("#memoHint");
     if (hint) hint.textContent = "지금은 파일 미리보기라 저장이 잠겨 있어요. Safari나 Chrome으로 열면 메모가 기기에 남아요.";
   }
+
+  /* ---------- 🎄 눈송이 ---------- */
+  (function snowfall(){
+    var cv = document.getElementById("snow");
+    if (!cv || !cv.getContext) return;
+    var ctx = cv.getContext("2d");
+    var reduce = window.matchMedia ? window.matchMedia("(prefers-reduced-motion: reduce)").matches : false;
+    var W = 0, H = 0, dpr = Math.min(window.devicePixelRatio || 1, 2);
+    var flakes = [];
+
+    function makeFlake(init){
+      return {
+        x: Math.random() * W,
+        y: init ? Math.random() * H : -8 - Math.random() * 24,
+        r: 0.7 + Math.random() * 1.6,
+        vy: 0.22 + Math.random() * 0.5,
+        sway: 0.12 + Math.random() * 0.42,
+        ph: Math.random() * Math.PI * 2,
+        o: 0.26 + Math.random() * 0.42
+      };
+    }
+
+    function resize(){
+      W = window.innerWidth; H = window.innerHeight;
+      cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+      cv.style.width = W + "px"; cv.style.height = H + "px";
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      var n = Math.max(22, Math.min(60, Math.round(W / 14)));
+      flakes = [];
+      for (var i = 0; i < n; i++) flakes.push(makeFlake(i % 3 === 0));
+    }
+
+    function paint(){
+      ctx.clearRect(0, 0, W, H);
+      ctx.fillStyle = "#fff";
+      for (var i = 0; i < flakes.length; i++){
+        var f = flakes[i];
+        ctx.beginPath();
+        ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+        ctx.globalAlpha = f.o;
+        ctx.fill();
+      }
+      ctx.globalAlpha = 1;
+    }
+
+    var last = 0;
+    function frame(ts){
+      if (!last) last = ts;
+      var dt = Math.min(48, ts - last); last = ts;
+      /* '✨ 움직임 OFF'면 눈도 그 자리에 멈춤 */
+      if (document.body.classList.contains("motion")){
+        for (var i = 0; i < flakes.length; i++){
+          var f = flakes[i];
+          f.y += f.vy * dt * 0.055;
+          f.ph += dt * 0.0007;
+          f.x += Math.sin(f.ph) * f.sway * dt * 0.05;
+          if (f.y > H + 8 || f.x < -12 || f.x > W + 12) flakes[i] = makeFlake(false);
+        }
+        paint();
+      }
+      requestAnimationFrame(frame);
+    }
+
+    resize();
+    window.addEventListener("resize", resize);
+    if (reduce) paint();
+    else requestAnimationFrame(frame);
+    document.addEventListener("visibilitychange", function(){ last = 0; });
+  })();
 })();
 </script>
 </body>
