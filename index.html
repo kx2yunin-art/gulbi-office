@@ -870,7 +870,7 @@
     openKey = key;
     lastFocus = document.activeElement;
     renderSheet();
-    $$(".pin").forEach(function(p){ p.classList.toggle("sel", p.getAttribute("data-room") === key); });
+    $$(".pin").forEach(function(p){ p.classList.toggle("sel", !!key && p.getAttribute("data-room") === key); });
     sheet.classList.add("open");
     backdrop.classList.add("show");
     document.body.style.overflow = "hidden";
@@ -1001,7 +1001,7 @@
             '<span class="em">' + esc(r.emoji) + '</span>' + esc(r.pin || r.name) + '</button>';
         }).join(""));
       }
-      $$(".pin", map).forEach(function(p){ p.classList.toggle("sel", p.getAttribute("data-room") === openKey); });
+      $$(".pin", map).forEach(function(p){ p.classList.toggle("sel", !!openKey && p.getAttribute("data-room") === openKey); });
 
       /* 보리·망고·체리 머리 위 말풍선 */
       renderBubbles(true);
