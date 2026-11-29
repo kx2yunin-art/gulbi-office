@@ -79,7 +79,7 @@ def emblem(cx, cy, R):
         f'stroke-width="1.05" stroke-linejoin="round"/><circle cx="100" cy="67" r="1.5" fill="{GOLD}"/></g>'
     )
     return (
-        f'<g transform="translate({cx - 100 * s:.2f},{cy - 100 * s:.2f}) scale({s:.4f})">'
+        f'<g transform="translate({cx - 100 * s:.2f},{cy - 100 * s:.2f}) scale({s:.4f})" aria-hidden="true">'
         f'<circle cx="100" cy="100" r="96.5" fill="none" stroke="{GOLD}" stroke-width="1.5" opacity="0.95"/>'
         f'<circle cx="100" cy="100" r="90" fill="none" stroke="{GOLD}" stroke-width="0.7" opacity="0.55"/>'
         f'<circle cx="100" cy="100" r="84.5" fill="none" stroke="{GOLD}" stroke-width="0.35" opacity="0.30"/>'
