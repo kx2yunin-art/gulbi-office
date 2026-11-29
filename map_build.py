@@ -169,6 +169,12 @@ for i in range(8):
 add(f'<path d="M 470,452 L 800,452 L 880,760 L 380,760 Z" fill="#FFF3DC" opacity="0.13" filter="url(#fBlur)"/>')
 add('</g>')
 
+# 벽 패널 몰딩 (클래식 헤리티지 벽면)
+for gx0, gx1 in ((116, 386), (714, 984)):
+    add(f'<rect x="{gx0}" y="150" width="{gx1-gx0}" height="258" fill="#FFFFFF" opacity="0.16" rx="3"/>')
+    add(f'<rect x="{gx0}" y="{150}" width="{gx1-gx0}" height="258" rx="3" fill="none" stroke="{GOLD_D}" stroke-width="1" opacity="0.22"/>')
+    add(f'<rect x="{gx0+7}" y="{157}" width="{gx1-gx0-14}" height="244" rx="2" fill="none" stroke="{GOLD_D}" stroke-width="0.7" opacity="0.14"/>')
+
 # ---------------------------------------------------------------- 브랜드 마크 액자
 add('<g id="brandframe">')
 px, py, pw, ph = 434, 156, 244, 222
@@ -270,8 +276,8 @@ def wreath(cx, cy, r=52):
     add('</g>')
 
 
-wreath(272, 258, 50)
-wreath(828, 258, 50)
+wreath(251, 268, 58)
+wreath(849, 268, 58)
 
 # ---------------------------------------------------------------- 헬퍼
 def shadow(cx, cy, rx, ry, op=0.16):
