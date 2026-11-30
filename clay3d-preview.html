@@ -287,6 +287,7 @@ textarea{resize:vertical}
 /* ---------- 9시 쪽 · 굴비 회장실 대기실 ---------- */
 .pin.luxe{font-family:inherit;cursor:pointer;background:linear-gradient(180deg,#1d2c4d,#0e1830);
   color:#f7e7bf;border:1px solid #d4af37;font-weight:800;letter-spacing:.02em;
+  font-size:calc(9.6px / var(--k));padding:.42em .72em .42em .5em;
   box-shadow:0 8px 20px rgba(0,0,0,.45),0 0 0 3px rgba(212,175,55,.16),inset 0 1px 0 rgba(255,235,190,.25)}
 .pin.luxe:after{background:linear-gradient(#e6c874,#8a6d1f);width:2px}
 .pin.luxe:hover{box-shadow:0 12px 26px rgba(0,0,0,.5),0 0 0 5px rgba(212,175,55,.26)}
@@ -296,38 +297,40 @@ textarea{resize:vertical}
   50%{box-shadow:0 10px 26px rgba(0,0,0,.5),0 0 0 7px rgba(212,175,55,.3)}
 }
 .waitroom{position:absolute;left:0;top:0;width:1586px;height:992px;pointer-events:none;z-index:2}
-.wr-glow{position:absolute;left:112px;top:346px;width:360px;height:204px;border-radius:50%;
-  background:radial-gradient(circle at 50% 45%,rgba(255,206,128,.36),rgba(255,196,110,.13) 55%,transparent 72%)}
-.wr-spill{position:absolute;left:148px;top:384px;width:104px;height:38px;border-radius:50%;
-  background:radial-gradient(ellipse at 50% 30%,rgba(255,218,150,.6),transparent 72%)}
-.wr-rug{position:absolute;left:210px;top:428px;width:198px;height:84px;border-radius:50%;transform:rotate(-7deg);
-  background:radial-gradient(ellipse at 45% 35%,#f2e7cf,#dcc9a5 72%,#c7b088);
-  box-shadow:inset 0 0 16px rgba(120,90,50,.2),0 7px 13px rgba(60,40,10,.2)}
-.wr-sofa{position:absolute;left:328px;top:430px;width:106px;height:46px;border-radius:13px;transform:rotate(-7deg);
-  background:linear-gradient(180deg,#f0e4c9,#d8c39a);
-  box-shadow:0 6px 11px rgba(50,35,10,.3),inset 0 -4px 7px rgba(120,90,50,.22),inset 0 2px 0 rgba(255,255,255,.5)}
-.wr-sofa:before{content:"";position:absolute;left:5px;right:5px;top:4px;height:13px;border-radius:6px;
-  background:linear-gradient(180deg,#e4d3b0,#c9b087);box-shadow:inset 0 1px 0 rgba(255,255,255,.55)}
-.wr-sofa:after{content:"";position:absolute;left:9px;right:9px;top:18px;height:17px;border-radius:7px;
-  background:repeating-linear-gradient(90deg,#efe2c4 0 40px,#e2d0ac 40px 44px);
-  box-shadow:inset 0 -2px 4px rgba(120,90,50,.18)}
-.wr-table{position:absolute;left:264px;top:452px;width:58px;height:30px;border-radius:50%;
-  background:radial-gradient(ellipse at 40% 35%,#b07a44,#7a4d26 82%);box-shadow:0 5px 9px rgba(40,25,5,.38)}
-.wr-table:after{content:"";position:absolute;left:8px;top:6px;width:11px;height:8px;border-radius:3px;
+.wr-glow{position:absolute;left:126px;top:340px;width:336px;height:190px;border-radius:50%;
+  background:radial-gradient(circle at 50% 45%,rgba(255,206,128,.34),rgba(255,196,110,.12) 55%,transparent 72%)}
+.wr-spill{position:absolute;left:150px;top:366px;width:74px;height:24px;border-radius:50%;
+  background:radial-gradient(ellipse at 50% 20%,rgba(255,222,158,.62),transparent 74%)}
+.wr-rug{position:absolute;left:250px;top:408px;width:158px;height:76px;border-radius:50%;transform:rotate(-6deg);
+  background:radial-gradient(ellipse at 45% 35%,#e8d9b8,#d3bd93 72%,#bda375);
+  box-shadow:inset 0 0 16px rgba(110,80,40,.24),0 7px 13px rgba(60,40,10,.22)}
+.wr-sofa{position:absolute;left:298px;top:388px;width:104px;height:36px;border-radius:9px;transform:rotate(-2deg);
+  background:linear-gradient(180deg,#b06b52,#8b4d3a);
+  box-shadow:0 6px 11px rgba(50,25,10,.34),inset 0 -4px 7px rgba(60,20,10,.28),inset 0 1px 0 rgba(255,225,200,.45)}
+.wr-sofa:before{content:"";position:absolute;left:4px;right:4px;top:3px;height:10px;border-radius:5px;
+  background:linear-gradient(180deg,#c68469,#a15b44);box-shadow:inset 0 1px 0 rgba(255,235,215,.55)}
+.wr-sofa:after{content:"";position:absolute;left:7px;right:7px;top:14px;height:14px;border-radius:6px;
+  background:repeating-linear-gradient(90deg,#f0e0c2 0 40px,#dcc8a4 40px 43px);
+  box-shadow:inset 0 -2px 4px rgba(110,70,40,.2)}
+.wr-table{position:absolute;left:264px;top:430px;width:48px;height:26px;border-radius:50%;
+  background:radial-gradient(ellipse at 40% 35%,#b07a44,#754a24 82%);box-shadow:0 5px 9px rgba(40,25,5,.4)}
+.wr-table:after{content:"";position:absolute;left:7px;top:5px;width:10px;height:7px;border-radius:3px;
   background:linear-gradient(#fff8e8,#e8d8b8);box-shadow:0 1px 2px rgba(0,0,0,.25)}
-.wr-plant{position:absolute;left:236px;top:396px;width:28px;height:32px;border-radius:50% 50% 44% 44%;
-  background:radial-gradient(circle at 46% 34%,#82ac6e,#3f6b45 78%);box-shadow:0 3px 6px rgba(20,40,20,.35)}
-.wr-plant:after{content:"";position:absolute;left:7px;bottom:-6px;width:15px;height:8px;border-radius:3px 3px 5px 5px;
+.wr-plant{position:absolute;left:204px;top:446px;width:26px;height:30px;border-radius:50% 50% 44% 44%;
+  background:radial-gradient(circle at 46% 34%,#84ae70,#3d6743 78%);box-shadow:0 3px 6px rgba(20,40,20,.38)}
+.wr-plant:after{content:"";position:absolute;left:6px;bottom:-6px;width:14px;height:8px;border-radius:3px 3px 5px 5px;
   background:linear-gradient(#c08a55,#8d5c2f)}
-.wr-door{pointer-events:auto;cursor:pointer;position:absolute;left:158px;top:328px;width:58px;height:62px;
-  transform:skewY(5deg);transform-origin:50% 100%;border:2px solid #d4af37;border-radius:5px 5px 2px 2px;padding:0;
-  background:linear-gradient(100deg,#7d4c25,#a2692f 42%,#6a3d1c);
+.wr-door{pointer-events:auto;cursor:pointer;position:absolute;left:162px;top:318px;width:54px;height:56px;
+  transform:skewY(4deg);transform-origin:50% 100%;border:2px solid #c9a34a;border-radius:5px 5px 1px 1px;padding:0;
+  background:
+    repeating-linear-gradient(90deg,rgba(255,235,190,.07) 0 6px,rgba(0,0,0,.06) 6px 7px),
+    linear-gradient(100deg,#7d4c25,#a2692f 42%,#6a3d1c);
   box-shadow:0 7px 13px rgba(0,0,0,.4),inset 0 0 0 1px rgba(255,225,170,.22);transition:filter .2s}
-.wr-door:after{content:"";position:absolute;right:6px;top:50%;width:5px;height:5px;border-radius:50%;
+.wr-door:after{content:"";position:absolute;right:4px;top:52%;width:4px;height:4px;border-radius:50%;
   background:#f3d98e;box-shadow:0 0 5px rgba(255,220,140,.9)}
-.wr-door:hover{filter:brightness(1.12)}
-.wr-door b{position:absolute;left:50%;top:7px;transform:translateX(-50%);font-size:7px;letter-spacing:.4px;
-  font-weight:800;color:#f0d79a;background:#13203a;border:1px solid #c9a34a;border-radius:3px;padding:1px 4px;white-space:nowrap}
+.wr-door:hover{filter:brightness(1.14)}
+.wr-door b{position:absolute;left:50%;top:5px;transform:translateX(-50%);font-size:6.5px;letter-spacing:.3px;
+  font-weight:800;color:#f0d79a;background:#13203a;border:1px solid #c9a34a;border-radius:3px;padding:1px 3px;white-space:nowrap}
 
 /* ---------- 굴비 회장실 뷰 ---------- */
 .officeview{position:fixed;inset:0;z-index:200;display:none;color:#2c231c;
@@ -337,6 +340,16 @@ textarea{resize:vertical}
 .officeview .ov-scroll{position:relative;height:100%;overflow-y:auto;overflow-x:hidden;
   padding:12px 14px 34px;-webkit-overflow-scrolling:touch}
 .ov-wrap{max-width:720px;margin:0 auto}
+.ov-main{display:block}
+.ov-col{min-width:0}
+@media (min-width:861px){
+  .ov-wrap{max-width:1060px}
+  .ov-main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,500px);gap:16px;align-items:start}
+  .ov-diorama{margin-top:0}
+  .ov-brand{padding:16px 17px}
+  .ov-brand h2{font-size:21px}
+  .ov-emblem{width:124px}
+}
 .ov-doors{position:absolute;inset:0;z-index:9;pointer-events:none;display:none;background:#0d1730}
 .officeview.door .ov-doors{display:block}
 .ovd{position:absolute;top:0;bottom:0;width:50.4%;
@@ -431,7 +444,7 @@ textarea{resize:vertical}
 .org-boss .ob-em{font-size:16px}
 .org-boss b{letter-spacing:-.2px}
 .org-boss .ob-r{margin-left:auto;font-size:9px;letter-spacing:1.3px;color:#d9c08a}
-.org-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+.org-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px;align-items:start}
 .org-hq{background:#fffdf7;border:1px solid #ecdfca;border-radius:15px;padding:10px;min-width:0}
 .org-hq h4{margin:0 0 2px;font-size:11.5px;display:flex;align-items:center;gap:5px}
 .org-hq .hq-n{font-size:9px;color:#a08a62;margin-bottom:6px}
@@ -439,8 +452,8 @@ textarea{resize:vertical}
 .org-m .let{width:20px;height:20px;border-radius:7px;display:grid;place-items:center;font-size:10px;
   font-weight:900;color:#fff;flex:none;text-shadow:0 1px 1px rgba(0,0,0,.35)}
 .org-m .mb{display:block;min-width:0;flex:1}
-.org-m .mn{display:block;font-size:11.5px;font-weight:800;letter-spacing:-.2px}
-.org-m .mr{display:block;font-size:9px;color:#9a8768;margin-top:1px}
+.org-m .mn{display:block;font-size:11.5px;font-weight:800;letter-spacing:-.2px;line-height:1.3}
+.org-m .mr{display:block;font-size:9px;color:#9a8768;margin-top:2px;line-height:1.25}
 .org-m .brand{font-size:7.5px;font-weight:800;letter-spacing:.3px;border-radius:5px;padding:2px 4px;flex:none}
 .org-m .brand.b1{background:#14213d;color:#e8cf94;border:1px solid #d4af37}
 .org-m .brand.b2{background:#eef2f8;color:#5a6b8c;border:1px solid #dce2ea}
@@ -669,7 +682,7 @@ footer .xmasline{display:block;letter-spacing:6px;margin-top:4px;color:#c9a34a;o
             <span class="wr-plant"></span>
             <button type="button" class="wr-door" id="waitDoor" aria-label="굴비 회장실 문 열기"><b>회장실</b></button>
           </div>
-          <button type="button" class="pin luxe glow" id="pinChairman" style="left:14.2%;top:47.5%;z-index:1290"
+          <button type="button" class="pin luxe glow" id="pinChairman" style="left:18%;top:41.5%;z-index:1290"
             aria-label="굴비 회장실 입장 — 누르면 회장실로 들어갑니다"><span class="pe">🚪</span>굴비 회장실 입장</button>
 
           <div id="chars"></div>
@@ -798,6 +811,8 @@ footer .xmasline{display:block;letter-spacing:6px;margin-top:4px;color:#c9a34a;o
         <button type="button" class="ov-orgbtn" id="orgOpen">🏢 현재 조직도</button>
       </div>
 
+      <div class="ov-main">
+      <div class="ov-col">
       <div class="ov-brand">
         <div class="ov-emblem" aria-label="GULBI 1안 클래식 헤리티지 엠블럼">
           <svg viewBox="0 0 240 150" role="img">
@@ -852,14 +867,16 @@ footer .xmasline{display:block;letter-spacing:6px;margin-top:4px;color:#c9a34a;o
         </button>
       </div>
 
+      </div>
+      <div class="ov-col r">
       <div class="ov-diorama">
         <div class="ovd-head"><span>CHAIRMAN'S OFFICE · 4 PARTS</span><span class="r">핀을 눌러 이동</span></div>
         <div class="ovd-frame" id="ovFrame">
           <img class="ovd-img" src="assets/clay3d/chairman-office.jpg" alt="굴비 회장님 3D 클레이 회장실 디오라마 — 원목 책상 앞 의자에 앉은 회장님, 벽면 GULBI 1안 엠블럼, 크리스마스 트리와 가랜드" />
           <button type="button" class="ovpin" data-part="notion" style="left:26%;top:41%"><span class="pi">🪙</span>비서실정리함</button>
           <button type="button" class="ovpin" data-part="sched" style="left:37%;top:68%"><span class="pi">📅</span>일정·알림</button>
-          <button type="button" class="ovpin" data-part="drive" style="left:70%;top:76%"><span class="pi">📁</span>비서실전용함</button>
-          <button type="button" class="ovpin" data-part="order" style="left:56%;top:33%"><span class="pi">📋</span>비서실 지시</button>
+          <button type="button" class="ovpin" data-part="drive" style="left:71%;top:86%"><span class="pi">📁</span>비서실전용함</button>
+          <button type="button" class="ovpin" data-part="order" style="left:75%;top:38%"><span class="pi">📋</span>비서실 지시</button>
         </div>
         <p class="ovd-cap">9시 쪽 대기실에서 문을 열고 들어오면 이 방이에요. 회장님 자리는 늘 켜 두었습니다.</p>
       </div>
@@ -873,6 +890,8 @@ footer .xmasline{display:block;letter-spacing:6px;margin-top:4px;color:#c9a34a;o
         </div>
       </div>
 
+      </div>
+      </div>
       <div class="ov-foot">보리 · 굴비 회장실 · GULBI CLASSIC HERITAGE</div>
     </div>
   </div>
