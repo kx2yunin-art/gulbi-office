@@ -641,6 +641,8 @@ footer .xmasline{display:block;letter-spacing:6px;margin-top:4px;color:#c9a34a;o
 .bgm-vol input::-moz-range-progress{height:4px;border-radius:2px;background:#1d2c4d}
 .bgm-vol input::-webkit-slider-thumb{-webkit-appearance:none;width:10px;height:10px;margin-top:-3px;border-radius:50%;background:#1d2c4d;border:1.5px solid #d4af37}
 .bgm-vol input::-moz-range-thumb{width:9px;height:9px;border-radius:50%;background:#1d2c4d;border:1.5px solid #d4af37}
+.bgm-iosnote{margin:-4px 13px 8px;font-size:8.5px;line-height:1.35;color:#a08b6b}
+.bgm-iosnote[hidden]{display:none}
 .bgm-tracks{display:flex;flex-direction:column;gap:4px;margin:0 13px 2px}
 .bgm-row{display:flex;align-items:center;gap:7px;width:100%;text-align:left;font:inherit;padding:6px 9px;
   border-radius:10px;border:1px solid #e8dcc6;background:#fffdf8;color:#3a2f24;cursor:pointer;transition:.14s}
@@ -958,6 +960,7 @@ footer .xmasline{display:block;letter-spacing:6px;margin-top:4px;color:#c9a34a;o
         <button type="button" class="bgm-cbtn" id="bgmNext" aria-label="다음 곡" title="다음 곡">⏭</button>
         <div class="bgm-vol"><span aria-hidden="true">🔈</span><input type="range" id="bgmVol" min="0" max="100" step="1" value="70" aria-label="볼륨" title="아이폰은 기기 옆면 볼륨 버튼으로 조절돼요" style="--v:70%"></div>
       </div>
+      <div class="bgm-iosnote" id="bgmIosNote" hidden>🎚️ 아이폰은 옆면 볼륨 버튼으로 소리를 조절해요</div>
       <div class="bgm-tracks" id="bgmTracks" role="group" aria-label="연주곡 선택"></div>
       <div class="bgm-playsrc">퍼블릭 도메인 음원 · 연주 미 공군 밴드(USAF Band) · Wikimedia Commons</div>
     </div>
@@ -2516,6 +2519,9 @@ footer .xmasline{display:block;letter-spacing:6px;margin-top:4px;color:#c9a34a;o
     if (isFinite(bgmSavedVol)) bgmVolVal = Math.max(0, Math.min(100, bgmSavedVol));
     if (bgmAudio) bgmAudio.volume = bgmVolVal / 100;
     if (bgmVol){ bgmVol.value = bgmVolVal; bgmVol.style.setProperty("--v", bgmVolVal + "%"); }
+    var bgmIosNote = $("#bgmIosNote");
+    if (bgmIosNote && (/iPhone|iPad|iPod/.test(navigator.userAgent) ||
+        (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1))) bgmIosNote.hidden = false;
     var bgmSavedMode = bgmRead("gulbi.bgm.mode");
     bgmMode = (bgmSavedMode === "spotify") ? "spotify" : "play";
 
