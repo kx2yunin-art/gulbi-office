@@ -589,6 +589,69 @@ footer .xmasline{display:block;letter-spacing:6px;margin-top:4px;color:#c9a34a;o
 .bgmchan:hover{border-color:#cbb287}
 .bgmchan.on{background:linear-gradient(160deg,#1d2c4d,#0e1830);color:#f7e7bf;border-color:#d4af37;
   box-shadow:0 6px 14px rgba(20,30,50,.28)}
+/* 모드 탭 */
+.bgm-tabs{display:flex;gap:5px;padding:0 13px 9px}
+.bgmtab{flex:1 1 0;min-width:0;font:inherit;font-size:10.5px;font-weight:800;letter-spacing:-.2px;
+  padding:8px 4px;border-radius:10px;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  background:#f3e7d2;border:1px solid #e2d3b8;color:#7c6a55;transition:.16s}
+.bgmtab:hover{border-color:#cbb287;color:#5f5142}
+.bgmtab.on{background:linear-gradient(160deg,#1d2c4d,#0e1830);color:#f7e7bf;border-color:#d4af37;
+  box-shadow:0 6px 14px rgba(20,30,50,.26)}
+.bgm-mode{display:flex;flex-direction:column;flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain}
+.bgm-mode[hidden]{display:none}
+/* 바로 재생 모드 */
+.bgm-tipbar{display:flex;gap:5px;align-items:flex-start;margin:0 13px 8px;padding:6px 8px;border-radius:9px;
+  font-size:9.5px;line-height:1.4;color:#7c6a55;background:#f7eedb;border:1px dashed #e0cda9}
+.bgm-nowbox{display:flex;align-items:center;gap:8px;margin:0 13px;padding:8px 10px;border-radius:12px;
+  background:linear-gradient(160deg,#20305a,#101c34);color:#f7e7bf;box-shadow:inset 0 1px 0 rgba(255,255,255,.09)}
+.bgm-nowbox .nb{min-width:0}
+.bgm-nowbox .tname{display:block;font-size:12.5px;font-weight:800;letter-spacing:-.3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bgm-nowbox .tmeta{display:block;font-size:9px;color:#c2b284;margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bgm-eq{display:inline-flex;align-items:flex-end;gap:2px;height:14px;margin-left:auto;flex:none}
+.bgm-eq i{width:2.5px;height:4px;border-radius:2px;background:#7fd7a3;animation:bgmEq .9s ease-in-out infinite}
+.bgm-eq i:nth-child(2){animation-delay:.18s}
+.bgm-eq i:nth-child(3){animation-delay:.36s}
+.bgm-eq i:nth-child(4){animation-delay:.54s}
+.bgm-eq.paused i{animation:none;height:3px;background:#8b7a5e}
+@keyframes bgmEq{0%,100%{height:3px}50%{height:13px}}
+.bgm-seek,.bgm-vol input{-webkit-appearance:none;appearance:none;background:transparent;width:100%;cursor:pointer;height:18px;margin:0}
+.bgm-seek{margin:5px 0 0;padding:0 13px;box-sizing:border-box}
+.bgm-seek::-webkit-slider-runnable-track{height:5px;border-radius:3px;
+  background:linear-gradient(90deg,#d4af37 0%,#d4af37 var(--p,0%),#e7dbc2 var(--p,0%),#e7dbc2 100%)}
+.bgm-seek::-moz-range-track{height:5px;border-radius:3px;background:#e7dbc2}
+.bgm-seek::-moz-range-progress{height:5px;border-radius:3px;background:#d4af37}
+.bgm-seek::-webkit-slider-thumb{-webkit-appearance:none;width:12px;height:12px;margin-top:-3.5px;border-radius:50%;
+  background:#1d2c4d;border:2px solid #d4af37;box-shadow:0 1px 4px rgba(0,0,0,.32)}
+.bgm-seek::-moz-range-thumb{width:10px;height:10px;border-radius:50%;background:#1d2c4d;border:2px solid #d4af37}
+.bgm-time{display:flex;justify-content:space-between;padding:0 15px;margin-top:-1px;
+  font-size:9px;color:#8a7a63;font-variant-numeric:tabular-nums}
+.bgm-ctrl{display:flex;align-items:center;gap:6px;margin:7px 13px 9px}
+.bgm-cbtn{flex:none;width:32px;height:32px;border-radius:11px;border:1px solid #e2d3b8;background:#fffdf8;color:#3a2f24;
+  font:inherit;font-size:12px;line-height:1;cursor:pointer;display:grid;place-items:center;transition:.15s}
+.bgm-cbtn:hover{background:#f7eedb;border-color:#cbb287}
+.bgm-cbtn.main{width:42px;height:42px;border-radius:14px;font-size:15px;border-color:#d4af37;
+  background:linear-gradient(160deg,#20305a,#101c34);color:#f7e7bf;box-shadow:0 8px 18px rgba(20,30,50,.28)}
+.bgm-cbtn.main:hover{background:linear-gradient(160deg,#26386a,#121f3a)}
+.bgm-vol{display:flex;align-items:center;gap:5px;margin-left:auto;flex:none;font-size:10px;color:#8a7a63}
+.bgm-vol input{width:62px}
+.bgm-vol input::-webkit-slider-runnable-track{height:4px;border-radius:2px;
+  background:linear-gradient(90deg,#1d2c4d 0%,#1d2c4d var(--v,70%),#e0d3b9 var(--v,70%),#e0d3b9 100%)}
+.bgm-vol input::-moz-range-track{height:4px;border-radius:2px;background:#e0d3b9}
+.bgm-vol input::-moz-range-progress{height:4px;border-radius:2px;background:#1d2c4d}
+.bgm-vol input::-webkit-slider-thumb{-webkit-appearance:none;width:10px;height:10px;margin-top:-3px;border-radius:50%;background:#1d2c4d;border:1.5px solid #d4af37}
+.bgm-vol input::-moz-range-thumb{width:9px;height:9px;border-radius:50%;background:#1d2c4d;border:1.5px solid #d4af37}
+.bgm-tracks{display:flex;flex-direction:column;gap:4px;margin:0 13px 2px}
+.bgm-row{display:flex;align-items:center;gap:7px;width:100%;text-align:left;font:inherit;padding:6px 9px;
+  border-radius:10px;border:1px solid #e8dcc6;background:#fffdf8;color:#3a2f24;cursor:pointer;transition:.14s}
+.bgm-row:hover{background:#f7eedb;border-color:#cbb287}
+.bgm-row.on{background:linear-gradient(160deg,#f6ebd2,#f0e0bf);border-color:#d9c39a}
+.bgm-row .rno{flex:none;width:16px;font-size:9px;font-weight:800;color:#a89372;text-align:center}
+.bgm-row.on .rno{color:#8a6d1f}
+.bgm-row .rnm{display:block;font-size:11px;font-weight:800;letter-spacing:-.2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bgm-row .rmt{display:block;font-size:8.5px;color:#8a7a63;margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bgm-row .rdt{margin-left:auto;flex:none;font-size:9px;color:#8a7a63;font-variant-numeric:tabular-nums}
+.bgmrowtxt{min-width:0;flex:1 1 auto}
+.bgm-playsrc{margin:6px 13px 0;font-size:8.5px;color:#a08b6b;line-height:1.35}
 .bgmframe{flex:none;height:232px;margin:0 10px;border-radius:14px;overflow:hidden;background:#121212;border:1px solid #0b0b0b}
 .bgmframe iframe{display:block;width:100%;height:100%;border:0}
 .bgm-foot{display:flex;align-items:center;gap:8px;padding:9px 13px 12px;font-size:10px;color:#8a7a63;line-height:1.4}
@@ -609,6 +672,7 @@ footer .xmasline{display:block;letter-spacing:6px;margin-top:4px;color:#c9a34a;o
 @media (max-width:640px){
   .bgmpanel{right:8px;left:8px;bottom:8px;width:auto;border-radius:18px;max-height:calc(100% - 16px)}
   .bgmframe{height:232px}
+  .bgm-vol input{width:52px}
   .bgmdock{right:10px;bottom:10px}
   .bgmpill{font-size:10.5px;padding:8px 11px}
 }
@@ -764,7 +828,7 @@ footer .xmasline{display:block;letter-spacing:6px;margin-top:4px;color:#c9a34a;o
 
       <div class="sec"><h2>구역 · 자리</h2><span>7곳</span></div>
       <div id="zoneList" class="zonelist"></div>
-      <p class="note">캐릭터를 누르면 그 요원의 3D 클레이 카드가 열려요. 캐릭터들은 데스크·회의실·라운지·자료실·현관 사이를 걸어 다니고, 수다 모드가 켜져 있으면 서로 대화를 주고받아요. 🪙 비서실정리함은 노션, 📁 비서실전용함은 구글 드라이브로 바로 열립니다. <b>9시 쪽 대기실</b>의 🚪 문을 누르면 굴비 회장실로 들어가요. 라운지 트리 옆 <b>🎵 BGM</b>을 누르면 크리스마스 재즈·캐롤이 흘러나와요.</p>
+      <p class="note">캐릭터를 누르면 그 요원의 3D 클레이 카드가 열려요. 캐릭터들은 데스크·회의실·라운지·자료실·현관 사이를 걸어 다니고, 수다 모드가 켜져 있으면 서로 대화를 주고받아요. 🪙 비서실정리함은 노션, 📁 비서실전용함은 구글 드라이브로 바로 열립니다. <b>9시 쪽 대기실</b>의 🚪 문을 누르면 굴비 회장실로 들어가요. 라운지 트리 옆 <b>🎵 BGM</b>을 누르면 크리스마스 재즈·캐롤이 흘러나와요. <b>🎧 바로 재생 (전곡)</b>을 고르면 30초 제한 없이 전곡이 이어집니다.</p>
     </section>
 
     <!-- ============ 비서현황 ============ -->
@@ -869,19 +933,53 @@ footer .xmasline{display:block;letter-spacing:6px;margin-top:4px;color:#c9a34a;o
       </div>
       <button type="button" class="bgm-x" id="bgmClose" aria-label="BGM 패널 닫기">✕</button>
     </div>
-    <div class="bgm-chans" id="bgmChans" role="group" aria-label="BGM 채널 선택"></div>
-    <div class="bgmframe" id="bgmFrame"></div>
-    <div class="bgm-foot">
-      <span id="bgmNow">크리스마스 재즈 · Spotify</span>
-      <a id="bgmOpenLink" href="https://open.spotify.com/playlist/37i9dQZF1DX5D4gDh3HAsM" target="_blank" rel="noopener">Spotify에서 열기 ↗</a>
+    <div class="bgm-tabs" role="tablist" aria-label="BGM 방식 선택">
+      <button type="button" class="bgmtab on" id="bgmTabPlay" role="tab" aria-selected="true" aria-controls="bgmModePlay">🎧 바로 재생 (전곡)</button>
+      <button type="button" class="bgmtab" id="bgmTabSpot" role="tab" aria-selected="false" aria-controls="bgmModeSpot">💚 스포티파이</button>
     </div>
+
+    <!-- ── 모드 1 : 바로 재생(전곡) ── -->
+    <div class="bgm-mode" id="bgmModePlay" role="tabpanel" aria-labelledby="bgmTabPlay">
+      <div class="bgm-tipbar"><span aria-hidden="true">🎧</span><span>저작권 없는 연주 음원(퍼블릭 도메인)이라 30초 제한 없이 전곡이 이어져요.</span></div>
+      <div class="bgm-nowbox" id="bgmNowBox">
+        <span class="bt-ico2" aria-hidden="true" style="flex:none;width:28px;height:28px;border-radius:9px;display:grid;place-items:center;font-size:13px;background:rgba(255,255,255,.09)">🎵</span>
+        <div class="nb">
+          <b class="tname" id="bgmTrackName">Jingle Bells</b>
+          <span class="tmeta" id="bgmTrackMeta">미 공군 밴드 · 퍼블릭 도메인</span>
+        </div>
+        <span class="bgm-eq paused" id="bgmEq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+      </div>
+      <input type="range" class="bgm-seek" id="bgmSeek" min="0" max="1000" step="1" value="0" aria-label="재생 위치" style="--p:0%">
+      <div class="bgm-time"><span id="bgmCur">0:00</span><span id="bgmDur" data-len="">0:00</span></div>
+      <div class="bgm-ctrl">
+        <button type="button" class="bgm-cbtn" id="bgmPrev" aria-label="이전 곡" title="이전 곡">⏮</button>
+        <button type="button" class="bgm-cbtn main" id="bgmPlayBtn" aria-label="재생" title="재생">▶</button>
+        <button type="button" class="bgm-cbtn" id="bgmNext" aria-label="다음 곡" title="다음 곡">⏭</button>
+        <div class="bgm-vol"><span aria-hidden="true">🔈</span><input type="range" id="bgmVol" min="0" max="100" step="1" value="70" aria-label="볼륨" title="아이폰은 기기 옆면 볼륨 버튼으로 조절돼요" style="--v:70%"></div>
+      </div>
+      <div class="bgm-tracks" id="bgmTracks" role="group" aria-label="연주곡 선택"></div>
+      <div class="bgm-playsrc">연주 · 미 공군 밴드(USAF Band) · Composition public domain · Wikimedia Commons</div>
+    </div>
+
+    <!-- ── 모드 2 : 스포티파이 ── -->
+    <div class="bgm-mode" id="bgmModeSpot" role="tabpanel" aria-labelledby="bgmTabSpot" hidden>
+      <p class="bgm-tipbar"><span aria-hidden="true">💚</span><span>모바일 브라우저에선 30초 미리듣기로 나올 수 있어요 · 전곡은 <b>🎧 바로 재생</b> 또는 <b>Spotify에서 열기</b></span></p>
+      <div class="bgm-chans" id="bgmChans" role="group" aria-label="BGM 채널 선택"></div>
+      <div class="bgmframe" id="bgmFrame"></div>
+      <div class="bgm-foot">
+        <span id="bgmNow">크리스마스 재즈 · Spotify</span>
+        <a id="bgmOpenLink" href="https://open.spotify.com/playlist/37i9dQZF1DX5D4gDh3HAsM" target="_blank" rel="noopener">Spotify에서 열기 ↗</a>
+      </div>
+    </div>
+    <audio id="bgmAudio" preload="none" playsinline></audio>
   </section>
 </div>
 <div class="bgmdock" id="bgmDock">
   <button type="button" class="bgmpill" id="bgmPill" aria-label="BGM 다시 열기">
-    <span aria-hidden="true">🎵</span><b id="bgmPillName">크리스마스 재즈</b><span class="pdot" aria-hidden="true"></span>
+    <span aria-hidden="true" id="bgmPillIco">🎵</span><b id="bgmPillName">크리스마스 재즈</b><span class="pdot" aria-hidden="true"></span>
   </button>
-  <button type="button" class="bgmpillstop" id="bgmStopBtn" aria-label="BGM 끄기">✕</button>
+  <button type="button" class="bgmpillstop" id="bgmDockPlay" aria-label="일시정지" title="일시정지" style="display:none">⏸</button>
+  <button type="button" class="bgmpillstop" id="bgmStopBtn" aria-label="BGM 끄기" title="BGM 끄기">✕</button>
 </div>
 
 <!-- ============ 굴비 회장실 ============ -->
@@ -2146,14 +2244,37 @@ footer .xmasline{display:block;letter-spacing:6px;margin-top:4px;color:#c9a34a;o
     {key:"carol", chip:"🎄 크리스마스 캐롤", name:"크리스마스 캐롤", id:"37i9dQZF1DX6R7QUWePReA"},
     {key:"cozy",  chip:"☕ 코지 피아노",     name:"코지 피아노",     id:"37i9dQZF1DXbPHTEEyQ6Hv"}
   ];
+  /* 🎧 저작권 없는(퍼블릭 도메인) 연주 음원 — assets/bgm/ 에 함께 커밋되어 GitHub Pages에서 바로 흐른다 */
+  var BGM_TRACKS = [
+    {key:"jingle", name:"Jingle Bells",     meta:"미 공군악대 · 스윙 재즈 편곡",          src:"assets/bgm/jingle-bells.mp3",    len:"2:13"},
+    {key:"silent", name:"Silent Night",     meta:"미 공군악대 콘서트 밴드 · 고요한 연주",  src:"assets/bgm/silent-night.mp3",    len:"2:42"},
+    {key:"tree",   name:"Oh Christmas Tree", meta:"미 공군악대 Raptor · 경쾌한 재즈",      src:"assets/bgm/o-christmas-tree.mp3", len:"2:50"}
+  ];
   var bgmWrap = $("#bgmWrap"), bgmPanel = $("#bgmPanel"), bgmFrame = $("#bgmFrame"),
       bgmDock = $("#bgmDock"), bgmPill = $("#bgmPill"), bgmPillName = $("#bgmPillName"),
       bgmBtn = $("#bgmBtn"), bgmOpenLink = $("#bgmOpenLink"), bgmNow = $("#bgmNow");
   var bgmIdx = 0, bgmLoaded = false;
 
+  var bgmAudio = $("#bgmAudio"),
+      bgmTabPlay = $("#bgmTabPlay"), bgmTabSpot = $("#bgmTabSpot"),
+      bgmModePlay = $("#bgmModePlay"), bgmModeSpot = $("#bgmModeSpot"),
+      bgmNowBox = $("#bgmNowBox"), bgmEq = $("#bgmEq"),
+      bgmTrackName = $("#bgmTrackName"), bgmTrackMeta = $("#bgmTrackMeta"),
+      bgmSeek = $("#bgmSeek"), bgmCur = $("#bgmCur"), bgmDur = $("#bgmDur"),
+      bgmPlayBtn = $("#bgmPlayBtn"), bgmPrev = $("#bgmPrev"), bgmNext = $("#bgmNext"),
+      bgmVol = $("#bgmVol"), bgmTracks = $("#bgmTracks"),
+      bgmDockPlay = $("#bgmDockPlay"), bgmPillIco = $("#bgmPillIco"), bgmStopBtn = $("#bgmStopBtn");
+  var bgmMode = "play", bgmTrk = 0, bgmVolVal = 70, bgmSeeking = false;
+
   function bgmRead(k){ try { return localStorage.getItem(k); } catch(e){ return null; } }
   function bgmWrite(k, v){ try { localStorage.setItem(k, v); } catch(e){} }
+  function bgmFmt(t){
+    if (!isFinite(t) || t < 0) t = 0;
+    var m = Math.floor(t / 60), sec = Math.floor(t % 60);
+    return m + ":" + (sec < 10 ? "0" : "") + sec;
+  }
 
+  /* ---------- 스포티파이 채널 ---------- */
   function bgmRenderChips(){
     var box = $("#bgmChans");
     if (!box) return;
@@ -2170,8 +2291,8 @@ footer .xmasline{display:block;letter-spacing:6px;margin-top:4px;color:#c9a34a;o
     var c = BGM_LIST[bgmIdx] || BGM_LIST[0];
     if (bgmOpenLink) bgmOpenLink.href = "https://open.spotify.com/playlist/" + c.id;
     if (bgmNow) bgmNow.textContent = c.name + " · Spotify";
-    if (bgmPillName) bgmPillName.textContent = c.name;
     bgmRenderChips();
+    bgmSyncPill();
   }
 
   function bgmMount(){
@@ -2197,13 +2318,149 @@ footer .xmasline{display:block;letter-spacing:6px;margin-top:4px;color:#c9a34a;o
     }
   }
 
+  /* ---------- 🎧 바로 재생(전곡) ---------- */
+  function bgmAudioSrc(){ return bgmAudio ? bgmAudio.getAttribute("src") : null; }
+  function bgmIsPlaying(){
+    return !!bgmAudio && !!bgmAudioSrc() && !bgmAudio.paused && !bgmAudio.ended;
+  }
+
+  function bgmRenderTracks(){
+    if (!bgmTracks) return;
+    bgmTracks.innerHTML = BGM_TRACKS.map(function(t, i){
+      return '<button type="button" class="bgm-row' + (i === bgmTrk ? " on" : "") + '" data-trk="' + i +
+        '" aria-pressed="' + (i === bgmTrk ? "true" : "false") + '">' +
+        '<span class="rno">' + (i === bgmTrk ? "▶" : (i + 1)) + '</span>' +
+        '<span class="bgmrowtxt"><b class="rnm">' + t.name + '</b><span class="rmt">' + t.meta + '</span></span>' +
+        '<span class="rdt">' + (i === bgmTrk && bgmAudio && isFinite(bgmAudio.duration) && bgmAudio.duration
+            ? bgmFmt(bgmAudio.duration) : t.len) + '</span>' +
+        '</button>';
+    }).join("");
+    $$(".bgm-row", bgmTracks).forEach(function(b){
+      b.addEventListener("click", function(){ bgmPickTrack(parseInt(b.getAttribute("data-trk"), 10)); });
+    });
+  }
+
+  function bgmPaintTrackHead(){
+    var t = BGM_TRACKS[bgmTrk] || BGM_TRACKS[0];
+    if (bgmTrackName) bgmTrackName.textContent = t.name;
+    if (bgmTrackMeta) bgmTrackMeta.textContent = t.meta;
+  }
+
+  function bgmPaintSeek(){
+    if (!bgmAudio) return;
+    var d = bgmAudio.duration, c = bgmAudio.currentTime || 0;
+    if (!isFinite(d) || d <= 0){ d = 0; c = 0; }
+    var pct = d ? (c / d) * 100 : 0;
+    if (bgmSeek && !bgmSeeking){
+      bgmSeek.value = Math.round(pct * 10);
+      bgmSeek.style.setProperty("--p", pct.toFixed(2) + "%");
+    }
+    if (bgmCur) bgmCur.textContent = bgmFmt(c);
+    if (bgmDur) bgmDur.textContent = d ? bgmFmt(d) : ((BGM_TRACKS[bgmTrk] || {}).len || "0:00");
+  }
+
+  function bgmSyncPill(){
+    if (!bgmPillName) return;
+    if (bgmAudioSrc()){
+      if (bgmPillIco) bgmPillIco.textContent = "🎵";
+      bgmPillName.textContent = (BGM_TRACKS[bgmTrk] || {}).name + (bgmIsPlaying() ? "" : " · 일시정지");
+    } else {
+      var c = BGM_LIST[bgmIdx] || BGM_LIST[0];
+      if (bgmPillIco) bgmPillIco.textContent = "🎧";
+      bgmPillName.textContent = c.name;
+    }
+  }
+
+  function bgmPaintState(){
+    var playing = bgmIsPlaying();
+    if (bgmPlayBtn){
+      bgmPlayBtn.textContent = playing ? "⏸" : "▶";
+      bgmPlayBtn.setAttribute("aria-label", playing ? "일시정지" : "재생");
+      bgmPlayBtn.title = playing ? "일시정지" : "재생";
+    }
+    if (bgmEq) bgmEq.classList.toggle("paused", !playing);
+    if (bgmDockPlay){
+      bgmDockPlay.style.display = bgmAudioSrc() ? "" : "none";
+      bgmDockPlay.textContent = playing ? "⏸" : "▶";
+      bgmDockPlay.setAttribute("aria-label", playing ? "일시정지" : "재생");
+      bgmDockPlay.title = playing ? "일시정지" : "재생";
+    }
+    var dot = bgmPill && bgmPill.querySelector(".pdot");
+    if (dot) dot.style.opacity = playing ? "1" : ".4";
+    bgmSyncPill();
+  }
+
+  function bgmLoadTrack(i, play){
+    if (!bgmAudio) return;
+    bgmTrk = ((i % BGM_TRACKS.length) + BGM_TRACKS.length) % BGM_TRACKS.length;
+    bgmWrite("gulbi.bgm.track", BGM_TRACKS[bgmTrk].key);
+    var t = BGM_TRACKS[bgmTrk];
+    if (bgmAudioSrc() !== t.src){
+      bgmAudio.setAttribute("src", t.src);
+      try { bgmAudio.load(); } catch(e){}
+    }
+    bgmPaintTrackHead();
+    bgmRenderTracks();
+    bgmPaintSeek();
+    bgmPaintState();
+    if (play) bgmTryPlay();
+  }
+
+  function bgmTryPlay(){
+    if (!bgmAudio) return;
+    if (!bgmAudioSrc()){ bgmLoadTrack(bgmTrk, true); return; }
+    var p = bgmAudio.play();
+    if (p && p.catch) p.catch(function(){ bgmPaintState(); });
+  }
+
+  function bgmPlayPause(){
+    if (!bgmAudio) return;
+    if (bgmAudio.paused || bgmAudio.ended){
+      if (!bgmAudioSrc()) bgmLoadTrack(bgmTrk, true);
+      else { if (bgmAudio.ended) bgmAudio.currentTime = 0; bgmTryPlay(); }
+    } else {
+      bgmAudio.pause();
+    }
+  }
+
+  function bgmPickTrack(i){
+    if (i === bgmTrk && bgmAudioSrc()){
+      bgmPlayPause();
+      return;
+    }
+    bgmLoadTrack(i, true);
+  }
+
+  /* ---------- 모드 / 패널 ---------- */
+  function bgmSetMode(m){
+    bgmMode = (m === "spotify") ? "spotify" : "play";
+    bgmWrite("gulbi.bgm.mode", bgmMode);
+    var play = bgmMode === "play";
+    if (bgmTabPlay){
+      bgmTabPlay.classList.toggle("on", play);
+      bgmTabPlay.setAttribute("aria-selected", play ? "true" : "false");
+    }
+    if (bgmTabSpot){
+      bgmTabSpot.classList.toggle("on", !play);
+      bgmTabSpot.setAttribute("aria-selected", play ? "false" : "true");
+    }
+    if (bgmModePlay) bgmModePlay.hidden = !play;
+    if (bgmModeSpot) bgmModeSpot.hidden = play;
+    if (!play){
+      if (bgmAudio && !bgmAudio.paused) bgmAudio.pause();
+      bgmMount();
+    }
+    bgmPaintState();
+  }
+
   function bgmShow(){
     if (!bgmWrap) return;
-    bgmMount();
+    if (bgmMode === "spotify") bgmMount();
     bgmWrap.classList.add("on");
     bgmPanel.setAttribute("aria-hidden", "false");
     if (bgmBtn) bgmBtn.setAttribute("aria-pressed", "true");
     if (bgmDock) bgmDock.classList.remove("on");
+    bgmPaintState();
   }
 
   function bgmHide(){
@@ -2211,7 +2468,9 @@ footer .xmasline{display:block;letter-spacing:6px;margin-top:4px;color:#c9a34a;o
     bgmWrap.classList.remove("on");
     bgmPanel.setAttribute("aria-hidden", "true");
     if (bgmBtn) bgmBtn.setAttribute("aria-pressed", "false");
-    if (bgmLoaded && bgmDock) bgmDock.classList.add("on");   /* 음악은 계속 흐르고, 아래 알약으로 돌아온다 */
+    /* 패널을 닫아도 <audio>는 계속 흐르고, 아래 알약으로 돌아온다 */
+    if (bgmDock && (bgmAudioSrc() || bgmLoaded)) bgmDock.classList.add("on");
+    bgmPaintState();
   }
 
   function bgmToggle(){
@@ -2219,10 +2478,17 @@ footer .xmasline{display:block;letter-spacing:6px;margin-top:4px;color:#c9a34a;o
   }
 
   function bgmStop(){
+    if (bgmAudio){
+      try { bgmAudio.pause(); } catch(e){}
+      bgmAudio.removeAttribute("src");
+      try { bgmAudio.load(); } catch(e){}
+    }
     if (bgmFrame) bgmFrame.innerHTML = "";
     bgmLoaded = false;
     if (bgmDock) bgmDock.classList.remove("on");
     if (bgmBtn) bgmBtn.setAttribute("aria-pressed", "false");
+    bgmPaintSeek();
+    bgmPaintState();
     if (bgmBtn) bgmBtn.focus({ preventScroll:true });
   }
 
@@ -2231,19 +2497,96 @@ footer .xmasline{display:block;letter-spacing:6px;margin-top:4px;color:#c9a34a;o
     for (var bgmI = 0; bgmI < BGM_LIST.length; bgmI++){
       if (BGM_LIST[bgmI].key === bgmSaved) bgmIdx = bgmI;
     }
+    var bgmSavedTrk = bgmRead("gulbi.bgm.track");
+    for (var bgmJ = 0; bgmJ < BGM_TRACKS.length; bgmJ++){
+      if (BGM_TRACKS[bgmJ].key === bgmSavedTrk) bgmTrk = bgmJ;
+    }
+    var bgmSavedVol = parseInt(bgmRead("gulbi.bgm.vol"), 10);
+    if (isFinite(bgmSavedVol)) bgmVolVal = Math.max(0, Math.min(100, bgmSavedVol));
+    if (bgmAudio) bgmAudio.volume = bgmVolVal / 100;
+    if (bgmVol){ bgmVol.value = bgmVolVal; bgmVol.style.setProperty("--v", bgmVolVal + "%"); }
+    var bgmSavedMode = bgmRead("gulbi.bgm.mode");
+    bgmMode = (bgmSavedMode === "spotify") ? "spotify" : "play";
+
     bgmPaint();
+    bgmPaintTrackHead();
+    bgmRenderTracks();
+    bgmPaintSeek();
+    bgmSetMode(bgmMode);
+    bgmPaintState();
+
     if (bgmBtn) bgmBtn.addEventListener("click", bgmToggle);
     var bgmPin = $("#pinBgm");
     if (bgmPin) bgmPin.addEventListener("click", function(e){ e.preventDefault(); e.stopPropagation(); bgmToggle(); });
     var bgmX = $("#bgmClose"); if (bgmX) bgmX.addEventListener("click", bgmHide);
     var bgmBd = $("#bgmBd"); if (bgmBd) bgmBd.addEventListener("click", bgmHide);
     if (bgmPill) bgmPill.addEventListener("click", bgmShow);
-    var bgmStopBtn = $("#bgmStopBtn");
     if (bgmStopBtn) bgmStopBtn.addEventListener("click", function(e){ e.stopPropagation(); bgmStop(); });
+    if (bgmDockPlay) bgmDockPlay.addEventListener("click", function(e){ e.stopPropagation(); bgmPlayPause(); });
+    if (bgmTabPlay) bgmTabPlay.addEventListener("click", function(){ bgmShow(); bgmSetMode("play"); });
+    if (bgmTabSpot) bgmTabSpot.addEventListener("click", function(){ bgmShow(); bgmSetMode("spotify"); });
+    if (bgmPlayBtn) bgmPlayBtn.addEventListener("click", bgmPlayPause);
+    if (bgmPrev) bgmPrev.addEventListener("click", function(){ bgmLoadTrack(bgmTrk - 1, true); });
+    if (bgmNext) bgmNext.addEventListener("click", function(){ bgmLoadTrack(bgmTrk + 1, true); });
+    if (bgmVol) bgmVol.addEventListener("input", function(){
+      bgmVolVal = parseInt(bgmVol.value, 10) || 0;
+      bgmVol.style.setProperty("--v", bgmVolVal + "%");
+      if (bgmAudio) bgmAudio.volume = bgmVolVal / 100;
+      bgmWrite("gulbi.bgm.vol", String(bgmVolVal));
+    });
+    if (bgmSeek){
+      bgmSeek.addEventListener("input", function(){
+        bgmSeeking = true;
+        var d = bgmAudio && isFinite(bgmAudio.duration) ? bgmAudio.duration : 0;
+        var r = parseInt(bgmSeek.value, 10) / 1000;
+        bgmSeek.style.setProperty("--p", (r * 100).toFixed(2) + "%");
+        if (bgmCur) bgmCur.textContent = bgmFmt(d * r);
+      });
+      bgmSeek.addEventListener("change", function(){
+        var d = bgmAudio && isFinite(bgmAudio.duration) ? bgmAudio.duration : 0;
+        var r = parseInt(bgmSeek.value, 10) / 1000;
+        if (bgmAudio && d) bgmAudio.currentTime = d * r;
+        bgmSeeking = false;
+        bgmPaintSeek();
+      });
+    }
+    if (bgmAudio){
+      bgmAudio.addEventListener("timeupdate", bgmPaintSeek);
+      bgmAudio.addEventListener("durationchange", function(){ bgmPaintSeek(); bgmRenderTracks(); });
+      bgmAudio.addEventListener("loadedmetadata", function(){ bgmPaintSeek(); bgmRenderTracks(); });
+      bgmAudio.addEventListener("play", bgmPaintState);
+      bgmAudio.addEventListener("pause", bgmPaintState);
+      bgmAudio.addEventListener("ended", function(){ bgmLoadTrack(bgmTrk + 1, true); });   /* 자동 다음 곡 */
+      bgmAudio.addEventListener("error", function(){ bgmPaintState(); });
+    }
     document.addEventListener("keydown", function(e){
       if (e.key === "Escape" && bgmWrap.classList.contains("on")) bgmHide();
     });
   }
+
+  /* BGM 검증용 훅 */
+  window.__bgm = {
+    mode: function(){ return bgmMode; },
+    setMode: bgmSetMode,
+    show: bgmShow, hide: bgmHide, stop: bgmStop,
+    play: bgmPlayPause, next: function(){ bgmLoadTrack(bgmTrk + 1, true); }, prev: function(){ bgmLoadTrack(bgmTrk - 1, true); },
+    pick: bgmPickTrack,
+    state: function(){
+      return {
+        mode: bgmMode, trk: bgmTrk, track: (BGM_TRACKS[bgmTrk] || {}).name,
+        src: bgmAudioSrc(), paused: bgmAudio ? bgmAudio.paused : null,
+        time: bgmAudio ? bgmAudio.currentTime : null,
+        duration: bgmAudio ? bgmAudio.duration : null,
+        readyState: bgmAudio ? bgmAudio.readyState : null,
+        volume: bgmAudio ? bgmAudio.volume : null,
+        error: bgmAudio && bgmAudio.error ? bgmAudio.error.code : null,
+        panelOpen: bgmWrap ? bgmWrap.classList.contains("on") : null,
+        dockOpen: bgmDock ? bgmDock.classList.contains("on") : null,
+        pill: bgmPillName ? bgmPillName.textContent : null,
+        tracks: BGM_TRACKS.length
+      };
+    }
+  };
 
   /* 디버그 훅 (검증용) */
   window.__clay = {
