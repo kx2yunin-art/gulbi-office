@@ -718,7 +718,7 @@
 
       <div class="sec"><h2>구역 · 자리</h2><span id="zoneCount">5곳 + 7자리</span></div>
       <div id="zoneList" class="zonelist"></div>
-      <p class="mapnote">방 이름표나 캐릭터를 누르면 그 자리에서 하는 일이 열려요. 🪙 비서실 정리함은 노션, 📁 구글 드라이브는 드라이브로 바로 열려요.</p>
+      <p class="mapnote">방 이름표나 캐릭터를 누르면 그 자리에서 하는 일이 열려요. 🪙 비서실정리함은 노션, 📁 비서실전용함은 구글 드라이브로 바로 열려요.</p>
     </section>
 
     <!-- 비서현황 -->
@@ -843,7 +843,7 @@
   var GH_RAW_API = "https://api.github.com/repos/kx2yunin-art/gulbi-office/contents/status.json";
   var SYNC_MS = 3000;
   var NOTION_URL = "https://app.notion.com/p/425b21771aca81fc8a15c5509f2adb13";
-  var DRIVE_URL = "https://drive.google.com";
+  var DRIVE_URL = "https://drive.google.com/drive/folders/1Iquv6Vp7wwh0plEk8N8w2x9AyWIVwpxa";
   var BUBBLE_WINDOW_MS = 8 * 60 * 1000;
 
   var DATA = null;
@@ -1675,17 +1675,17 @@
       foot:'커피 한 잔 하면서 생각해 봐요 ☕'
     },
     arch: {
-      emoji:'📁', name:'비서실 자료실', short:'자료실', sub:'🪙 정리함 · 📁 드라이브',
+      emoji:'📁', name:'비서실 자료실', short:'자료실', sub:'🪙 정리함 · 📁 전용함',
       status:'보관 중',
-      desc:'조사·정리한 자료를 모아 두는 방이에요. 가운데 금고형 보물함이 비서실 정리함(노션), 오른쪽 서류함이 구글 드라이브예요. 함을 누르면 바로 열려요.',
+      desc:'조사·정리한 자료를 모아 두는 방이에요. 가운데 금고형 보물함이 비서실정리함(노션), 오른쪽 서류함이 비서실전용함(구글 드라이브)이에요. 함을 누르면 바로 열려요.',
       items:[
-        {t:'🪙 비서실 정리함', s:'노션'},
-        {t:'📁 구글 드라이브', s:'드라이브'},
+        {t:'🪙 비서실정리함', s:'노션'},
+        {t:'📁 비서실전용함', s:'구글 드라이브'},
         {t:'보고서 · 물때·시세 자료', s:'누적'}
       ],
       links:[
-        {label:'🪙 비서실 정리함 열기 (노션)', href: NOTION_URL},
-        {label:'📁 구글 드라이브 열기', href: DRIVE_URL}
+        {label:'🪙 비서실정리함 열기 (노션)', href: NOTION_URL},
+        {label:'📁 비서실전용함 열기 (구글 드라이브)', href: DRIVE_URL}
       ],
       foot:'정리한 자료는 여기 쌓이고, 필요할 때 바로 꺼내 드려요.'
     },
@@ -2100,7 +2100,7 @@
     return {
       table: { x:tx, y:ty, w:tw, h:th },
       chairs: chairs,
-      screen: { x: r.x + r.w - sw - 9, y: r.y + Math.max(26, r.h * 0.16), w: sw, h: Math.max(9, r.h * 0.11) },
+      screen: { x: r.x + r.w - sw - 9, y: r.y + Math.max(13, r.h * 0.13), w: sw, h: Math.max(9, r.h * 0.11) },
       plant: { x: r.x + r.w * 0.93, y: r.y + r.h * 0.88, s: Math.max(16, Math.min(r.h * 0.14, 24)) }
     };
   }
@@ -2136,16 +2136,16 @@
     return {
       shelf: { x: r.x + r.w * 0.07, y: r.y + Math.max(26, r.h * 0.12), w: r.w * 0.86, h: Math.max(9, r.h * 0.10) },
       shelfL: { x: r.x + 7, y: r.y + r.h * 0.36, w: Math.max(8, r.w * 0.07), h: r.h * 0.34 },
-      chest: { x: r.x + r.w * 0.30, y: r.y + r.h * 0.62, w: Math.min(r.w * 0.26, 74), h: Math.max(16, r.h * 0.18) },
-      cabinet: { x: r.x + r.w * 0.66, y: r.y + r.h * 0.58, w: Math.min(r.w * 0.20, 56), h: Math.max(20, r.h * 0.24) },
-      plant: { x: r.x + r.w * 0.90, y: r.y + r.h * 0.34, s: Math.max(15, Math.min(r.h * 0.13, 22)) }
+      chest: { x: r.x + r.w * 0.235, y: r.y + r.h * 0.62, w: Math.min(r.w * 0.235, 68), h: Math.max(16, r.h * 0.18) },
+      cabinet: { x: r.x + r.w * 0.695, y: r.y + r.h * 0.58, w: Math.min(r.w * 0.155, 46), h: Math.max(20, r.h * 0.24) },
+      plant: { x: r.x + r.w * 0.945, y: r.y + r.h * 0.30, s: Math.max(15, Math.min(r.h * 0.13, 22)) }
     };
   }
 
   function entryGeo(r){
     return {
       door: { x: r.x + r.w * 0.5, w: Math.min(r.w * 0.40, 74) },
-      mat: { x: r.x + r.w * 0.5 - Math.min(r.w * 0.30, 56) / 2, y: r.y + r.h - 26, w: Math.min(r.w * 0.30, 56), h: 9 },
+      mat: { x: r.x + r.w * 0.5 - Math.min(r.w * 0.30, 56) / 2, y: r.y + r.h - 30, w: Math.min(r.w * 0.30, 56), h: 9 },
       console: { x: r.x + r.w * 0.06, y: r.y + r.h * 0.30, w: Math.min(r.w * 0.38, 84), h: Math.max(11, r.h * 0.13) },
       bench: { x: r.x + r.w * 0.10, y: r.y + r.h * 0.66, w: Math.min(r.w * 0.34, 70), h: Math.max(9, r.h * 0.09) },
       umbrella: { x: r.x + r.w * 0.80, y: r.y + r.h * 0.62, s: Math.max(14, Math.min(r.h * 0.13, 22)) },
@@ -2307,18 +2307,26 @@
     var meta = ZONE_META[r.id];
     if (!meta) return;
     setFont(g, 9.4, 800);
+    var maxW = r.w - 12;
+    var right = false;
+    if (r.id === "work"){
+      var crest = workCrestBox(r);
+      maxW = (r.x + r.w - 8) - (crest.right + 10);
+      right = true;
+    }
     var label = meta.emoji + " " + meta.name;
     var tw = g.measureText(label).width;
-    if (tw + 20 > r.w - 12 || r.w < 205){
+    if (tw + 20 > maxW || r.w < 205){
       label = meta.emoji + " " + meta.short;
       tw = g.measureText(label).width;
     }
-    if (tw + 18 > r.w - 8){
+    if (tw + 18 > maxW){
       label = meta.short;
       tw = g.measureText(label).width;
     }
     var padX = 7, h = 15;
-    var x = r.x + 8, y = r.y + 8;
+    var x = right ? (r.x + r.w - 8 - (tw + padX * 2)) : (r.x + 8);
+    var y = r.y + 8;
     g.save();
     g.shadowColor = "rgba(60,40,25,.18)"; g.shadowBlur = 3; g.shadowOffsetY = 1;
     g.fillStyle = "rgba(251,246,234,.95)";
@@ -2341,6 +2349,16 @@
     else if (r.id === "entry") paintEntry(g, r);
   }
 
+  function workCrestBox(r){
+    var geo = LAYOUT.geo.work;
+    var plW = Math.min(166, Math.max(124, r.w * 0.35));
+    var plH = Math.max(26, Math.min(42, plW * 0.225));
+    var boriCx = geo.bori.desk.x + geo.bori.desk.w * 0.5;
+    var cx = Math.max(boriCx, r.x + plW / 2 + 11);
+    cx = Math.min(cx, r.x + r.w - plW / 2 - 12);
+    return { cx:cx, x:cx - plW / 2, y:r.y + 6.5, w:plW, h:plH, right:cx + plW / 2 };
+  }
+
   function paintWork(g, r){
     var geo = LAYOUT.geo.work;
     var lamp = g.createRadialGradient(r.x + r.w * 0.5, r.y + r.h * 0.42, 4, r.x + r.w * 0.5, r.y + r.h * 0.42, r.w * 0.66);
@@ -2350,10 +2368,10 @@
     var staff = staffOf();
     var order = staff.length ? staff.map(function(s){ return s.id; }) : STAFF_ORDER;
 
-    /* 벽 장식: 가랜드 · GULBI 1안 엠블럼 */
+    /* 벽 장식: 가랜드 · GULBI 1안 엠블럼(비서실장석 위) */
     garland(g, r.x + 14, r.x + r.w - 14, r.y + 4.5);
-    var plW = Math.min(92, Math.max(70, r.w * 0.26));
-    emblemPlaque(g, r.x + r.w - 8 - plW / 2, r.y + 6.5, plW);
+    var crest = workCrestBox(r);
+    emblemCrest(g, crest.cx, crest.y, crest.w, crest.h);
 
     /* 보리 실장 자리 */
     rug(g, geo.rug.x, geo.rug.y, geo.rug.w, geo.rug.h, "rgba(20,33,61,.88)", true);
@@ -2378,7 +2396,6 @@
     paintPlant(g, geo.plant.x, geo.plant.y, geo.plant.s);
     paintCooler(g, geo.cooler.x, geo.cooler.y);
     xmasTree(g, geo.tree.x, geo.tree.y, geo.tree.s);
-    paintCabinet(g, geo.cabinet.x, geo.cabinet.y, geo.cabinet.w, geo.cabinet.h, 0.62);
     copier(g, r.x + r.w * 0.255, r.y + r.h * 0.93, Math.max(14, Math.min(r.w, r.h) * 0.10));
   }
 
@@ -2398,17 +2415,16 @@
     sg.addColorStop(0, "rgba(120,180,220,.22)");
     sg.addColorStop(1, "rgba(120,180,220,0)");
     g.fillStyle = sg; rrect(g, s.x, s.y, s.w, s.h, 1.8); g.fill();
-    g.strokeStyle = "rgba(201,162,74,.85)"; g.lineWidth = 0.8;
+    g.strokeStyle = "rgba(148,163,184,.9)"; g.lineWidth = 0.8;
     rrect(g, s.x - 1.5, s.y - 1.5, s.w + 3, s.h + 3, 2.5); g.stroke();
-    setFont(g, Math.max(4.6, s.h * 0.42), 700, '"Noto Serif CJK KR",serif');
-    g.fillStyle = "rgba(227,201,138,.92)";
-    g.textAlign = "center"; g.textBaseline = "middle";
-    g.fillText("GULBI", s.x + s.w * 0.26, s.y + s.h / 2 + 0.4);
+    /* 벽 스크린: GULBI 2안 워드마크 */
+    wordmark2(g, s.x + s.w * 0.33, s.y + s.h * 0.50, s.w * 0.62, s.h * 0.94,
+      { text:"#F8F6F0", mark:BRAND2.tealLight, tail:BRAND2.tealLight });
     /* 화면 막대 */
-    g.fillStyle = "rgba(120,180,220,.55)";
-    for (var i = 0; i < 4; i++){
-      var bh = s.h * (0.18 + i * 0.14);
-      g.fillRect(s.x + s.w * (0.52 + i * 0.10), s.y + s.h - 2 - bh, s.w * 0.05, bh);
+    g.fillStyle = "rgba(59,130,246,.70)";
+    for (var i = 0; i < 3; i++){
+      var bh = s.h * (0.22 + i * 0.16);
+      g.fillRect(s.x + s.w * (0.71 + i * 0.09), s.y + s.h - 2 - bh, s.w * 0.05, bh);
     }
     g.restore();
     wreath(g, r.x + r.w * 0.16, r.y + Math.max(16, r.h * 0.11), Math.min(9, r.h * 0.08));
@@ -2484,6 +2500,14 @@
     armchair(g, r.x + r.w * 0.52, r.y + r.h * 0.80, Math.max(16, Math.min(r.w, r.h) * 0.17), "#3a6d4f");
     floorLamp(g, r.x + r.w * 0.60, r.y + r.h * 0.21, Math.max(10, Math.min(r.w, r.h) * 0.10));
     stringLights(g, r.x + r.w * 0.44, r.x + r.w * 0.72, r.y + Math.max(16, r.h * 0.12));
+
+    /* GULBI 2안 사인 (커피 바 벽면) */
+    var plw = Math.max(34, Math.min(geo.counter.w * 0.62, 70));
+    var plh = Math.max(10.5, plw * 0.24);
+    var px = geo.counter.x + geo.counter.w * 0.5 - plw / 2;
+    var minX = r.x + 8 + Math.min(96, r.w * 0.55) + 8;
+    if (px < minX) px = Math.min(minX, r.x + r.w - 8 - plw);
+    brandPlate2(g, px, geo.counter.y - plh - Math.max(5, r.h * 0.045), plw, plh, { style:"silver" });
   }
 
   function paintArch(g, r){
@@ -2493,16 +2517,21 @@
 
     var c = geo.chest;
     chest(g, c.x, c.y, c.w, c.h);
-    labelTag(g, c.x + c.w / 2, c.y - 5, "🪙 비서실 정리함");
+    labelTag(g, c.x + c.w / 2, c.y - 5, "🪙 비서실정리함");
     HITS.push({ x:c.x - 4, y:c.y - 22, w:c.w + 8, h:c.h + 26, type:"link", id:NOTION_URL });
 
     var k = geo.cabinet;
     paintCabinet(g, k.x, k.y, k.w, k.h, 0.9);
-    labelTag(g, k.x + k.w / 2, k.y - 5, "📁 구글 드라이브");
+    labelTag(g, k.x + k.w / 2, k.y - 5, "📁 비서실전용함");
     HITS.push({ x:k.x - 4, y:k.y - 22, w:k.w + 8, h:k.h + 26, type:"link", id:DRIVE_URL });
 
     paintPlant(g, geo.plant.x, geo.plant.y, geo.plant.s);
     wreath(g, r.x + r.w * 0.5, r.y + Math.max(15, r.h * 0.09), Math.min(8, r.h * 0.06));
+
+    /* GULBI 2안 사인 (자료실 벽면) */
+    var aw = Math.max(46, Math.min(r.w * 0.30, 72));
+    var ah = Math.max(11, aw * 0.215);
+    brandPlate2(g, r.x + r.w - 8 - aw, r.y + 7.5, aw, ah, { style:"glass" });
   }
 
   function paintEntry(g, r){
@@ -2521,13 +2550,12 @@
     wreath(g, d.x, r.y + r.h - 6, Math.min(7, dw * 0.18));
 
     /* 매트 */
-    g.fillStyle = "#2f5d43";
+    g.fillStyle = "#0F766E";
     rrect(g, geo.mat.x, geo.mat.y, geo.mat.w, geo.mat.h, 3); g.fill();
-    g.strokeStyle = "rgba(201,162,74,.6)"; g.lineWidth = 0.8;
+    g.strokeStyle = "rgba(148,163,184,.75)"; g.lineWidth = 0.8;
     rrect(g, geo.mat.x + 1.5, geo.mat.y + 1.5, geo.mat.w - 3, geo.mat.h - 3, 2); g.stroke();
-    setFont(g, Math.max(4.6, Math.min(6, geo.mat.h * 0.62)), 700, '"Noto Serif CJK KR",serif');
-    g.fillStyle = "rgba(227,201,138,.9)"; g.textAlign = "center"; g.textBaseline = "middle";
-    g.fillText("GULBI", geo.mat.x + geo.mat.w / 2, geo.mat.y + geo.mat.h / 2 + 0.3);
+    wordmark2(g, geo.mat.x + geo.mat.w / 2, geo.mat.y + geo.mat.h / 2 + 0.3,
+      geo.mat.w - 8, geo.mat.h * 0.78, { text:"#F8F6F0", mark:"#5EEAD4", tail:"#5EEAD4" });
 
     /* 콘솔 테이블 */
     var c = geo.console;
@@ -2557,8 +2585,11 @@
     g.strokeStyle = C.gold; g.lineWidth = 0.9;
     g.beginPath(); g.ellipse(u.x, u.y, u.s * 0.42, u.s * 0.26, 0, 0, 6.283); g.stroke();
 
-    /* 표찰 */
-    /* (현관 표찰은 매트의 GULBI 각인으로 대신한다) */
+    /* 표찰: GULBI 2안 사인 (방 이름표 옆 벽면) */
+    var pw = Math.max(38, Math.min(r.w * 0.42, 48));
+    var ph = Math.max(10.5, pw * 0.235);
+    var px = r.x + r.w - 8 - pw;
+    brandPlate2(g, px, r.y + 8 + 15 - ph - 1, pw, ph, { style:"silver" });
   }
 
   /* ---------- 소품 그리기 ---------- */
@@ -2842,39 +2873,184 @@
     g.restore();
   }
 
-  function emblemPlaque(g, cx, y, w){
-    var h = 17;
+  function emblemCrest(g, cx, y, w, h){
     var x = cx - w / 2;
     g.save();
-    g.shadowColor = "rgba(20,33,61,.32)"; g.shadowBlur = 5; g.shadowOffsetY = 2;
+    g.shadowColor = "rgba(20,33,61,.36)"; g.shadowBlur = h * 0.30; g.shadowOffsetY = h * 0.10;
     g.fillStyle = C.navy;
-    rrect(g, x, y, w, h, 8.5); g.fill();
+    rrect(g, x, y, w, h, h * 0.16); g.fill();
     g.restore();
-    g.strokeStyle = C.gold; g.lineWidth = 1;
-    rrect(g, x + 1, y + 1, w - 2, h - 2, 7.5); g.stroke();
 
-    var r = 5.8, ix = x + 9.5, iy = y + h / 2;
-    g.fillStyle = "#1d2d52";
+    var grd = g.createLinearGradient(x, y, x, y + h);
+    grd.addColorStop(0, "#1c2e55");
+    grd.addColorStop(0.55, "#14213D");
+    grd.addColorStop(1, "#0e1730");
+    g.fillStyle = grd;
+    rrect(g, x, y, w, h, h * 0.16); g.fill();
+
+    /* 샴페인 골드 2중 테 */
+    var lw1 = Math.max(1.1, h * 0.045);
+    g.strokeStyle = "#D4AF37"; g.lineWidth = lw1;
+    rrect(g, x + lw1 * 0.6, y + lw1 * 0.6, w - lw1 * 1.2, h - lw1 * 1.2, h * 0.14); g.stroke();
+    g.strokeStyle = "rgba(248,246,240,.42)"; g.lineWidth = Math.max(0.45, h * 0.016);
+    rrect(g, x + h * 0.10, y + h * 0.10, w - h * 0.20, h - h * 0.20, h * 0.10); g.stroke();
+
+    /* 모서리 장식 */
+    var dm = h * 0.055;
+    g.fillStyle = "rgba(212,175,55,.85)";
+    [[x + h * 0.10, y + h * 0.10], [x + w - h * 0.10, y + h * 0.10],
+     [x + h * 0.10, y + h - h * 0.10], [x + w - h * 0.10, y + h - h * 0.10]].forEach(function(p){
+      g.beginPath(); g.moveTo(p[0], p[1] - dm); g.lineTo(p[0] + dm, p[1]);
+      g.lineTo(p[0], p[1] + dm); g.lineTo(p[0] - dm, p[1]); g.closePath(); g.fill();
+    });
+
+    /* 원형 크레스트 (굴비 물고기) */
+    var r = h * 0.30, ix = x + h * 0.62, iy = y + h / 2;
+    g.fillStyle = "#22335c";
     g.beginPath(); g.arc(ix, iy, r, 0, 6.283); g.fill();
-    g.strokeStyle = C.goldSoft; g.lineWidth = 0.8;
+    g.strokeStyle = "#D4AF37"; g.lineWidth = Math.max(0.9, r * 0.15);
     g.beginPath(); g.arc(ix, iy, r, 0, 6.283); g.stroke();
-    g.beginPath(); g.arc(ix, iy, r * 0.72, 0, 6.283); g.stroke();
-    g.fillStyle = C.goldSoft;
-    g.beginPath(); g.ellipse(ix - 0.8, iy, r * 0.38, r * 0.20, -0.25, 0, 6.283); g.fill();
+    g.strokeStyle = "rgba(212,175,55,.50)"; g.lineWidth = Math.max(0.4, r * 0.06);
+    g.beginPath(); g.arc(ix, iy, r * 0.76, 0, 6.283); g.stroke();
+    g.fillStyle = "#E6C86A";
+    g.beginPath(); g.ellipse(ix - r * 0.12, iy + r * 0.02, r * 0.48, r * 0.27, -0.10, 0, 6.283); g.fill();
     g.beginPath();
-    g.moveTo(ix + r * 0.26, iy);
-    g.lineTo(ix + r * 0.60, iy - r * 0.30);
-    g.lineTo(ix + r * 0.60, iy + r * 0.30);
+    g.moveTo(ix + r * 0.26, iy + r * 0.02);
+    g.lineTo(ix + r * 0.68, iy - r * 0.34);
+    g.lineTo(ix + r * 0.68, iy + r * 0.38);
     g.closePath(); g.fill();
+    g.beginPath();
+    g.moveTo(ix - r * 0.16, iy - r * 0.24);
+    g.lineTo(ix + r * 0.02, iy - r * 0.58);
+    g.lineTo(ix + r * 0.16, iy - r * 0.22);
+    g.closePath(); g.fill();
+    g.fillStyle = "#14213D";
+    g.beginPath(); g.arc(ix - r * 0.38, iy - r * 0.03, Math.max(0.35, r * 0.075), 0, 6.283); g.fill();
 
-    var avail = w - (ix - x) - r - 8;
-    var label = "GULBI";
-    setFont(g, 8, 700, '"Noto Serif CJK KR",serif');
-    var lw = g.measureText(label).width;
-    if (lw > avail) setFont(g, Math.max(5.6, 8 * avail / lw), 700, '"Noto Serif CJK KR",serif');
-    g.fillStyle = C.goldSoft;
+    /* 워드마크: GULBI / 굴비 비서실 */
+    var tx = ix + r + h * 0.17;
+    var avail = x + w - h * 0.14 - tx;
+    var fs = h * 0.345, sp = fs * 0.13;
+    setFont(g, fs, 700, '"Noto Serif CJK KR",serif');
+    var gw = spacedWidth(g, "GULBI", sp);
+    if (gw > avail){ var k2 = avail / gw; fs *= k2; sp *= k2; setFont(g, fs, 700, '"Noto Serif CJK KR",serif'); }
+    g.fillStyle = "#E6C86A";
     g.textAlign = "left"; g.textBaseline = "middle";
-    g.fillText(label, ix + r + 3.5, iy + 0.4);
+    g.save();
+    g.shadowColor = "rgba(212,175,55,.35)"; g.shadowBlur = h * 0.08;
+    spacedDraw(g, "GULBI", tx, iy - h * 0.115, sp);
+    g.restore();
+
+    var fs2 = h * 0.185;
+    setFont(g, fs2, 700, '"Noto Serif CJK KR",serif');
+    var kw = spacedWidth(g, "굴비 비서실", fs2 * 0.10);
+    if (kw > avail){ var k3 = avail / kw; fs2 *= k3; setFont(g, fs2, 700, '"Noto Serif CJK KR",serif'); }
+    g.fillStyle = "rgba(248,246,240,.92)";
+    spacedDraw(g, "굴비 비서실", tx + Math.max(0, (gw - spacedWidth(g, "굴비 비서실", fs2 * 0.10)) / 2), iy + h * 0.215, fs2 * 0.10);
+
+    /* 하단 골드 룰 */
+    g.strokeStyle = "rgba(212,175,55,.55)"; g.lineWidth = Math.max(0.4, h * 0.014);
+    g.beginPath(); g.moveTo(tx, iy + h * 0.075); g.lineTo(tx + Math.min(avail, Math.max(gw, fs2 * 4)), iy + h * 0.075); g.stroke();
+  }
+
+  /* ---------- GULBI 2안 (모던 미니멀 워드마크) ---------- */
+  var BRAND2 = {
+    blue:"#1D4ED8", blueLight:"#3B82F6", teal:"#0F766E", tealLight:"#14B8A6",
+    silver:"#94A3B8", ivory:"#F8F6F0", ink:"#0F172A"
+  };
+
+  function spacedWidth(g, t, sp){
+    var w = 0;
+    for (var i = 0; i < t.length; i++){ w += g.measureText(t[i]).width; if (i < t.length - 1) w += sp; }
+    return w;
+  }
+  function spacedDraw(g, t, x, y, sp){
+    var cx = x;
+    for (var i = 0; i < t.length; i++){ g.fillText(t[i], cx, y); cx += g.measureText(t[i]).width + sp; }
+  }
+
+  /* G + 물고기 꼬리 심볼 */
+  function gFishG(g, cx, cy, r, cRing, cTail){
+    g.save();
+    g.lineCap = "round";
+    g.strokeStyle = cRing; g.lineWidth = Math.max(0.8, r * 0.40);
+    g.beginPath(); g.arc(cx, cy, r, Math.PI * 0.27, Math.PI * 1.73, false); g.stroke();
+    g.fillStyle = cTail;
+    g.beginPath();
+    g.moveTo(cx + r * 0.30, cy);
+    g.lineTo(cx + r * 1.38, cy - r * 0.70);
+    g.lineTo(cx + r * 1.02, cy);
+    g.closePath(); g.fill();
+    g.beginPath();
+    g.moveTo(cx + r * 0.30, cy);
+    g.lineTo(cx + r * 1.38, cy + r * 0.70);
+    g.lineTo(cx + r * 1.02, cy);
+    g.closePath(); g.fill();
+    g.restore();
+  }
+
+  /* 워드마크: 심볼 + GULBI, (cx,cy) 중심으로 maxW 안에 맞춤 */
+  function wordmark2(g, cx, cy, maxW, boxH, col){
+    col = col || {};
+    var markR = boxH * 0.34;
+    var fs = boxH * 0.62;
+    setFont(g, fs, 800, FONT);
+    var sp = fs * 0.15;
+    var tw = spacedWidth(g, "GULBI", sp);
+    var gap = boxH * 0.30;
+    var total = markR * 2 + gap + tw;
+    if (total > maxW){
+      var k = maxW / total;
+      markR *= k; gap *= k; fs *= k; sp *= k;
+      setFont(g, fs, 800, FONT);
+      tw = spacedWidth(g, "GULBI", sp);
+      total = markR * 2 + gap + tw;
+    }
+    var left = cx - total / 2;
+    gFishG(g, left + markR, cy, markR, col.mark || BRAND2.blue, col.tail || BRAND2.teal);
+    g.fillStyle = col.text || BRAND2.teal;
+    g.textAlign = "left"; g.textBaseline = "middle";
+    spacedDraw(g, "GULBI", left + markR * 2 + gap, cy + fs * 0.04, sp);
+  }
+
+  /* 2안 사인판 (유리/실버/다크) */
+  function brandPlate2(g, x, y, w, h, opt){
+    opt = opt || {};
+    var style = opt.style || "glass";
+    g.save();
+    g.shadowColor = "rgba(15,23,42,.22)"; g.shadowBlur = Math.max(2, h * 0.28); g.shadowOffsetY = Math.max(0.8, h * 0.10);
+    var grd;
+    if (style === "silver"){
+      grd = g.createLinearGradient(x, y, x, y + h);
+      grd.addColorStop(0, "#f7f9fc"); grd.addColorStop(0.52, "#e2e8f0"); grd.addColorStop(1, "#cbd5e1");
+      g.fillStyle = grd; rrect(g, x, y, w, h, h * 0.22); g.fill();
+      g.shadowColor = "transparent";
+      g.strokeStyle = "rgba(148,163,184,.85)"; g.lineWidth = Math.max(0.5, h * 0.055);
+      rrect(g, x, y, w, h, h * 0.22); g.stroke();
+    } else if (style === "dark"){
+      grd = g.createLinearGradient(x, y, x + w, y + h);
+      grd.addColorStop(0, "#12203c"); grd.addColorStop(1, "#0b2f2c");
+      g.fillStyle = grd; rrect(g, x, y, w, h, h * 0.20); g.fill();
+      g.shadowColor = "transparent";
+      g.strokeStyle = "rgba(148,163,184,.45)"; g.lineWidth = Math.max(0.4, h * 0.05);
+      rrect(g, x, y, w, h, h * 0.20); g.stroke();
+    } else {
+      grd = g.createLinearGradient(x, y, x + w, y + h);
+      grd.addColorStop(0, "rgba(255,255,255,.94)");
+      grd.addColorStop(0.55, "rgba(239,246,255,.90)");
+      grd.addColorStop(1, "rgba(226,240,244,.88)");
+      g.fillStyle = grd; rrect(g, x, y, w, h, h * 0.24); g.fill();
+      g.shadowColor = "transparent";
+      g.strokeStyle = "rgba(148,163,184,.75)"; g.lineWidth = Math.max(0.4, h * 0.05);
+      rrect(g, x, y, w, h, h * 0.24); g.stroke();
+      g.fillStyle = "rgba(255,255,255,.75)";
+      rrect(g, x + h * 0.14, y + h * 0.12, w - h * 0.28, h * 0.16, h * 0.08); g.fill();
+    }
+    g.restore();
+    var col = style === "dark"
+      ? { text:"#F8F6F0", mark:BRAND2.tealLight, tail:BRAND2.tealLight }
+      : { text:BRAND2.teal, mark:BRAND2.blue, tail:BRAND2.teal };
+    wordmark2(g, x + w / 2, y + h / 2, w - h * 0.55, h * 0.70, col);
   }
 
   function sofa(g, s, color){
