@@ -655,6 +655,38 @@ footer .xmasline{display:block;letter-spacing:6px;margin-top:4px;color:#c9a34a;o
 .bgm-row .rdt{margin-left:auto;flex:none;font-size:9px;color:#8a7a63;font-variant-numeric:tabular-nums}
 .bgmrowtxt{min-width:0;flex:1 1 auto}
 .bgm-playsrc{margin:6px 13px 12px;font-size:8.5px;color:#a08b6b;line-height:1.35}
+.bgm-cbtn.shuf{font-size:12px}
+.bgm-cbtn.shuf.on{background:linear-gradient(160deg,#1d2c4d,#0e1830);color:#f7e7bf;border-color:#d4af37}
+/* ⭐ 내 플레이리스트 (기기에만 저장) */
+.bgm-mine{margin:0 13px 9px;padding:9px 10px;border-radius:12px;background:#fffdf8;border:1px dashed #d9c39a}
+.bgm-mine[hidden]{display:none}
+.mine-head{display:flex;align-items:center;gap:6px}
+.mine-head b{font-size:10.5px;letter-spacing:-.2px;color:#3a2f24}
+.mine-edit{margin-left:auto;flex:none;font:inherit;font-size:9px;font-weight:800;border:1px solid #e2d3b8;
+  background:#f7eedb;color:#6f5c45;border-radius:8px;padding:3px 7px;cursor:pointer}
+.mine-edit[hidden]{display:none}
+.mine-edit:hover{border-color:#cbb287}
+.mine-empty{margin:5px 0 0;font-size:9.5px;line-height:1.45;color:#7c6a55}
+.mine-empty[hidden]{display:none}
+.mine-empty p{margin:0 0 2px}
+.mine-empty .mine-eg{color:#a08b6b;font-size:8.5px;word-break:break-all}
+.mine-form{display:flex;gap:5px;margin-top:6px}
+.mine-form[hidden]{display:none}
+.mine-form input{flex:1 1 auto;min-width:0;font:inherit;font-size:9.5px;padding:6px 7px;border-radius:8px;
+  border:1px solid #e2d3b8;background:#fff;color:#2c231c}
+.mine-form input:focus{outline:2px solid #d4af37;outline-offset:-1px}
+.mine-form button{flex:none;font:inherit;font-size:9.5px;font-weight:800;padding:6px 9px;border-radius:8px;cursor:pointer;
+  border:1px solid #d4af37;background:linear-gradient(160deg,#1d2c4d,#0e1830);color:#f7e7bf}
+.mine-msg{margin:5px 0 0;font-size:9px;line-height:1.4;color:#1d4ed8}
+.mine-msg.bad{color:#b3261e}
+.mine-msg[hidden]{display:none}
+.mine-saved{display:flex;align-items:center;gap:6px;margin-top:6px}
+.mine-saved[hidden]{display:none}
+.mine-uri{flex:1 1 auto;min-width:0;font-size:9px;color:#7c6a55;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mine-del{flex:none;font:inherit;font-size:9px;font-weight:800;border:1px solid #e2d3b8;background:#fffdf8;
+  color:#8a7a63;border-radius:8px;padding:3px 7px;cursor:pointer}
+.mine-del:hover{border-color:#cbb287;color:#5f5142}
+.bgmframe[hidden]{display:none}
 .bgmframe{flex:none;height:232px;margin:0 10px;border-radius:14px;overflow:hidden;background:#121212;border:1px solid #0b0b0b}
 .bgmframe iframe{display:block;width:100%;height:100%;border:0}
 .bgm-foot{display:flex;align-items:center;gap:8px;padding:9px 13px 12px;font-size:10px;color:#8a7a63;line-height:1.4}
@@ -943,12 +975,12 @@ footer .xmasline{display:block;letter-spacing:6px;margin-top:4px;color:#c9a34a;o
 
     <!-- ── 모드 1 : 바로 재생(전곡) ── -->
     <div class="bgm-mode" id="bgmModePlay" role="tabpanel" aria-labelledby="bgmTabPlay">
-      <div class="bgm-tipbar"><span aria-hidden="true">🎧</span><span>저작권 없는 연주 음원(퍼블릭 도메인)이라 30초 제한 없이 전곡이 이어져요.</span></div>
+      <div class="bgm-tipbar"><span aria-hidden="true">🎧</span><span>저작권 없는 연주 음원(퍼블릭 도메인) 10곡 · 30초 제한 없이 전곡이 이어지고, 🔀 셔플로 섞어 들을 수 있어요.</span></div>
       <div class="bgm-nowbox" id="bgmNowBox">
         <span class="bt-ico2" aria-hidden="true" style="flex:none;width:28px;height:28px;border-radius:9px;display:grid;place-items:center;font-size:13px;background:rgba(255,255,255,.09)">🎵</span>
         <div class="nb">
           <b class="tname" id="bgmTrackName">Jingle Bells</b>
-          <span class="tmeta" id="bgmTrackMeta">미 공군 밴드 · 퍼블릭 도메인</span>
+          <span class="tmeta" id="bgmTrackMeta">Starlifter · 어쿠스틱 캐럴</span>
         </div>
         <span class="bgm-eq paused" id="bgmEq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
       </div>
@@ -958,17 +990,38 @@ footer .xmasline{display:block;letter-spacing:6px;margin-top:4px;color:#c9a34a;o
         <button type="button" class="bgm-cbtn" id="bgmPrev" aria-label="이전 곡" title="이전 곡">⏮</button>
         <button type="button" class="bgm-cbtn main" id="bgmPlayBtn" aria-label="재생" title="재생">▶</button>
         <button type="button" class="bgm-cbtn" id="bgmNext" aria-label="다음 곡" title="다음 곡">⏭</button>
+        <button type="button" class="bgm-cbtn shuf" id="bgmShuffle" aria-label="셔플 켜기" aria-pressed="false" title="셔플 (무작위 순서로 듣기)">🔀</button>
         <div class="bgm-vol"><span aria-hidden="true">🔈</span><input type="range" id="bgmVol" min="0" max="100" step="1" value="70" aria-label="볼륨" title="아이폰은 기기 옆면 볼륨 버튼으로 조절돼요" style="--v:70%"></div>
       </div>
       <div class="bgm-iosnote" id="bgmIosNote" hidden>🎚️ 아이폰은 옆면 볼륨 버튼으로 소리를 조절해요</div>
       <div class="bgm-tracks" id="bgmTracks" role="group" aria-label="연주곡 선택"></div>
-      <div class="bgm-playsrc">퍼블릭 도메인 음원 · 연주 미 공군 밴드(USAF Band) · Wikimedia Commons</div>
+      <div class="bgm-playsrc">퍼블릭 도메인 음원 10곡 · 미 공군악대(USAF Band) 연주 실황 · Wikimedia Commons</div>
     </div>
 
     <!-- ── 모드 2 : 스포티파이 ── -->
     <div class="bgm-mode" id="bgmModeSpot" role="tabpanel" aria-labelledby="bgmTabSpot" hidden>
       <p class="bgm-tipbar"><span aria-hidden="true">💚</span><span>모바일 브라우저에선 30초 미리듣기로 나올 수 있어요 · 전곡은 <b>🎧 바로 재생</b> 또는 <b>Spotify에서 열기</b></span></p>
       <div class="bgm-chans" id="bgmChans" role="group" aria-label="BGM 채널 선택"></div>
+      <div class="bgm-mine" id="bgmMine" hidden>
+        <div class="mine-head">
+          <b>⭐ 내 플레이리스트</b>
+          <button type="button" class="mine-edit" id="bgmMineEdit" hidden>링크 바꾸기</button>
+        </div>
+        <div class="mine-empty" id="bgmMineEmpty">
+          <p>스포티파이 앱 → 플레이리스트 → <b>⋯ 공유</b> → <b>링크 복사</b> 로 복사한 주소를 아래에 붙여 넣어 주세요.</p>
+          <p class="mine-eg">예: https://open.spotify.com/playlist/37i9dQ… · spotify:album:1DFixLWuPkv3KT3TnV35m3</p>
+          <p class="mine-eg">링크는 이 기기에만 저장돼요 · 공개 페이지에는 올라가지 않아요</p>
+        </div>
+        <div class="mine-form" id="bgmMineForm">
+          <input type="text" id="bgmMineInput" placeholder="https://open.spotify.com/playlist/…" autocomplete="off" spellcheck="false" inputmode="url" aria-label="스포티파이 플레이리스트 링크">
+          <button type="button" id="bgmMineSave">저장</button>
+        </div>
+        <p class="mine-msg" id="bgmMineMsg" hidden></p>
+        <div class="mine-saved" id="bgmMineSaved" hidden>
+          <span class="mine-uri" id="bgmMineUri"></span>
+          <button type="button" class="mine-del" id="bgmMineDel">지우기</button>
+        </div>
+      </div>
       <div class="bgmframe" id="bgmFrame"></div>
       <div class="bgm-foot">
         <span id="bgmNow">크리스마스 재즈 · Spotify</span>
@@ -2246,13 +2299,22 @@ footer .xmasline{display:block;letter-spacing:6px;margin-top:4px;color:#c9a34a;o
   var BGM_LIST = [
     {key:"jazz",  chip:"🎷 크리스마스 재즈", name:"크리스마스 재즈", id:"37i9dQZF1DX5D4gDh3HAsM"},
     {key:"carol", chip:"🎄 크리스마스 캐롤", name:"크리스마스 캐롤", id:"37i9dQZF1DX6R7QUWePReA"},
-    {key:"cozy",  chip:"☕ 코지 피아노",     name:"코지 피아노",     id:"37i9dQZF1DXbPHTEEyQ6Hv"}
+    {key:"cozy",  chip:"☕ 코지 피아노",     name:"코지 피아노",     id:"37i9dQZF1DXbPHTEEyQ6Hv"},
+    {key:"mine",  chip:"⭐ 내 플레이리스트", name:"내 플레이리스트", custom:true}
   ];
-  /* 🎧 저작권 없는(퍼블릭 도메인) 연주 음원 — assets/bgm/ 에 함께 커밋되어 GitHub Pages에서 바로 흐른다 */
+  /* 🎧 저작권 없는(퍼블릭 도메인) 연주 음원 — assets/bgm/ 에 함께 커밋되어 GitHub Pages에서 바로 흐른다
+     전곡 -16 LUFS로 음량을 맞춰 곡을 바꿔도 볼륨이 튀지 않는다 */
   var BGM_TRACKS = [
-    {key:"jingle", name:"Jingle Bells",     meta:"미 공군악대 · 스윙 재즈 편곡",          src:"assets/bgm/jingle-bells.mp3",    len:"2:12"},
-    {key:"silent", name:"Silent Night",     meta:"미 공군악대 콘서트 밴드 · 고요한 연주",  src:"assets/bgm/silent-night.mp3",    len:"2:42"},
-    {key:"tree",   name:"Oh Christmas Tree", meta:"미 공군악대 Raptor · 경쾌한 재즈",      src:"assets/bgm/o-christmas-tree.mp3", len:"2:49"}
+    {key:"jingle",  name:"Jingle Bells",              meta:"Starlifter · 어쿠스틱 캐럴",        src:"assets/bgm/jingle-bells.mp3",          len:"2:12"},
+    {key:"goodking",name:"Good King Wenceslas",       meta:"Airmen of Note · 빅밴드 스윙 재즈",  src:"assets/bgm/good-king-wenceslas.mp3",   len:"4:05"},
+    {key:"winter",  name:"Winter Wonderland",         meta:"Airmen of Note · 재즈 빅밴드",       src:"assets/bgm/winter-wonderland.mp3",     len:"6:04"},
+    {key:"carolb",  name:"Carol of the Bells",        meta:"Rockies 콘서트 밴드 · 장엄한 캐럴",  src:"assets/bgm/carol-of-the-bells.mp3",    len:"2:45"},
+    {key:"deck",    name:"Deck the Halls",            meta:"Singing Sergeants · 합창",          src:"assets/bgm/deck-the-halls.mp3",        len:"2:31"},
+    {key:"tree",    name:"Oh Christmas Tree",         meta:"Raptor · 경쾌한 재즈",              src:"assets/bgm/o-christmas-tree.mp3",      len:"2:49"},
+    {key:"ring",    name:"Ring the Bells",            meta:"Roots in Blue · 아메리카나",        src:"assets/bgm/ring-the-bells.mp3",        len:"2:27"},
+    {key:"silent",  name:"Silent Night",              meta:"Rockies 콘서트 밴드 · 고요한 연주",  src:"assets/bgm/silent-night.mp3",          len:"2:42"},
+    {key:"bleak",   name:"In the Bleak Midwinter",    meta:"Stellar Brass · 브라스 오중주",      src:"assets/bgm/in-the-bleak-midwinter.mp3", len:"4:06"},
+    {key:"joy",     name:"Joy to the World",          meta:"솔로 피아노 · 조용한 캐럴",          src:"assets/bgm/joy-to-the-world-piano.mp3", len:"2:02"}
   ];
   var bgmWrap = $("#bgmWrap"), bgmPanel = $("#bgmPanel"), bgmFrame = $("#bgmFrame"),
       bgmDock = $("#bgmDock"), bgmPill = $("#bgmPill"), bgmPillName = $("#bgmPillName"),
@@ -2267,8 +2329,14 @@ footer .xmasline{display:block;letter-spacing:6px;margin-top:4px;color:#c9a34a;o
       bgmSeek = $("#bgmSeek"), bgmCur = $("#bgmCur"), bgmDur = $("#bgmDur"),
       bgmPlayBtn = $("#bgmPlayBtn"), bgmPrev = $("#bgmPrev"), bgmNext = $("#bgmNext"),
       bgmVol = $("#bgmVol"), bgmTracks = $("#bgmTracks"),
-      bgmDockPlay = $("#bgmDockPlay"), bgmPillIco = $("#bgmPillIco"), bgmStopBtn = $("#bgmStopBtn");
+      bgmDockPlay = $("#bgmDockPlay"), bgmPillIco = $("#bgmPillIco"), bgmStopBtn = $("#bgmStopBtn"),
+      bgmShuffle = $("#bgmShuffle"), bgmMine = $("#bgmMine"), bgmMineEmpty = $("#bgmMineEmpty"),
+      bgmMineForm = $("#bgmMineForm"), bgmMineInput = $("#bgmMineInput"), bgmMineSave = $("#bgmMineSave"),
+      bgmMineMsg = $("#bgmMineMsg"), bgmMineSaved = $("#bgmMineSaved"), bgmMineUri = $("#bgmMineUri"),
+      bgmMineEdit = $("#bgmMineEdit"), bgmMineDel = $("#bgmMineDel");
   var bgmMode = "play", bgmTrk = 0, bgmVolVal = 70, bgmSeeking = false;
+  var bgmShuffleOn = false, bgmMineEditing = false;
+  var BGM_MINE_KEY = "gulbi.bgm.customSpotify";
 
   function bgmRead(k){ try { return localStorage.getItem(k); } catch(e){ return null; } }
   function bgmWrite(k, v){ try { localStorage.setItem(k, v); } catch(e){} }
@@ -2276,6 +2344,89 @@ footer .xmasline{display:block;letter-spacing:6px;margin-top:4px;color:#c9a34a;o
     if (!isFinite(t) || t < 0) t = 0;
     var m = Math.floor(t / 60), sec = Math.floor(t % 60);
     return m + ":" + (sec < 10 ? "0" : "") + sec;
+  }
+
+  /* ---------- ⭐ 내 플레이리스트 (링크는 이 기기 localStorage에만) ---------- */
+  function bgmSpotifyParse(v){
+    if (!v) return null;
+    v = String(v).trim();
+    var m = /^spotify:(playlist|album|track|artist|episode|show):([A-Za-z0-9]+)/.exec(v);
+    if (m) return {type:m[1], id:m[2], url:"https://open.spotify.com/" + m[1] + "/" + m[2]};
+    m = /open\.spotify\.com\/(?:intl-[A-Za-z-]+\/)?(playlist|album|track|artist|episode|show)\/([A-Za-z0-9]+)/i.exec(v);
+    if (m){ var t = m[1].toLowerCase(); return {type:t, id:m[2], url:"https://open.spotify.com/" + t + "/" + m[2]}; }
+    return null;
+  }
+  function bgmMineGet(){ return bgmSpotifyParse(bgmRead(BGM_MINE_KEY)); }
+  function bgmMineSay(msg, bad){
+    if (!bgmMineMsg) return;
+    bgmMineMsg.hidden = !msg;
+    bgmMineMsg.textContent = msg || "";
+    bgmMineMsg.classList.toggle("bad", !!bad);
+  }
+  function bgmSpotifyTarget(){
+    var c = BGM_LIST[bgmIdx] || BGM_LIST[0];
+    if (c.custom) return bgmMineGet();
+    return {type:"playlist", id:c.id, url:"https://open.spotify.com/playlist/" + c.id, name:c.name};
+  }
+  function bgmUpdateMine(){
+    if (!bgmMine) return;
+    var mine = !!(BGM_LIST[bgmIdx] && BGM_LIST[bgmIdx].custom);
+    bgmMine.hidden = !mine;
+    if (!mine) return;
+    var p = bgmMineGet();
+    var editing = !p || bgmMineEditing;
+    if (bgmMineEmpty) bgmMineEmpty.hidden = !!p;
+    if (bgmMineForm) bgmMineForm.hidden = !editing;
+    if (bgmMineEdit){
+      bgmMineEdit.hidden = !p;
+      bgmMineEdit.textContent = bgmMineEditing ? "취소" : "링크 바꾸기";
+    }
+    if (bgmMineSaved) bgmMineSaved.hidden = !p || editing;
+    if (bgmMineUri && p) bgmMineUri.textContent = p.type + " · " + p.id;
+    if (bgmFrame) bgmFrame.hidden = !p;
+  }
+  function bgmMineApply(){
+    var raw = bgmMineInput ? bgmMineInput.value : "";
+    var p = bgmSpotifyParse(raw);
+    if (!p){
+      bgmMineSay((raw || "").trim()
+        ? "스포티파이 주소가 아니에요. open.spotify.com/playlist/… 또는 spotify:playlist:… 형식으로 붙여 넣어 주세요."
+        : "링크를 먼저 붙여 넣어 주세요.", true);
+      return;
+    }
+    bgmWrite(BGM_MINE_KEY, p.url);
+    bgmMineEditing = false;
+    if (bgmMineInput) bgmMineInput.value = "";
+    bgmMineSay("이 기기에 저장했어요. 이제 ⭐ 내 플레이리스트가 바로 열려요.");
+    bgmLoaded = false;
+    if (bgmFrame) bgmFrame.innerHTML = "";
+    bgmPaint();
+    bgmMount();
+  }
+  function bgmMineClear(){
+    try { localStorage.removeItem(BGM_MINE_KEY); } catch(e){}
+    bgmMineEditing = false;
+    bgmLoaded = false;
+    if (bgmFrame){ bgmFrame.innerHTML = ""; bgmFrame.hidden = true; }
+    if (bgmMineInput) bgmMineInput.value = "";
+    bgmPaint();
+  }
+
+  /* ---------- 🔀 셔플 ---------- */
+  function bgmPaintShuffle(){
+    if (!bgmShuffle) return;
+    bgmShuffle.classList.toggle("on", bgmShuffleOn);
+    bgmShuffle.setAttribute("aria-pressed", bgmShuffleOn ? "true" : "false");
+    bgmShuffle.title = bgmShuffleOn ? "셔플 켜짐 — 눌러서 끄기" : "셔플 (무작위 순서로 듣기)";
+    bgmShuffle.setAttribute("aria-label", bgmShuffleOn ? "셔플 끄기" : "셔플 켜기");
+  }
+  function bgmStep(dir){
+    if (bgmShuffleOn && BGM_TRACKS.length > 1){
+      var n = bgmTrk;
+      while (n === bgmTrk) n = Math.floor(Math.random() * BGM_TRACKS.length);
+      return n;
+    }
+    return bgmTrk + dir;
   }
 
   /* ---------- 스포티파이 채널 ---------- */
@@ -2293,17 +2444,36 @@ footer .xmasline{display:block;letter-spacing:6px;margin-top:4px;color:#c9a34a;o
 
   function bgmPaint(){
     var c = BGM_LIST[bgmIdx] || BGM_LIST[0];
-    if (bgmOpenLink) bgmOpenLink.href = "https://open.spotify.com/playlist/" + c.id;
-    if (bgmNow) bgmNow.textContent = c.name + " · Spotify";
+    var mine = c.custom ? bgmMineGet() : null;
+    if (bgmOpenLink){
+      bgmOpenLink.href = c.custom
+        ? (mine ? mine.url : "https://open.spotify.com/")
+        : "https://open.spotify.com/playlist/" + c.id;
+    }
+    if (bgmNow){
+      bgmNow.textContent = c.custom
+        ? (mine ? "내 플레이리스트 · Spotify" : "아직 링크가 없어요")
+        : c.name + " · Spotify";
+    }
     bgmRenderChips();
     bgmSyncPill();
+    bgmUpdateMine();
   }
 
   function bgmMount(){
-    if (!bgmFrame || bgmLoaded) return;
-    var c = BGM_LIST[bgmIdx] || BGM_LIST[0];
-    bgmFrame.innerHTML = '<iframe src="https://open.spotify.com/embed/playlist/' + c.id +
-      '?utm_source=generator&theme=0" title="' + c.name + ' Spotify 플레이리스트" frameborder="0" ' +
+    if (!bgmFrame) return;
+    var t = bgmSpotifyTarget();
+    if (!t){
+      bgmFrame.innerHTML = "";
+      bgmFrame.hidden = true;
+      bgmLoaded = false;
+      bgmUpdateMine();
+      return;
+    }
+    bgmFrame.hidden = false;
+    if (bgmLoaded) return;
+    bgmFrame.innerHTML = '<iframe src="https://open.spotify.com/embed/' + t.type + '/' + t.id +
+      '?utm_source=generator&theme=0" title="' + (t.name || "내 플레이리스트") + ' Spotify 플레이리스트" frameborder="0" ' +
       'allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" ' +
       'referrerpolicy="strict-origin-when-cross-origin"></iframe>';
     bgmLoaded = true;
@@ -2313,12 +2483,17 @@ footer .xmasline{display:block;letter-spacing:6px;margin-top:4px;color:#c9a34a;o
     if (!BGM_LIST[i]) return;
     var changed = (i !== bgmIdx);
     bgmIdx = i;
+    bgmMineEditing = false;
+    bgmMineSay("");
     bgmWrite("gulbi.bgm.chan", BGM_LIST[i].key);
     bgmPaint();
     if (changed){
       bgmLoaded = false;
       if (bgmFrame) bgmFrame.innerHTML = "";
       bgmMount();
+    }
+    if (BGM_LIST[i].custom && !bgmMineGet() && bgmMineInput){
+      try { bgmMineInput.focus({ preventScroll:true }); } catch(e){}
     }
   }
 
@@ -2524,6 +2699,8 @@ footer .xmasline{display:block;letter-spacing:6px;margin-top:4px;color:#c9a34a;o
         (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1))) bgmIosNote.hidden = false;
     var bgmSavedMode = bgmRead("gulbi.bgm.mode");
     bgmMode = (bgmSavedMode === "spotify") ? "spotify" : "play";
+    bgmShuffleOn = bgmRead("gulbi.bgm.shuffle") === "1";
+    bgmPaintShuffle();
 
     bgmPaint();
     bgmPaintTrackHead();
@@ -2543,8 +2720,29 @@ footer .xmasline{display:block;letter-spacing:6px;margin-top:4px;color:#c9a34a;o
     if (bgmTabPlay) bgmTabPlay.addEventListener("click", function(){ bgmShow(); bgmSetMode("play"); });
     if (bgmTabSpot) bgmTabSpot.addEventListener("click", function(){ bgmShow(); bgmSetMode("spotify"); });
     if (bgmPlayBtn) bgmPlayBtn.addEventListener("click", bgmPlayPause);
-    if (bgmPrev) bgmPrev.addEventListener("click", function(){ bgmLoadTrack(bgmTrk - 1, true); });
-    if (bgmNext) bgmNext.addEventListener("click", function(){ bgmLoadTrack(bgmTrk + 1, true); });
+    if (bgmPrev) bgmPrev.addEventListener("click", function(){ bgmLoadTrack(bgmStep(-1), true); });
+    if (bgmNext) bgmNext.addEventListener("click", function(){ bgmLoadTrack(bgmStep(1), true); });
+    if (bgmShuffle) bgmShuffle.addEventListener("click", function(){
+      bgmShuffleOn = !bgmShuffleOn;
+      bgmWrite("gulbi.bgm.shuffle", bgmShuffleOn ? "1" : "0");
+      bgmPaintShuffle();
+    });
+    if (bgmMineSave) bgmMineSave.addEventListener("click", bgmMineApply);
+    if (bgmMineInput) bgmMineInput.addEventListener("keydown", function(e){
+      if (e.key === "Enter"){ e.preventDefault(); bgmMineApply(); }
+    });
+    if (bgmMineEdit) bgmMineEdit.addEventListener("click", function(){
+      bgmMineEditing = !bgmMineEditing;
+      bgmMineSay("");
+      bgmUpdateMine();
+      if (bgmMineEditing && bgmMineInput){
+        var p = bgmMineGet();
+        bgmMineInput.value = p ? p.url : "";
+        try { bgmMineInput.focus({ preventScroll:true }); } catch(e){}
+        try { bgmMineInput.select(); } catch(e){}
+      }
+    });
+    if (bgmMineDel) bgmMineDel.addEventListener("click", bgmMineClear);
     if (bgmVol) bgmVol.addEventListener("input", function(){
       bgmVolVal = parseInt(bgmVol.value, 10) || 0;
       bgmVol.style.setProperty("--v", bgmVolVal + "%");
@@ -2573,7 +2771,7 @@ footer .xmasline{display:block;letter-spacing:6px;margin-top:4px;color:#c9a34a;o
       bgmAudio.addEventListener("loadedmetadata", function(){ bgmPaintSeek(); bgmRefreshRowTimes(); });
       bgmAudio.addEventListener("play", bgmPaintState);
       bgmAudio.addEventListener("pause", bgmPaintState);
-      bgmAudio.addEventListener("ended", function(){ bgmLoadTrack(bgmTrk + 1, true); });   /* 자동 다음 곡 */
+      bgmAudio.addEventListener("ended", function(){ bgmLoadTrack(bgmStep(1), true); });   /* 자동 다음 곡 (/셔플) */
       bgmAudio.addEventListener("error", function(){ bgmPaintState(); });
     }
     document.addEventListener("keydown", function(e){
@@ -2586,11 +2784,26 @@ footer .xmasline{display:block;letter-spacing:6px;margin-top:4px;color:#c9a34a;o
     mode: function(){ return bgmMode; },
     setMode: bgmSetMode,
     show: bgmShow, hide: bgmHide, stop: bgmStop,
-    play: bgmPlayPause, next: function(){ bgmLoadTrack(bgmTrk + 1, true); }, prev: function(){ bgmLoadTrack(bgmTrk - 1, true); },
+    play: bgmPlayPause, next: function(){ bgmLoadTrack(bgmStep(1), true); }, prev: function(){ bgmLoadTrack(bgmStep(-1), true); },
     pick: bgmPickTrack,
+    tracks: function(){ return BGM_TRACKS.map(function(t){ return { key:t.key, name:t.name, src:t.src, len:t.len }; }); },
+    shuffle: function(v){ if (v !== undefined){ bgmShuffleOn = !!v; bgmWrite("gulbi.bgm.shuffle", bgmShuffleOn ? "1" : "0"); bgmPaintShuffle(); } return bgmShuffleOn; },
+    custom: function(v){
+      if (v === undefined) return bgmMineGet();
+      if (v === null){ bgmMineClear(); return null; }
+      var p = bgmSpotifyParse(v);
+      if (!p) return null;
+      bgmWrite(BGM_MINE_KEY, p.url);
+      bgmLoaded = false;
+      if (bgmFrame) bgmFrame.innerHTML = "";
+      bgmPaint(); bgmMount();
+      return bgmMineGet();
+    },
+    saveMine: bgmMineApply,
     state: function(){
       return {
         mode: bgmMode, trk: bgmTrk, track: (BGM_TRACKS[bgmTrk] || {}).name,
+        chan: (BGM_LIST[bgmIdx] || {}).key, mine: bgmMineGet(), shuffle: bgmShuffleOn,
         src: bgmAudioSrc(), paused: bgmAudio ? bgmAudio.paused : null,
         time: bgmAudio ? bgmAudio.currentTime : null,
         duration: bgmAudio ? bgmAudio.duration : null,
