@@ -564,6 +564,53 @@ footer .xmasline{display:block;letter-spacing:6px;margin-top:4px;color:#c9a34a;o
   .org-head h3{font-size:15px}
   .waitroom .wr-door{border-width:2px}
 }
+/* ---------- 🎵 BGM 미니 플레이어 ---------- */
+.bgmwrap{position:fixed;inset:0;z-index:160;pointer-events:none}
+.bgm-bd{position:absolute;inset:0;background:rgba(6,12,10,.46);opacity:0;transition:opacity .24s ease}
+.bgmwrap.on .bgm-bd{opacity:1;pointer-events:auto}
+.bgmpanel{position:absolute;right:18px;bottom:18px;width:min(392px,calc(100% - 20px));
+  display:flex;flex-direction:column;max-height:calc(100% - 24px);overflow:hidden;
+  background:linear-gradient(180deg,#fffaf1,#f8eedb);border:1px solid #e3d2b2;border-radius:20px;
+  box-shadow:0 26px 60px rgba(0,0,0,.5),inset 0 1px 0 #fff;color:#2c231c;
+  transform:translateY(calc(100% + 46px));opacity:.001;pointer-events:none;
+  transition:transform .3s cubic-bezier(.2,.9,.3,1),opacity .2s}
+.bgmwrap.on .bgmpanel{transform:translateY(0);opacity:1;pointer-events:auto}
+.bgm-top{display:flex;align-items:center;gap:9px;padding:12px 13px 9px}
+.bgm-top .bt-ico{flex:none;width:32px;height:32px;border-radius:11px;display:grid;place-items:center;font-size:15px;
+  background:linear-gradient(160deg,#1d2c4d,#0e1830);color:#f6e6bf;box-shadow:0 4px 10px rgba(0,0,0,.25)}
+.bgm-top h3{margin:0;font-size:13.5px;letter-spacing:-.2px}
+.bgm-top p{margin:1px 0 0;font-size:10px;color:#8a7a63}
+.bgm-x{margin-left:auto;flex:none;border:0;background:#f0e5cf;color:#7a6852;width:26px;height:26px;border-radius:9px;
+  font:inherit;font-size:12px;line-height:1;cursor:pointer}
+.bgm-x:hover{background:#e7d8bd}
+.bgm-chans{display:flex;gap:6px;flex-wrap:wrap;padding:0 13px 10px}
+.bgmchan{font:inherit;font-size:10.5px;font-weight:800;border-radius:999px;padding:7px 10px;cursor:pointer;
+  background:#fffdf8;border:1px solid #e2d3b8;color:#7c6a55;transition:.16s}
+.bgmchan:hover{border-color:#cbb287}
+.bgmchan.on{background:linear-gradient(160deg,#1d2c4d,#0e1830);color:#f7e7bf;border-color:#d4af37;
+  box-shadow:0 6px 14px rgba(20,30,50,.28)}
+.bgmframe{flex:none;height:352px;margin:0 10px;border-radius:14px;overflow:hidden;background:#121212;border:1px solid #0b0b0b}
+.bgmframe iframe{display:block;width:100%;height:100%;border:0}
+.bgm-foot{display:flex;align-items:center;gap:8px;padding:9px 13px 12px;font-size:10px;color:#8a7a63;line-height:1.4}
+.bgm-foot a{margin-left:auto;flex:none;font-weight:800;color:#1d4ed8;text-decoration:none;font-size:10.5px}
+.bgmdock{position:fixed;right:16px;bottom:16px;z-index:155;display:none;align-items:center;gap:6px}
+.bgmdock.on{display:flex}
+.bgmpill{display:inline-flex;align-items:center;gap:7px;font:inherit;font-size:11px;font-weight:800;cursor:pointer;
+  border-radius:999px;padding:9px 13px;border:1px solid #d4af37;color:#f7e7bf;
+  background:linear-gradient(160deg,#1d2c4d,#0e1830);box-shadow:0 12px 26px rgba(0,0,0,.45)}
+.bgmpill b{font-weight:800;letter-spacing:-.1px}
+.bgmpill .pdot{width:7px;height:7px;border-radius:50%;background:#7fd7a3;box-shadow:0 0 0 3px rgba(127,215,163,.2)}
+.bgmpillstop{flex:none;width:30px;height:30px;border-radius:50%;cursor:pointer;font:inherit;font-size:11px;
+  border:1px solid #d4af37;background:rgba(14,24,48,.94);color:#f0d79a;box-shadow:0 10px 20px rgba(0,0,0,.4)}
+.pin.bgmpin{font-family:inherit;cursor:pointer;font-size:calc(10.5px / var(--k));font-weight:800;
+  background:linear-gradient(180deg,#20305a,#101c34);color:#f7e7bf;border:1px solid #d4af37;
+  box-shadow:0 8px 18px rgba(0,0,0,.45),0 0 0 3px rgba(212,175,55,.14)}
+.pin.bgmpin:after{background:linear-gradient(#e6c874,#8a6d1f)}
+@media (max-width:640px){
+  .bgmpanel{right:8px;left:8px;bottom:8px;width:auto;border-radius:18px;max-height:calc(100% - 16px)}
+  .bgmdock{right:10px;bottom:10px}
+  .bgmpill{font-size:10.5px;padding:8px 11px}
+}
 @media (prefers-reduced-motion:reduce){
   .ch.walk .sp,.ch.idle .sp,.flake{animation:none !important}
   .map .bgimg{transition:none}
@@ -624,6 +671,7 @@ footer .xmasline{display:block;letter-spacing:6px;margin-top:4px;color:#c9a34a;o
     <section class="pane on" id="pane-map" role="tabpanel" aria-label="오피스 맵">
       <div class="chips">
         <button class="chip btn" id="chatBtn" aria-pressed="true">💬 수다 모드 ON</button>
+        <button class="chip btn" id="bgmBtn" aria-pressed="false" aria-haspopup="dialog" aria-controls="bgmPanel">🎵 BGM</button>
         <button class="chip btn" id="demoBtn" aria-pressed="false">▶ 작업 말풍선 시연</button>
         <span class="chip"><span class="gdot"></span><b id="chipStaff">7</b>명 근무</span>
         <span class="chip hide-m">🪙 정리함 · 📁 전용함</span>
@@ -675,6 +723,10 @@ footer .xmasline{display:block;letter-spacing:6px;margin-top:4px;color:#c9a34a;o
           <a class="pin" id="pinDrive" style="left:88.2%;top:81.5%;z-index:908" href="https://drive.google.com/drive/folders/1Iquv6Vp7wwh0plEk8N8w2x9AyWIVwpxa"
              target="_blank" rel="noopener"><span class="pe">📁</span>비서실전용함</a>
 
+          <!-- 🎄 라운지 · 크리스마스 트리 옆 BGM 핀 -->
+          <button type="button" class="pin bgmpin" id="pinBgm" style="left:93.4%;top:30.5%;z-index:1215"
+            aria-label="라운지 BGM — 크리스마스 음악 플레이어 열기"><span class="pe">🎵</span>BGM</button>
+
           <!-- 9시 쪽 · 굴비 회장실 대기실 -->
           <div class="waitroom" id="waitRoom" aria-hidden="true">
             <span class="wr-glow"></span>
@@ -711,7 +763,7 @@ footer .xmasline{display:block;letter-spacing:6px;margin-top:4px;color:#c9a34a;o
 
       <div class="sec"><h2>구역 · 자리</h2><span>7곳</span></div>
       <div id="zoneList" class="zonelist"></div>
-      <p class="note">캐릭터를 누르면 그 요원의 3D 클레이 카드가 열려요. 캐릭터들은 데스크·회의실·라운지·자료실·현관 사이를 걸어 다니고, 수다 모드가 켜져 있으면 서로 대화를 주고받아요. 🪙 비서실정리함은 노션, 📁 비서실전용함은 구글 드라이브로 바로 열립니다. <b>9시 쪽 대기실</b>의 🚪 문을 누르면 굴비 회장실로 들어가요.</p>
+      <p class="note">캐릭터를 누르면 그 요원의 3D 클레이 카드가 열려요. 캐릭터들은 데스크·회의실·라운지·자료실·현관 사이를 걸어 다니고, 수다 모드가 켜져 있으면 서로 대화를 주고받아요. 🪙 비서실정리함은 노션, 📁 비서실전용함은 구글 드라이브로 바로 열립니다. <b>9시 쪽 대기실</b>의 🚪 문을 누르면 굴비 회장실로 들어가요. 라운지 트리 옆 <b>🎵 BGM</b>을 누르면 크리스마스 재즈·캐롤이 흘러나와요.</p>
     </section>
 
     <!-- ============ 비서현황 ============ -->
@@ -802,6 +854,33 @@ footer .xmasline{display:block;letter-spacing:6px;margin-top:4px;color:#c9a34a;o
   <footer>보리 · 굴비 회장님 전용 비서실 🎄<br>3D 클레이 오피스 · <span id="footStamp">—</span>
     <span class="xmasline" aria-hidden="true">✦ 🎁 ✦ 🔔 ✦</span>
   </footer>
+</div>
+
+<!-- ============ 🎵 BGM 미니 플레이어 ============ -->
+<div class="bgmwrap" id="bgmWrap">
+  <div class="bgm-bd" id="bgmBd"></div>
+  <section class="bgmpanel" id="bgmPanel" role="dialog" aria-modal="false" aria-labelledby="bgmTitle" aria-hidden="true">
+    <div class="bgm-top">
+      <span class="bt-ico" aria-hidden="true">🎵</span>
+      <div>
+        <h3 id="bgmTitle">비서실 BGM</h3>
+        <p>라운지 트리 옆에서 흘러나오는 크리스마스 음악</p>
+      </div>
+      <button type="button" class="bgm-x" id="bgmClose" aria-label="BGM 패널 닫기">✕</button>
+    </div>
+    <div class="bgm-chans" id="bgmChans" role="group" aria-label="BGM 채널 선택"></div>
+    <div class="bgmframe" id="bgmFrame"></div>
+    <div class="bgm-foot">
+      <span id="bgmNow">크리스마스 재즈 · Spotify</span>
+      <a id="bgmOpenLink" href="https://open.spotify.com/playlist/37i9dQZF1DX5D4gDh3HAsM" target="_blank" rel="noopener">Spotify에서 열기 ↗</a>
+    </div>
+  </section>
+</div>
+<div class="bgmdock" id="bgmDock">
+  <button type="button" class="bgmpill" id="bgmPill" aria-label="BGM 다시 열기">
+    <span aria-hidden="true">🎵</span><b id="bgmPillName">크리스마스 재즈</b><span class="pdot" aria-hidden="true"></span>
+  </button>
+  <button type="button" class="bgmpillstop" id="bgmStopBtn" aria-label="BGM 끄기">✕</button>
 </div>
 
 <!-- ============ 굴비 회장실 ============ -->
@@ -2058,6 +2137,113 @@ footer .xmasline{display:block;letter-spacing:6px;margin-top:4px;color:#c9a34a;o
   });
   if (location.hash === "#chairman") setTimeout(openOffice, 260);
 
+  /* =====================================================
+     🎵 BGM — 스포티파이 공식 플레이리스트 미니 플레이어
+  ===================================================== */
+  var BGM_LIST = [
+    {key:"jazz",  chip:"🎷 크리스마스 재즈", name:"크리스마스 재즈", id:"37i9dQZF1DX5D4gDh3HAsM"},
+    {key:"carol", chip:"🎄 크리스마스 캐롤", name:"크리스마스 캐롤", id:"37i9dQZF1DX6R7QUWePReA"},
+    {key:"cozy",  chip:"☕ 코지 피아노",     name:"코지 피아노",     id:"37i9dQZF1DXbPHTEEyQ6Hv"}
+  ];
+  var bgmWrap = $("#bgmWrap"), bgmPanel = $("#bgmPanel"), bgmFrame = $("#bgmFrame"),
+      bgmDock = $("#bgmDock"), bgmPill = $("#bgmPill"), bgmPillName = $("#bgmPillName"),
+      bgmBtn = $("#bgmBtn"), bgmOpenLink = $("#bgmOpenLink"), bgmNow = $("#bgmNow");
+  var bgmIdx = 0, bgmLoaded = false;
+
+  function bgmRead(k){ try { return localStorage.getItem(k); } catch(e){ return null; } }
+  function bgmWrite(k, v){ try { localStorage.setItem(k, v); } catch(e){} }
+
+  function bgmRenderChips(){
+    var box = $("#bgmChans");
+    if (!box) return;
+    box.innerHTML = BGM_LIST.map(function(c, i){
+      return '<button type="button" class="bgmchan' + (i === bgmIdx ? " on" : "") + '" data-bgm="' + i +
+        '" aria-pressed="' + (i === bgmIdx ? "true" : "false") + '">' + c.chip + '</button>';
+    }).join("");
+    $$(".bgmchan", box).forEach(function(b){
+      b.addEventListener("click", function(){ bgmSelect(parseInt(b.getAttribute("data-bgm"), 10)); });
+    });
+  }
+
+  function bgmPaint(){
+    var c = BGM_LIST[bgmIdx] || BGM_LIST[0];
+    if (bgmOpenLink) bgmOpenLink.href = "https://open.spotify.com/playlist/" + c.id;
+    if (bgmNow) bgmNow.textContent = c.name + " · Spotify";
+    if (bgmPillName) bgmPillName.textContent = c.name;
+    bgmRenderChips();
+  }
+
+  function bgmMount(){
+    if (!bgmFrame || bgmLoaded) return;
+    var c = BGM_LIST[bgmIdx] || BGM_LIST[0];
+    bgmFrame.innerHTML = '<iframe src="https://open.spotify.com/embed/playlist/' + c.id +
+      '?utm_source=generator&theme=0" title="' + c.name + ' Spotify 플레이리스트" frameborder="0" ' +
+      'allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" ' +
+      'referrerpolicy="strict-origin-when-cross-origin"></iframe>';
+    bgmLoaded = true;
+  }
+
+  function bgmSelect(i){
+    if (!BGM_LIST[i]) return;
+    var changed = (i !== bgmIdx);
+    bgmIdx = i;
+    bgmWrite("gulbi.bgm.chan", BGM_LIST[i].key);
+    bgmPaint();
+    if (changed){
+      bgmLoaded = false;
+      if (bgmFrame) bgmFrame.innerHTML = "";
+      bgmMount();
+    }
+  }
+
+  function bgmShow(){
+    if (!bgmWrap) return;
+    bgmMount();
+    bgmWrap.classList.add("on");
+    bgmPanel.setAttribute("aria-hidden", "false");
+    if (bgmBtn) bgmBtn.setAttribute("aria-pressed", "true");
+    if (bgmDock) bgmDock.classList.remove("on");
+  }
+
+  function bgmHide(){
+    if (!bgmWrap) return;
+    bgmWrap.classList.remove("on");
+    bgmPanel.setAttribute("aria-hidden", "true");
+    if (bgmBtn) bgmBtn.setAttribute("aria-pressed", "false");
+    if (bgmLoaded && bgmDock) bgmDock.classList.add("on");   /* 음악은 계속 흐르고, 아래 알약으로 돌아온다 */
+  }
+
+  function bgmToggle(){
+    if (bgmWrap && bgmWrap.classList.contains("on")) bgmHide(); else bgmShow();
+  }
+
+  function bgmStop(){
+    if (bgmFrame) bgmFrame.innerHTML = "";
+    bgmLoaded = false;
+    if (bgmDock) bgmDock.classList.remove("on");
+    if (bgmBtn) bgmBtn.setAttribute("aria-pressed", "false");
+    if (bgmBtn) bgmBtn.focus({ preventScroll:true });
+  }
+
+  if (bgmWrap){
+    var bgmSaved = bgmRead("gulbi.bgm.chan");
+    for (var bgmI = 0; bgmI < BGM_LIST.length; bgmI++){
+      if (BGM_LIST[bgmI].key === bgmSaved) bgmIdx = bgmI;
+    }
+    bgmPaint();
+    if (bgmBtn) bgmBtn.addEventListener("click", bgmToggle);
+    var bgmPin = $("#pinBgm");
+    if (bgmPin) bgmPin.addEventListener("click", function(e){ e.preventDefault(); e.stopPropagation(); bgmToggle(); });
+    var bgmX = $("#bgmClose"); if (bgmX) bgmX.addEventListener("click", bgmHide);
+    var bgmBd = $("#bgmBd"); if (bgmBd) bgmBd.addEventListener("click", bgmHide);
+    if (bgmPill) bgmPill.addEventListener("click", bgmShow);
+    var bgmStopBtn = $("#bgmStopBtn");
+    if (bgmStopBtn) bgmStopBtn.addEventListener("click", function(e){ e.stopPropagation(); bgmStop(); });
+    document.addEventListener("keydown", function(e){
+      if (e.key === "Escape" && bgmWrap.classList.contains("on")) bgmHide();
+    });
+  }
+
   /* 디버그 훅 (검증용) */
   window.__clay = {
     setSkin: setSkin,
@@ -2076,7 +2262,15 @@ footer .xmasline{display:block;letter-spacing:6px;margin-top:4px;color:#c9a34a;o
     closeOffice: closeOffice,
     openOrg: openOrg,
     closeOrg: closeOrg,
-    part: handlePart
+    part: handlePart,
+    bgm: {
+      show: bgmShow, hide: bgmHide, toggle: bgmToggle, stop: bgmStop, select: bgmSelect,
+      state: function(){
+        var f = bgmFrame && bgmFrame.querySelector("iframe");
+        return { idx: bgmIdx, chan: (BGM_LIST[bgmIdx] || {}).key, open: !!(bgmWrap && bgmWrap.classList.contains("on")),
+                 src: f ? f.getAttribute("src") : null, pill: !!(bgmDock && bgmDock.classList.contains("on")) };
+      }
+    }
   };
 })();
 </script>
