@@ -301,22 +301,22 @@ textarea{resize:vertical}
   background:radial-gradient(circle at 50% 45%,rgba(255,206,128,.34),rgba(255,196,110,.12) 55%,transparent 72%)}
 .wr-spill{position:absolute;left:162px;top:372px;width:76px;height:24px;border-radius:50%;
   background:radial-gradient(ellipse at 50% 20%,rgba(255,222,158,.62),transparent 74%)}
-.wr-rug{position:absolute;left:266px;top:404px;width:134px;height:64px;border-radius:50%;transform:rotate(-6deg);
-  background:radial-gradient(ellipse at 45% 35%,#e4d4b0,#cdb68b 72%,#b79c6e);
-  box-shadow:inset 0 0 14px rgba(110,80,40,.26),0 6px 11px rgba(60,40,10,.24)}
+.wr-rug{position:absolute;left:286px;top:416px;width:102px;height:50px;border-radius:50%;transform:rotate(-6deg);
+  background:radial-gradient(ellipse at 45% 35%,#ddcaa2,#c4a97c 72%,#a98c5f);
+  box-shadow:inset 0 0 12px rgba(110,80,40,.3),0 5px 9px rgba(60,40,10,.26)}
 .wr-sofa{position:absolute;left:286px;top:376px;width:106px;height:38px;border-radius:9px;transform:rotate(-2deg);
-  background:linear-gradient(180deg,#b06b52,#8b4d3a);
+  background:linear-gradient(180deg,#a5614a,#80452f);
   box-shadow:0 6px 11px rgba(50,25,10,.34),inset 0 -4px 7px rgba(60,20,10,.28),inset 0 1px 0 rgba(255,225,200,.45)}
 .wr-sofa:before{content:"";position:absolute;left:4px;right:4px;top:3px;height:10px;border-radius:5px;
   background:linear-gradient(180deg,#c68469,#a15b44);box-shadow:inset 0 1px 0 rgba(255,235,215,.55)}
 .wr-sofa:after{content:"";position:absolute;left:7px;right:7px;top:14px;height:14px;border-radius:6px;
-  background:repeating-linear-gradient(90deg,#f0e0c2 0 40px,#dcc8a4 40px 43px);
+  background:repeating-linear-gradient(90deg,#e5d3b3 0 40px,#d2bc98 40px 43px);
   box-shadow:inset 0 -2px 4px rgba(110,70,40,.2)}
-.wr-table{position:absolute;left:300px;top:424px;width:46px;height:24px;border-radius:50%;
+.wr-table{position:absolute;left:314px;top:424px;width:44px;height:23px;border-radius:50%;
   background:radial-gradient(ellipse at 40% 35%,#b07a44,#754a24 82%);box-shadow:0 5px 9px rgba(40,25,5,.4)}
 .wr-table:after{content:"";position:absolute;left:7px;top:5px;width:10px;height:7px;border-radius:3px;
   background:linear-gradient(#fff8e8,#e8d8b8);box-shadow:0 1px 2px rgba(0,0,0,.25)}
-.wr-plant{position:absolute;left:368px;top:438px;width:26px;height:30px;border-radius:50% 50% 44% 44%;
+.wr-plant{position:absolute;left:258px;top:400px;width:24px;height:28px;border-radius:50% 50% 44% 44%;
   background:radial-gradient(circle at 46% 34%,#84ae70,#3d6743 78%);box-shadow:0 3px 6px rgba(20,40,20,.38)}
 .wr-plant:after{content:"";position:absolute;left:6px;bottom:-6px;width:14px;height:8px;border-radius:3px 3px 5px 5px;
   background:linear-gradient(#c08a55,#8d5c2f)}
@@ -343,7 +343,8 @@ textarea{resize:vertical}
 .ov-main{display:block}
 .ov-col{min-width:0}
 @media (min-width:861px){
-  .ov-wrap{max-width:1060px}
+  .officeview .ov-scroll{display:flex;flex-direction:column}
+  .ov-wrap{max-width:1060px;margin:auto}
   .ov-main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,500px);gap:16px;align-items:start}
   .ov-diorama{margin-top:0}
   .ov-brand{padding:16px 17px}
@@ -873,10 +874,10 @@ footer .xmasline{display:block;letter-spacing:6px;margin-top:4px;color:#c9a34a;o
         <div class="ovd-head"><span>CHAIRMAN'S OFFICE · 4 PARTS</span><span class="r">핀을 눌러 이동</span></div>
         <div class="ovd-frame" id="ovFrame">
           <img class="ovd-img" src="assets/clay3d/chairman-office.jpg" alt="굴비 회장님 3D 클레이 회장실 디오라마 — 원목 책상 앞 의자에 앉은 회장님, 벽면 GULBI 1안 엠블럼, 크리스마스 트리와 가랜드" />
-          <button type="button" class="ovpin" data-part="notion" style="left:26%;top:41%"><span class="pi">🪙</span>비서실정리함</button>
-          <button type="button" class="ovpin" data-part="sched" style="left:37%;top:68%"><span class="pi">📅</span>일정·알림</button>
-          <button type="button" class="ovpin" data-part="drive" style="left:71%;top:86%"><span class="pi">📁</span>비서실전용함</button>
-          <button type="button" class="ovpin" data-part="order" style="left:75%;top:38%"><span class="pi">📋</span>비서실 지시</button>
+          <button type="button" class="ovpin" data-part="notion" style="left:25%;top:34%"><span class="pi">🪙</span>비서실정리함</button>
+          <button type="button" class="ovpin" data-part="sched" style="left:41%;top:63%"><span class="pi">📅</span>일정·알림</button>
+          <button type="button" class="ovpin" data-part="drive" style="left:72%;top:78%"><span class="pi">📁</span>비서실전용함</button>
+          <button type="button" class="ovpin" data-part="order" style="left:76%;top:23%"><span class="pi">📋</span>비서실 지시</button>
         </div>
         <p class="ovd-cap">9시 쪽 대기실에서 문을 열고 들어오면 이 방이에요. 회장님 자리는 늘 켜 두었습니다.</p>
       </div>
