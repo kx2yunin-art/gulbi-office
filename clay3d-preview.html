@@ -78,6 +78,11 @@ body[data-skin="pastel"] .sb-k{color:#9a8364}
   box-shadow:0 6px 16px rgba(220,180,90,.32)}
 body[data-skin="pastel"] .skinbtn{background:rgba(255,255,255,.7);border-color:#e6d6bc;color:#6b543a}
 body[data-skin="pastel"] .skinbtn.on{background:linear-gradient(160deg,#ffd9b0,#e8a86d);color:#3a2410;border-color:#f0c193}
+/* 🌓 자동 모드: 자동 버튼이 켜지고, 지금 따라가는 스킨은 점선 테두리로 표시 */
+.skinbtn .sb-auto{font-size:10.5px;font-weight:800;opacity:.78;margin-left:4px;letter-spacing:.2px}
+.skinbtn.on .sb-auto{opacity:.9}
+.skinbtn.auto{background:rgba(255,233,179,.16);border-style:dashed;border-color:rgba(255,233,179,.75);color:#ffe9b3}
+body[data-skin="pastel"] .skinbtn.auto{background:rgba(255,255,255,.5);border-color:#e0a877;color:#a4582a}
 
 /* ---------- tabs ---------- */
 .tabs{display:flex;gap:5px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);
@@ -605,6 +610,7 @@ footer .xmasline{display:block;letter-spacing:6px;margin-top:4px;color:#c9a34a;o
 
   <nav class="skinbar" aria-label="배경 스킨">
     <span class="sb-k">SKIN</span>
+    <button class="skinbtn" id="autoSkinBtn" aria-pressed="false" title="낮·밤에 맞춰 스킨을 자동으로 바꿔요">🌓 자동<span class="sb-auto" id="autoBand" hidden>(밤)</span></button>
     <button class="skinbtn on" data-skin-btn="xmas" aria-pressed="true">🎄 크리스마스</button>
     <button class="skinbtn" data-skin-btn="pastel" aria-pressed="false">☀️ 파스텔 클레이</button>
     <button class="skinbtn" data-skin-btn="night" aria-pressed="false">🌙 다크 나이트</button>
@@ -1127,19 +1133,75 @@ footer .xmasline{display:block;letter-spacing:6px;margin-top:4px;color:#c9a34a;o
   /* =====================================================
      스킨
   ===================================================== */
-  function setSkin(skin){
+  var SKIN_KEY = "gulbi-clay3d-skin";
+  var SKIN_MODE_KEY = "gulbi-clay3d-skin-mode";   /* "auto" | "manual" */
+  var DAY_FROM = 6, NIGHT_FROM = 18;               /* 06:00–17:59 낮 · 18:00–05:59 밤 */
+  var currentSkin = "xmas", skinAuto = false;
+
+  function skinByHour(h){
+    h = (typeof h === "number") ? h : new Date().getHours();
+    return (h >= DAY_FROM && h < NIGHT_FROM) ? "xmas" : "night";
+  }
+  function bandName(skin){ return skin === "night" ? "밤" : "낮"; }
+
+  function setSkin(skin, opts){
+    opts = opts || {};
+    currentSkin = skin;
+    skinAuto = opts.auto === true;
     document.body.setAttribute("data-skin", skin);
     $$(".bgimg").forEach(function(im){ im.classList.toggle("on", im.getAttribute("data-skin-img") === skin); });
     $$("[data-skin-btn]").forEach(function(b){
-      var on = b.getAttribute("data-skin-btn") === skin;
+      var active = b.getAttribute("data-skin-btn") === skin;
+      var on = active && !skinAuto;
       b.classList.toggle("on", on);
+      b.classList.toggle("auto", active && skinAuto);
       b.setAttribute("aria-pressed", on ? "true" : "false");
     });
-    try { localStorage.setItem("gulbi-clay3d-skin", skin); } catch(e){}
+    var ab = document.getElementById("autoSkinBtn");
+    if (ab){
+      ab.classList.toggle("on", skinAuto);
+      ab.setAttribute("aria-pressed", skinAuto ? "true" : "false");
+      ab.title = skinAuto
+        ? "자동 모드 · 지금은 " + bandName(skin) + "이라 " + (skin === "night" ? "다크 나이트" : "크리스마스") + " 스킨이에요"
+        : "누르면 지금 시간대(" + bandName(skinByHour()) + ") 스킨으로 자동 전환해요";
+    }
+    var band = document.getElementById("autoBand");
+    if (band){
+      band.textContent = "(" + bandName(skin) + ")";
+      band.hidden = !skinAuto;
+    }
+    try {
+      localStorage.setItem(SKIN_KEY, skin);
+      localStorage.setItem(SKIN_MODE_KEY, skinAuto ? "auto" : "manual");
+    } catch(e){}
   }
+
+  function applyAuto(){
+    setSkin(skinByHour(), { auto: true });
+  }
+
+  /* 자동 모드: 1분마다 시간대 확인 → 바뀌었으면 자동 전환 */
+  function autoTick(){
+    if (!skinAuto) return;
+    if (skinByHour() !== currentSkin) applyAuto();
+  }
+
+  var autoBtnEl = document.getElementById("autoSkinBtn");
+  if (autoBtnEl) autoBtnEl.addEventListener("click", function(){ applyAuto(); });
   $$("[data-skin-btn]").forEach(function(b){
-    b.addEventListener("click", function(){ setSkin(b.getAttribute("data-skin-btn")); });
+    b.addEventListener("click", function(){ setSkin(b.getAttribute("data-skin-btn"), { auto: false }); });
   });
+  setInterval(autoTick, 60000);
+  document.addEventListener("visibilitychange", function(){ if (!document.hidden) autoTick(); });
+  window.addEventListener("focus", autoTick);
+
+  (function initSkin(){
+    var mode = null, saved = null;
+    try { mode = localStorage.getItem(SKIN_MODE_KEY); saved = localStorage.getItem(SKIN_KEY); } catch(e){}
+    if (mode === "auto"){ applyAuto(); return; }
+    if (saved === "xmas" || saved === "pastel" || saved === "night"){ setSkin(saved, { auto: false }); return; }
+    setSkin("xmas", { auto: false });
+  })();
 
   /* =====================================================
      눈
@@ -1825,11 +1887,6 @@ footer .xmasline{display:block;letter-spacing:6px;margin-top:4px;color:#c9a34a;o
   /* =====================================================
      시작
   ===================================================== */
-  try {
-    var saved = localStorage.getItem("gulbi-clay3d-skin");
-    if (saved === "xmas" || saved === "pastel" || saved === "night") setSkin(saved);
-  } catch(e){}
-
   tickClock(); setInterval(tickClock, 1000);
   layout();
   loadStatus(true);
@@ -2019,6 +2076,9 @@ footer .xmasline{display:block;letter-spacing:6px;margin-top:4px;color:#c9a34a;o
   /* 디버그 훅 (검증용) */
   window.__clay = {
     setSkin: setSkin,
+    auto: applyAuto,
+    autoTick: autoTick,
+    skinState: function(){ return { skin: document.body.getAttribute("data-skin"), auto: skinAuto, band: bandName(currentSkin) }; },
     openChar: openChar,
     closeSheet: closeSheet,
     view: view,
