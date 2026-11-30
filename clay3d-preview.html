@@ -200,6 +200,7 @@ body[data-skin="night"] .pin{background:linear-gradient(180deg,#2a3350,#1b2238);
 .lg.work{color:#ffe1ab}
 .lg.done{color:#bfe7c5}
 .lg.logo1{color:#ffe6a8}.lg.logo2{color:#bcd8ff}
+.lg.luxe{color:#f6e3ae;border-color:rgba(212,175,55,.55);background:rgba(212,175,55,.1)}
 body[data-skin="pastel"] .lg{background:rgba(255,255,255,.7);color:#6b543a;border-color:#e6d6bc}
 
 /* zone cards */
@@ -283,6 +284,173 @@ textarea{resize:vertical}
 .memo .dt{font-size:9.5px;color:#a79578;margin-top:3px}
 .empty{font-size:11px;color:#a79578;padding:12px;text-align:center}
 
+/* ---------- 9시 쪽 · 굴비 회장실 대기실 ---------- */
+.pin.luxe{font-family:inherit;cursor:pointer;background:linear-gradient(180deg,#1d2c4d,#0e1830);
+  color:#f7e7bf;border:1px solid #d4af37;font-weight:800;letter-spacing:.02em;
+  box-shadow:0 8px 20px rgba(0,0,0,.45),0 0 0 3px rgba(212,175,55,.16),inset 0 1px 0 rgba(255,235,190,.25)}
+.pin.luxe:after{background:linear-gradient(#e6c874,#8a6d1f);width:2px}
+.pin.luxe:hover{box-shadow:0 12px 26px rgba(0,0,0,.5),0 0 0 5px rgba(212,175,55,.26)}
+.pin.luxe.glow{animation:luxePulse 3s ease-in-out infinite}
+@keyframes luxePulse{
+  0%,100%{box-shadow:0 8px 20px rgba(0,0,0,.45),0 0 0 3px rgba(212,175,55,.16)}
+  50%{box-shadow:0 10px 26px rgba(0,0,0,.5),0 0 0 7px rgba(212,175,55,.3)}
+}
+.waitroom{position:absolute;left:0;top:0;width:1586px;height:992px;pointer-events:none;z-index:2}
+.wr-glow{position:absolute;left:112px;top:346px;width:360px;height:204px;border-radius:50%;
+  background:radial-gradient(circle at 50% 45%,rgba(255,206,128,.36),rgba(255,196,110,.13) 55%,transparent 72%)}
+.wr-spill{position:absolute;left:148px;top:384px;width:104px;height:38px;border-radius:50%;
+  background:radial-gradient(ellipse at 50% 30%,rgba(255,218,150,.6),transparent 72%)}
+.wr-rug{position:absolute;left:210px;top:428px;width:198px;height:84px;border-radius:50%;transform:rotate(-7deg);
+  background:radial-gradient(ellipse at 45% 35%,#f2e7cf,#dcc9a5 72%,#c7b088);
+  box-shadow:inset 0 0 16px rgba(120,90,50,.2),0 7px 13px rgba(60,40,10,.2)}
+.wr-sofa{position:absolute;left:328px;top:430px;width:106px;height:46px;border-radius:13px;transform:rotate(-7deg);
+  background:linear-gradient(180deg,#f0e4c9,#d8c39a);
+  box-shadow:0 6px 11px rgba(50,35,10,.3),inset 0 -4px 7px rgba(120,90,50,.22),inset 0 2px 0 rgba(255,255,255,.5)}
+.wr-sofa:before{content:"";position:absolute;left:5px;right:5px;top:4px;height:13px;border-radius:6px;
+  background:linear-gradient(180deg,#e4d3b0,#c9b087);box-shadow:inset 0 1px 0 rgba(255,255,255,.55)}
+.wr-sofa:after{content:"";position:absolute;left:9px;right:9px;top:18px;height:17px;border-radius:7px;
+  background:repeating-linear-gradient(90deg,#efe2c4 0 40px,#e2d0ac 40px 44px);
+  box-shadow:inset 0 -2px 4px rgba(120,90,50,.18)}
+.wr-table{position:absolute;left:264px;top:452px;width:58px;height:30px;border-radius:50%;
+  background:radial-gradient(ellipse at 40% 35%,#b07a44,#7a4d26 82%);box-shadow:0 5px 9px rgba(40,25,5,.38)}
+.wr-table:after{content:"";position:absolute;left:8px;top:6px;width:11px;height:8px;border-radius:3px;
+  background:linear-gradient(#fff8e8,#e8d8b8);box-shadow:0 1px 2px rgba(0,0,0,.25)}
+.wr-plant{position:absolute;left:236px;top:396px;width:28px;height:32px;border-radius:50% 50% 44% 44%;
+  background:radial-gradient(circle at 46% 34%,#82ac6e,#3f6b45 78%);box-shadow:0 3px 6px rgba(20,40,20,.35)}
+.wr-plant:after{content:"";position:absolute;left:7px;bottom:-6px;width:15px;height:8px;border-radius:3px 3px 5px 5px;
+  background:linear-gradient(#c08a55,#8d5c2f)}
+.wr-door{pointer-events:auto;cursor:pointer;position:absolute;left:158px;top:328px;width:58px;height:62px;
+  transform:skewY(5deg);transform-origin:50% 100%;border:2px solid #d4af37;border-radius:5px 5px 2px 2px;padding:0;
+  background:linear-gradient(100deg,#7d4c25,#a2692f 42%,#6a3d1c);
+  box-shadow:0 7px 13px rgba(0,0,0,.4),inset 0 0 0 1px rgba(255,225,170,.22);transition:filter .2s}
+.wr-door:after{content:"";position:absolute;right:6px;top:50%;width:5px;height:5px;border-radius:50%;
+  background:#f3d98e;box-shadow:0 0 5px rgba(255,220,140,.9)}
+.wr-door:hover{filter:brightness(1.12)}
+.wr-door b{position:absolute;left:50%;top:7px;transform:translateX(-50%);font-size:7px;letter-spacing:.4px;
+  font-weight:800;color:#f0d79a;background:#13203a;border:1px solid #c9a34a;border-radius:3px;padding:1px 4px;white-space:nowrap}
+
+/* ---------- 굴비 회장실 뷰 ---------- */
+.officeview{position:fixed;inset:0;z-index:200;display:none;color:#2c231c;
+  background:radial-gradient(120% 80% at 50% 0%,#fffaf1 0%,#f8eedb 58%,#efe0c6 100%)}
+.officeview.on{display:block;animation:ovIn .32s ease both}
+@keyframes ovIn{from{opacity:0}to{opacity:1}}
+.officeview .ov-scroll{position:relative;height:100%;overflow-y:auto;overflow-x:hidden;
+  padding:12px 14px 34px;-webkit-overflow-scrolling:touch}
+.ov-wrap{max-width:720px;margin:0 auto}
+.ov-doors{position:absolute;inset:0;z-index:9;pointer-events:none;display:none;background:#0d1730}
+.officeview.door .ov-doors{display:block}
+.ovd{position:absolute;top:0;bottom:0;width:50.4%;
+  background:linear-gradient(90deg,#1a2742,#243354 58%,#131d33);
+  box-shadow:inset 0 0 80px rgba(0,0,0,.6);transition:transform .74s cubic-bezier(.4,0,.2,1)}
+.ovd.l{left:0;transform-origin:left center}
+.ovd.r{right:0;transform-origin:right center}
+.ovd.l:after,.ovd.r:after{content:"";position:absolute;top:0;bottom:0;width:3px;
+  background:linear-gradient(#d4af37,#8a6d1f,#d4af37)}
+.ovd.l:after{right:0}.ovd.r:after{left:0}
+.officeview.open .ovd.l{transform:translateX(-101%)}
+.officeview.open .ovd.r{transform:translateX(101%)}
+.ov-top{position:sticky;top:-12px;z-index:20;display:flex;align-items:center;gap:8px;padding:10px 0 9px;
+  background:linear-gradient(#fbf2e2 62%,rgba(251,242,226,0))}
+.ov-back{border:1px solid #ddc69a;background:#fffdf7;color:#5b4a34;font:inherit;font-size:12px;font-weight:800;
+  border-radius:999px;padding:9px 14px;cursor:pointer;box-shadow:0 4px 12px rgba(120,90,40,.14)}
+.ov-back:hover{background:#fff6e4}
+.ov-orgbtn{margin-left:auto;border:1px solid #d4af37;background:linear-gradient(180deg,#1f2f52,#101a30);
+  color:#f3e3bd;font:inherit;font-size:12px;font-weight:800;border-radius:999px;padding:9px 14px;cursor:pointer;
+  box-shadow:0 6px 16px rgba(20,30,60,.3);display:inline-flex;align-items:center;gap:5px}
+.ov-orgbtn:hover{background:linear-gradient(180deg,#26395f,#16223c)}
+.ov-brand{display:flex;gap:13px;align-items:center;background:var(--card);border:1px solid var(--cardline);
+  border-radius:20px;padding:13px 15px;box-shadow:0 12px 30px rgba(90,60,20,.14)}
+.ov-emblem{flex:none;width:116px;filter:drop-shadow(0 6px 10px rgba(20,25,45,.3))}
+.ov-emblem svg{display:block;width:100%;height:auto}
+.ov-kicker{font-size:9px;letter-spacing:2.1px;color:#a08a62;font-weight:800}
+.ov-brand h2{margin:4px 0 4px;font-size:20px;letter-spacing:-.5px;display:flex;align-items:center;gap:6px}
+.ov-brand p{margin:0;font-size:11.5px;color:#7c6a55;line-height:1.5}
+.ov-brand mark{background:#fdecc4;color:#8a5b18;border-radius:6px;padding:1px 5px;font-weight:800}
+.ov-chips{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
+.ov-chip{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:700;color:#5b4a34;
+  background:#fffdf7;border:1px solid #ecdfca;border-radius:999px;padding:7px 11px;box-shadow:0 3px 10px rgba(120,90,40,.08)}
+.ov-chip i{width:7px;height:7px;border-radius:50%;display:block;background:#5aa774}
+.ov-chip i.warm{background:#e0a838}
+.ov-chip i.red{background:#c0392b}
+.ov-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.ov-part{display:flex;align-items:center;gap:9px;text-align:left;font:inherit;cursor:pointer;
+  background:#fffdf8;border:1px solid #ecdfca;border-radius:15px;padding:10px 12px;color:#2c231c;
+  box-shadow:0 6px 16px rgba(120,90,40,.09);transition:.18s}
+.ov-part:hover{transform:translateY(-2px);box-shadow:0 10px 22px rgba(120,90,40,.16)}
+.ov-part .pe{flex:none;width:30px;height:30px;border-radius:10px;display:grid;place-items:center;font-size:15px;background:#f4e8cf}
+.ov-part .ob{min-width:0;flex:1;display:block}
+.ov-part b{display:block;font-size:12.5px;letter-spacing:-.2px}
+.ov-part .pd{display:block;font-size:10px;color:#8a7a63;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ov-part .pv{margin-left:auto;font-size:10.5px;font-weight:800;color:#8a5b18;font-variant-numeric:tabular-nums;flex:none}
+.ov-part.done{background:#f5fbf0;border-color:#c9e0b8}
+.ov-part.done .pv{color:#2f6440}
+.ov-diorama{margin-top:14px}
+.ovd-head{display:flex;align-items:center;font-size:9px;letter-spacing:1.8px;color:#a08a62;font-weight:800;margin:0 4px 7px}
+.ovd-head .r{margin-left:auto;letter-spacing:0;font-size:10px;color:#a08a62}
+.ovd-frame{position:relative;border-radius:22px;overflow:hidden;background:#f6eddb;
+  border:1px solid #e8d8bb;box-shadow:0 22px 50px rgba(90,60,20,.22)}
+.ovd-img{display:block;width:100%;aspect-ratio:1/1;object-fit:cover}
+.ovpin{position:absolute;transform:translate(-50%,-100%);display:inline-flex;align-items:center;gap:5px;
+  font:inherit;font-size:11.5px;font-weight:800;color:#3a2a10;cursor:pointer;
+  background:linear-gradient(180deg,#fffdf5,#f6e6c2);border:1px solid #d9bf92;border-radius:999px;
+  padding:6px 11px 6px 8px;box-shadow:0 8px 18px rgba(60,40,10,.28);white-space:nowrap;transition:.18s}
+.ovpin:after{content:"";position:absolute;left:50%;bottom:-6px;width:2px;height:6px;background:#b0904f;transform:translateX(-50%)}
+.ovpin:hover{transform:translate(-50%,-100%) scale(1.06);box-shadow:0 12px 24px rgba(60,40,10,.36)}
+.ovpin .pi{font-size:13px}
+.ovpin.done{background:linear-gradient(180deg,#f6fcef,#ddefcf);border-color:#bfd9ae;color:#2f6440}
+.ovd-cap{margin:8px 4px 0;font-size:10.5px;color:#9a8768;line-height:1.5;text-align:center}
+.ov-panel{margin-top:12px;background:#fffdf7;border:1px solid #ecdfca;border-radius:16px;padding:12px 14px;
+  box-shadow:0 10px 24px rgba(90,60,20,.12)}
+.ov-panel h4{margin:0 0 8px;font-size:12.5px;display:flex;align-items:center;gap:6px}
+.ov-panel .ovrow{display:flex;gap:8px;align-items:baseline;font-size:11.5px;padding:6px 0;border-top:1px solid #f2e8d4}
+.ov-panel .ovrow em{font-style:normal;font-size:10px;color:#a08a62;flex:none;width:80px}
+.ov-panel .ovrow span{flex:1;color:#4b3c2a;min-width:0}
+.ov-panel .ovrow b{font-size:9.5px;color:#8a7a63;font-weight:700;flex:none}
+.ov-panel .ovp-acts{display:flex;gap:6px;margin-top:10px}
+.ov-panel .ovp-acts button{flex:1;font:inherit;font-size:11px;font-weight:800;border-radius:10px;padding:9px;
+  border:1px solid #e2d3b8;background:#fffdf8;color:#5b4a34;cursor:pointer}
+.ov-panel .ovp-acts button.pri{background:#233b30;color:#fff6e2;border-color:#233b30}
+.ov-foot{text-align:center;font-size:9px;letter-spacing:1.7px;color:#b3a184;margin-top:18px}
+
+/* ---------- 조직도 모달 ---------- */
+.orgwrap{position:fixed;inset:0;z-index:300;display:none;align-items:center;justify-content:center;
+  background:rgba(12,18,30,.56);backdrop-filter:blur(4px);padding:14px}
+.orgwrap.on{display:flex;animation:ovIn .22s ease both}
+.orgcard{position:relative;width:min(700px,100%);max-height:90vh;overflow:auto;
+  background:linear-gradient(180deg,#fffdf8,#f9f0df);border:1px solid #e6d6b8;border-radius:22px;
+  padding:16px 16px 14px;box-shadow:0 30px 70px rgba(10,16,30,.5)}
+.org-close{position:absolute;right:12px;top:12px;border:0;background:#f0e5cf;color:#7a6852;width:28px;height:28px;
+  border-radius:50%;font-size:13px;cursor:pointer}
+.org-head{display:flex;gap:12px;align-items:center;padding-right:30px;margin-bottom:10px}
+.org-head .oh-emblem{width:96px;flex:none}
+.org-head .oh-emblem svg{display:block;width:100%;height:auto}
+.org-head h3{margin:0;font-size:16px;letter-spacing:-.3px}
+.org-head p{margin:3px 0 0;font-size:10.5px;color:#8a7a63}
+.org-boss{display:flex;align-items:center;gap:8px;background:linear-gradient(100deg,#14213d,#25375c);
+  color:#f6e8c6;border-radius:14px;padding:9px 12px;font-size:12px;box-shadow:0 8px 20px rgba(20,30,60,.28)}
+.org-boss .ob-em{font-size:16px}
+.org-boss b{letter-spacing:-.2px}
+.org-boss .ob-r{margin-left:auto;font-size:9px;letter-spacing:1.3px;color:#d9c08a}
+.org-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+.org-hq{background:#fffdf7;border:1px solid #ecdfca;border-radius:15px;padding:10px;min-width:0}
+.org-hq h4{margin:0 0 2px;font-size:11.5px;display:flex;align-items:center;gap:5px}
+.org-hq .hq-n{font-size:9px;color:#a08a62;margin-bottom:6px}
+.org-m{display:flex;align-items:center;gap:6px;padding:5px 0;border-top:1px solid #f4ebd9;min-width:0}
+.org-m .let{width:20px;height:20px;border-radius:7px;display:grid;place-items:center;font-size:10px;
+  font-weight:900;color:#fff;flex:none;text-shadow:0 1px 1px rgba(0,0,0,.35)}
+.org-m .mb{display:block;min-width:0;flex:1}
+.org-m .mn{display:block;font-size:11.5px;font-weight:800;letter-spacing:-.2px}
+.org-m .mr{display:block;font-size:9px;color:#9a8768;margin-top:1px}
+.org-m .brand{font-size:7.5px;font-weight:800;letter-spacing:.3px;border-radius:5px;padding:2px 4px;flex:none}
+.org-m .brand.b1{background:#14213d;color:#e8cf94;border:1px solid #d4af37}
+.org-m .brand.b2{background:#eef2f8;color:#5a6b8c;border:1px solid #dce2ea}
+.org-note{font-size:9.5px;color:#a08a62;margin:10px 2px 0;line-height:1.5}
+.org-acts{display:flex;gap:7px;margin-top:12px}
+.org-notion{flex:1;text-align:center;text-decoration:none;font-size:11.5px;font-weight:800;color:#fff6e2;
+  background:#233b30;border-radius:11px;padding:11px}
+.org-ok{font:inherit;font-size:11.5px;font-weight:800;border:1px solid #e2d3b8;background:#fffdf8;
+  color:#5b4a34;border-radius:11px;padding:11px 16px;cursor:pointer}
+
 /* sheet popup */
 .backdrop{position:fixed;inset:0;background:rgba(8,12,10,.55);backdrop-filter:blur(3px);opacity:0;pointer-events:none;
   transition:.25s;z-index:40}
@@ -348,6 +516,33 @@ footer .xmasline{display:block;letter-spacing:6px;margin-top:4px;color:#c9a34a;o
   .zonelist{grid-template-columns:repeat(2,1fr)}
   .hero h2{font-size:15px}
   footer{margin-top:14px}
+  .officeview .ov-scroll{padding:6px 8px 26px}
+  .ov-top{top:-6px;gap:6px;padding:8px 0 7px}
+  .ov-back,.ov-orgbtn{font-size:11px;padding:8px 11px}
+  .ov-brand{gap:9px;padding:10px 11px;border-radius:16px}
+  .ov-emblem{width:78px}
+  .ov-brand h2{font-size:17px;margin:2px 0 3px}
+  .ov-brand p{font-size:10.5px}
+  .ov-kicker{font-size:8px;letter-spacing:1.6px}
+  .ov-chips{gap:5px;margin:8px 0}
+  .ov-chip{font-size:10px;padding:6px 9px}
+  .ov-grid{gap:6px}
+  .ov-part{padding:8px 9px;border-radius:13px;gap:7px}
+  .ov-part .pe{width:25px;height:25px;font-size:12px;border-radius:8px}
+  .ov-part b{font-size:11px}
+  .ov-part .pd{font-size:9px}
+  .ov-part .pv{font-size:9.5px}
+  .ov-diorama{margin-top:11px}
+  .ovd-frame{border-radius:17px}
+  .ovpin{font-size:10px;padding:5px 9px 5px 7px;gap:3px}
+  .ovpin .pi{font-size:11px}
+  .ovd-cap{font-size:9.5px}
+  .ov-panel{padding:10px 11px;border-radius:14px}
+  .orgcard{padding:13px 12px 12px;border-radius:18px}
+  .org-grid{grid-template-columns:1fr;gap:6px}
+  .org-head .oh-emblem{width:70px}
+  .org-head h3{font-size:15px}
+  .waitroom .wr-door{border-width:2px}
 }
 @media (prefers-reduced-motion:reduce){
   .ch.walk .sp,.ch.idle .sp,.flake{animation:none !important}
@@ -464,6 +659,19 @@ footer .xmasline{display:block;letter-spacing:6px;margin-top:4px;color:#c9a34a;o
           <a class="pin" id="pinDrive" style="left:88.2%;top:81.5%;z-index:908" href="https://drive.google.com/drive/folders/1Iquv6Vp7wwh0plEk8N8w2x9AyWIVwpxa"
              target="_blank" rel="noopener"><span class="pe">📁</span>비서실전용함</a>
 
+          <!-- 9시 쪽 · 굴비 회장실 대기실 -->
+          <div class="waitroom" id="waitRoom" aria-hidden="true">
+            <span class="wr-glow"></span>
+            <span class="wr-spill"></span>
+            <span class="wr-rug"></span>
+            <span class="wr-sofa"></span>
+            <span class="wr-table"></span>
+            <span class="wr-plant"></span>
+            <button type="button" class="wr-door" id="waitDoor" aria-label="굴비 회장실 문 열기"><b>회장실</b></button>
+          </div>
+          <button type="button" class="pin luxe glow" id="pinChairman" style="left:14.2%;top:47.5%;z-index:1290"
+            aria-label="굴비 회장실 입장 — 누르면 회장실로 들어갑니다"><span class="pe">🚪</span>굴비 회장실 입장</button>
+
           <div id="chars"></div>
         </div>
         <div class="bubblelayer" id="bblayer"></div>
@@ -482,11 +690,12 @@ footer .xmasline{display:block;letter-spacing:6px;margin-top:4px;color:#c9a34a;o
         <span class="lg">· 수다·돌아다니기</span>
         <span class="lg logo1">GULBI 1안 — 지휘실</span>
         <span class="lg logo2">GULBI 2안 — 회의실·라운지·자료실·현관</span>
+        <span class="lg luxe">🚪 회장실 대기실 — 문을 누르면 회장실</span>
       </div>
 
-      <div class="sec"><h2>구역 · 자리</h2><span>6곳</span></div>
+      <div class="sec"><h2>구역 · 자리</h2><span>7곳</span></div>
       <div id="zoneList" class="zonelist"></div>
-      <p class="note">캐릭터를 누르면 그 요원의 3D 클레이 카드가 열려요. 캐릭터들은 데스크·회의실·라운지·자료실·현관 사이를 걸어 다니고, 수다 모드가 켜져 있으면 서로 대화를 주고받아요. 🪙 비서실정리함은 노션, 📁 비서실전용함은 구글 드라이브로 바로 열립니다.</p>
+      <p class="note">캐릭터를 누르면 그 요원의 3D 클레이 카드가 열려요. 캐릭터들은 데스크·회의실·라운지·자료실·현관 사이를 걸어 다니고, 수다 모드가 켜져 있으면 서로 대화를 주고받아요. 🪙 비서실정리함은 노션, 📁 비서실전용함은 구글 드라이브로 바로 열립니다. <b>9시 쪽 대기실</b>의 🚪 문을 누르면 굴비 회장실로 들어가요.</p>
     </section>
 
     <!-- ============ 비서현황 ============ -->
@@ -579,6 +788,125 @@ footer .xmasline{display:block;letter-spacing:6px;margin-top:4px;color:#c9a34a;o
   </footer>
 </div>
 
+<!-- ============ 굴비 회장실 ============ -->
+<div class="officeview" id="officeView" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="ovTitle">
+  <div class="ov-doors" id="ovDoors" aria-hidden="true"><span class="ovd l"></span><span class="ovd r"></span></div>
+  <div class="ov-scroll" id="ovScroll">
+    <div class="ov-wrap">
+      <div class="ov-top">
+        <button type="button" class="ov-back" id="officeBack">← 비서실로 돌아가기</button>
+        <button type="button" class="ov-orgbtn" id="orgOpen">🏢 현재 조직도</button>
+      </div>
+
+      <div class="ov-brand">
+        <div class="ov-emblem" aria-label="GULBI 1안 클래식 헤리티지 엠블럼">
+          <svg viewBox="0 0 240 150" role="img">
+            <defs>
+              <linearGradient id="navyG2" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#1b2c4e"/><stop offset="1" stop-color="#0e1830"/>
+              </linearGradient>
+            </defs>
+            <rect x="2" y="2" width="236" height="146" rx="12" fill="url(#navyG2)" stroke="#D4AF37" stroke-width="2.4"/>
+            <rect x="12" y="12" width="216" height="126" rx="7" fill="none" stroke="#D4AF37" stroke-width=".9" opacity=".85"/>
+            <g transform="translate(120,32) scale(.34)" fill="#D4AF37">
+              <path d="M -52 0 L -44 -18 L -36 -6 L -28 -24 L -20 -6 L -12 -18 L -4 0 Z"/>
+            </g>
+            <g transform="translate(29,57) scale(.52)">
+              <path d="M 4,34 C 12,26 22,21 38,18 C 62,13.5 96,13 124,18 C 136,20.4 146,24 150,28.5 C 157,21 169,11 183,0 C 172,13 162,27 154,34 C 162,41 172,55 183,68 C 169,57 157,45 150,40.5 C 138,49 112,55 84,55 C 52,55 22,49 10,42 C 6.5,40 4.5,37 4,34 Z" fill="#D4AF37"/>
+              <path d="M 68,14.9 C 76,2 90,-2 102,3.5 C 99,8 95,12.5 92,16 Z" fill="#D4AF37"/>
+              <circle cx="24" cy="30.6" r="2.1" fill="#14213D"/>
+            </g>
+            <text x="120" y="104" text-anchor="middle" fill="#F8F6F0" font-family="Georgia,'Times New Roman',serif"
+              font-size="30" letter-spacing="4" font-weight="600">GULBI</text>
+            <text x="120" y="121" text-anchor="middle" fill="#D4AF37" font-family="Georgia,serif"
+              font-size="7.6" letter-spacing="2.6">CLASSIC HERITAGE · EST. 2026</text>
+            <text x="120" y="133" text-anchor="middle" fill="#C9BEAA" font-family="sans-serif"
+              font-size="6.4" letter-spacing="2.2">CHAIRMAN'S OFFICE · 1안</text>
+          </svg>
+        </div>
+        <div>
+          <div class="ov-kicker">GULBI · CHAIRMAN'S OFFICE</div>
+          <h2 id="ovTitle"> 굴비 회장실</h2>
+          <p>회장님, 오늘 챙길 <mark>4개 파트</mark>가 준비돼 있어요.</p>
+        </div>
+      </div>
+
+      <div class="ov-chips">
+        <span class="ov-chip"><i></i>비서실 가동 중</span>
+        <span class="ov-chip"><i class="warm"></i>다음 실행 <b id="ovNext">--:--</b></span>
+        <span class="ov-chip"><i class="red"></i><b id="ovXmas">D-25</b>&nbsp;크리스마스</span>
+      </div>
+
+      <div class="ov-grid" id="ovGrid">
+        <button type="button" class="ov-part" data-part="sched">
+          <span class="pe">📅</span><span class="ob"><b>일정·알림</b><span class="pd" id="ovSchedSub">예약 작업·다음 실행</span></span><span class="pv" id="ovSchedVal">—</span>
+        </button>
+        <button type="button" class="ov-part" data-part="notion">
+          <span class="pe">🪙</span><span class="ob"><b>비서실 정리함</b><span class="pd">노션 · 조사 자료·보고서</span></span><span class="pv">노션</span>
+        </button>
+        <button type="button" class="ov-part" data-part="drive">
+          <span class="pe">📁</span><span class="ob"><b>비서실 전용함</b><span class="pd">드라이브 · 전용 폴더</span></span><span class="pv">드라이브</span>
+        </button>
+        <button type="button" class="ov-part" data-part="order">
+          <span class="pe">📋</span><span class="ob"><b>비서실 지시</b><span class="pd">비공개 · 회장님과 보리만</span></span><span class="pv">비공개</span>
+        </button>
+      </div>
+
+      <div class="ov-diorama">
+        <div class="ovd-head"><span>CHAIRMAN'S OFFICE · 4 PARTS</span><span class="r">핀을 눌러 이동</span></div>
+        <div class="ovd-frame" id="ovFrame">
+          <img class="ovd-img" src="assets/clay3d/chairman-office.jpg" alt="굴비 회장님 3D 클레이 회장실 디오라마 — 원목 책상 앞 의자에 앉은 회장님, 벽면 GULBI 1안 엠블럼, 크리스마스 트리와 가랜드" />
+          <button type="button" class="ovpin" data-part="notion" style="left:26%;top:41%"><span class="pi">🪙</span>비서실정리함</button>
+          <button type="button" class="ovpin" data-part="sched" style="left:37%;top:68%"><span class="pi">📅</span>일정·알림</button>
+          <button type="button" class="ovpin" data-part="drive" style="left:70%;top:76%"><span class="pi">📁</span>비서실전용함</button>
+          <button type="button" class="ovpin" data-part="order" style="left:56%;top:33%"><span class="pi">📋</span>비서실 지시</button>
+        </div>
+        <p class="ovd-cap">9시 쪽 대기실에서 문을 열고 들어오면 이 방이에요. 회장님 자리는 늘 켜 두었습니다.</p>
+      </div>
+
+      <div class="ov-panel" id="ovPanel" hidden>
+        <h4>📅 일정·알림 <span style="font-size:10px;font-weight:600;color:#a08a62">· 예약된 작업만 보여드려요</span></h4>
+        <div id="ovPanelRows"></div>
+        <div class="ovp-acts">
+          <button type="button" class="pri" id="ovGoWork">📋 작업실 탭 열기</button>
+          <button type="button" id="ovPanelClose">닫기</button>
+        </div>
+      </div>
+
+      <div class="ov-foot">보리 · 굴비 회장실 · GULBI CLASSIC HERITAGE</div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ 조직도 모달 ============ -->
+<div class="orgwrap" id="orgWrap" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="orgTitle">
+  <div class="orgcard">
+    <button type="button" class="org-close" id="orgClose" aria-label="닫기">✕</button>
+    <div class="org-head">
+      <div class="oh-emblem" aria-hidden="true">
+        <svg viewBox="0 0 240 150">
+          <rect x="2" y="2" width="236" height="146" rx="12" fill="#14213D" stroke="#D4AF37" stroke-width="2.4"/>
+          <rect x="12" y="12" width="216" height="126" rx="7" fill="none" stroke="#D4AF37" stroke-width=".9" opacity=".85"/>
+          <text x="120" y="72" text-anchor="middle" fill="#F8F6F0" font-family="Georgia,serif" font-size="30" letter-spacing="4">GULBI</text>
+          <text x="120" y="92" text-anchor="middle" fill="#D4AF37" font-family="Georgia,serif" font-size="7.4" letter-spacing="2.4">CLASSIC HERITAGE</text>
+          <text x="120" y="126" text-anchor="middle" fill="#C9BEAA" font-family="sans-serif" font-size="9" letter-spacing="3">3본부 13인</text>
+        </svg>
+      </div>
+      <div>
+        <h3 id="orgTitle">굴비 비서실 조직도</h3>
+        <p>3본부 13인 · 회장님 아래에서 움직여요</p>
+      </div>
+    </div>
+    <div class="org-boss"><span class="ob-em">🐟</span><b>굴비 회장님</b><span class="ob-r">CHAIRMAN</span></div>
+    <div class="org-grid" id="orgGrid"></div>
+    <p class="org-note">공개 화면이라 전화번호 뒷자리·부캐 핸들은 넣지 않았어요. 실장·본부장은 GULBI 1안, 비서진은 2안 배지입니다.</p>
+    <div class="org-acts">
+      <a class="org-notion" href="https://app.notion.com/p/426b21771aca81018be4f1c4929ba441" target="_blank" rel="noopener">📓 노션 조직도 페이지 열기 →</a>
+      <button type="button" class="org-ok" id="orgOk">닫기</button>
+    </div>
+  </div>
+</div>
+
 <div class="backdrop" id="backdrop"></div>
 <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
   <div class="grab"></div>
@@ -657,6 +985,7 @@ footer .xmasline{display:block;letter-spacing:6px;margin-top:4px;color:#c9a34a;o
     midL:{x:565,y:478},  midM:{x:780,y:478},  midR:{x:1000,y:478},
     botL:{x:610,y:700},  botM:{x:800,y:712},  botR:{x:1010,y:700},
     lobbyD:{x:558,y:812}, lobby:{x:330,y:790},
+    waitD:{x:502,y:542},  wait:{x:330,y:468},
     archD:{x:1078,y:762}, arch:{x:1250,y:772},
     meetD:{x:1092,y:352},  meet:{x:1255,y:545},
     loungeD:{x:1062,y:282}, lounge:{x:1150,y:242},
@@ -667,7 +996,8 @@ footer .xmasline{display:block;letter-spacing:6px;margin-top:4px;color:#c9a34a;o
     ["midL","botL"],["midM","botM"],["midR","botR"],
     ["botL","lobbyD"],["lobbyD","lobby"],["botR","archD"],["archD","arch"],
     ["corrR","meetD"],["meetD","meet"],["corrR","loungeD"],["loungeD","lounge"],
-    ["corrL","hqD"],["hqD","hq"]
+    ["corrL","hqD"],["hqD","hq"],
+    ["midL","waitD"],["waitD","wait"]
   ];
   var ADJ = {};
   EDGES.forEach(function(e){
@@ -683,7 +1013,8 @@ footer .xmasline{display:block;letter-spacing:6px;margin-top:4px;color:#c9a34a;o
     lounge:[{x:1078,y:250},{x:1150,y:242},{x:1200,y:250}],
     meet:[{x:1155,y:352},{x:1430,y:378},{x:1255,y:545},{x:1180,y:520}],
     archive:[{x:1100,y:800},{x:1250,y:772},{x:1380,y:780}],
-    lobby:[{x:210,y:770},{x:330,y:790},{x:450,y:800}]
+    lobby:[{x:210,y:770},{x:330,y:790},{x:450,y:800}],
+    wait:[{x:262,y:452},{x:330,y:468},{x:392,y:486}]
   };
 
   /* =====================================================
@@ -728,7 +1059,8 @@ footer .xmasline{display:block;letter-spacing:6px;margin-top:4px;color:#c9a34a;o
     {id:"meet",    em:"🗂️", name:"회의실", who:"브랜드 1안·2안 검토", desc:"둥근 테이블에 모여 1안·2안을 비교하는 방. GULBI 2안 마크가 있어요.", x:1240, y:420},
     {id:"lounge",  em:"🎄", name:"크리스마스 라운지", who:"전원 쉬는 곳", desc:"트리·소파·선물 상자. 전구가 켜진 쉼터예요. GULBI 2안 마크.", x:1150, y:240},
     {id:"archive", em:"🪙", name:"자료실", who:"비서실정리함 · 비서실전용함", desc:"노션 정리함과 구글 드라이브 전용함 핀이 나란히 있어요.", x:1250, y:770},
-    {id:"entry",   em:"🚪", name:"현관", who:"방문 응대", desc:"리스를 건 현관. 문 위에 GULBI 2안 마크가 있어요.", x:300, y:810}
+    {id:"entry",   em:"🚪", name:"현관", who:"방문 응대", desc:"리스를 건 현관. 문 위에 GULBI 2안 마크가 있어요.", x:300, y:810},
+    {id:"waiting", em:"🚪", name:"회장실 대기실", who:"굴비 회장실 입장", desc:"9시 쪽 대기실. 소파에 잠시 앉았다가 문을 열면 굴비 회장실로 들어가요.", x:300, y:455}
   ];
 
   /* =====================================================
@@ -751,6 +1083,8 @@ footer .xmasline{display:block;letter-spacing:6px;margin-top:4px;color:#c9a34a;o
     var xmas = new Date(d.getFullYear(), 11, 25, 0, 0, 0);
     var days = Math.ceil((xmas - new Date(d.getFullYear(), d.getMonth(), d.getDate())) / 86400000);
     $("#xmasCount").textContent = days > 0 ? "D-" + days : (days === 0 ? "D-DAY 🎄" : "D+" + (-days));
+    var ovx = document.getElementById("ovXmas");
+    if (ovx) ovx.textContent = days > 0 ? "D-" + days : (days === 0 ? "D-DAY" : "D+" + (-days));
   }
 
   /* =====================================================
@@ -912,7 +1246,7 @@ footer .xmasline{display:block;letter-spacing:6px;margin-top:4px;color:#c9a34a;o
     return [fromNode, toNode];
   }
 
-  var ZONE_NODE = { hq:"hq", work:"corrM", middle:"botM", lounge:"lounge", meet:"meet", archive:"arch", lobby:"lobby" };
+  var ZONE_NODE = { hq:"hq", work:"corrM", middle:"botM", lounge:"lounge", meet:"meet", archive:"arch", lobby:"lobby", wait:"wait" };
   function nodeOf(zone){ return ZONE_NODE[zone] || "corrM"; }
 
   function pickSpot(rt){
@@ -1070,7 +1404,7 @@ footer .xmasline{display:block;letter-spacing:6px;margin-top:4px;color:#c9a34a;o
   (function pan(){
     var dragging = false, lastX = 0, lastY = 0, moved = 0;
     stage.addEventListener("pointerdown", function(e){
-      if (e.target.closest(".pin") || e.target.closest(".zbtn")) return;
+      if (e.target.closest(".pin") || e.target.closest(".zbtn") || e.target.closest(".wr-door")) return;
       dragging = true; moved = 0; lastX = e.clientX; lastY = e.clientY;
       stage.setPointerCapture && stage.setPointerCapture(e.pointerId);
     });
@@ -1331,6 +1665,8 @@ footer .xmasline{display:block;letter-spacing:6px;margin-top:4px;color:#c9a34a;o
       $("#lbSub").textContent = "새 작업은 채팅으로 말해 주세요.";
       $("#lbCd").textContent = "--:--:--";
       $("#lbEm").textContent = "🐟";
+      var ovn0 = document.getElementById("ovNext");
+      if (ovn0) ovn0.textContent = "--:--";
       return;
     }
     var left = b.when - new Date();
@@ -1342,6 +1678,8 @@ footer .xmasline{display:block;letter-spacing:6px;margin-top:4px;color:#c9a34a;o
     $("#lbSub").textContent = (b.when.getMonth()+1) + "/" + b.when.getDate() + "(" + names + ") " +
       pad(b.when.getHours()) + ":" + pad(b.when.getMinutes()) + where + " · " + (b.task.when || "");
     $("#statNext").textContent = pad(b.when.getHours()) + ":" + pad(b.when.getMinutes());
+    var ovn = document.getElementById("ovNext");
+    if (ovn) ovn.textContent = pad(b.when.getHours()) + ":" + pad(b.when.getMinutes());
   }
 
   function renderTasks(){
@@ -1376,6 +1714,7 @@ footer .xmasline{display:block;letter-spacing:6px;margin-top:4px;color:#c9a34a;o
 
   function renderAll(){
     renderStaff(); renderTasks(); tickNext();
+    if (document.getElementById("ovGrid")){ renderOvParts(); }
   }
 
   function loadStatus(first){
@@ -1469,6 +1808,177 @@ footer .xmasline{display:block;letter-spacing:6px;margin-top:4px;color:#c9a34a;o
     requestAnimationFrame(frame);
   })(performance.now());
 
+  /* =====================================================
+     굴비 회장실 (회장실 뷰 · 조직도)
+  ===================================================== */
+  var NOTION_URL = "https://app.notion.com/p/425b21771aca81fc8a15c5509f2adb13";
+  var DRIVE_URL  = "https://drive.google.com/drive/folders/1Iquv6Vp7wwh0plEk8N8w2x9AyWIVwpxa";
+  var ovEl = $("#officeView"), orgEl = $("#orgWrap");
+
+  /* 조직도 — 3본부 13인 (공개 화면: 번호·핸들 없이) */
+  var ORG_PICKLE = CHARS.map(function(c){
+    return { n:c.name, r:(c.lead ? "비서실장" : (c.role.split("·")[1] || "").trim()), let:c.let, c:c.color, b:(c.lead ? 1 : 2) };
+  });
+  var ORG_BUI = [
+    { n:"콜리", r:"본부장", let:"ㅋ", c:"#5b7fb0", b:1 },
+    { n:"애플", r:"비서", let:"ㅇ", c:"#84ae5c", b:2 },
+    { n:"쿠키", r:"비서", let:"ㄲ", c:"#c4925f", b:2 }
+  ];
+  var ORG_KEYRING = [
+    { n:"모찌", r:"본부장", let:"ㅁ", c:"#a982c9", b:1 },
+    { n:"뽁숭", r:"비서", let:"ㅃ", c:"#d98079", b:2 },
+    { n:"쿵떡", r:"비서", let:"ㅋ", c:"#6cbdb6", b:2 }
+  ];
+
+  function renderOrg(){
+    var box = $("#orgGrid");
+    if (!box) return;
+    var groups = [
+      { name:"피클 본부", em:"🐟", note:"비서실장 보리 · " + ORG_PICKLE.length + "인", members:ORG_PICKLE },
+      { name:"부이 본부", em:"🐚", note:"본부장 콜리 · " + ORG_BUI.length + "인", members:ORG_BUI },
+      { name:"키링 본부", em:"🔑", note:"본부장 모찌 · " + ORG_KEYRING.length + "인", members:ORG_KEYRING }
+    ];
+    box.innerHTML = groups.map(function(g){
+      return '<div class="org-hq"><h4><span aria-hidden="true">' + g.em + '</span>' + esc(g.name) + '</h4>' +
+        '<div class="hq-n">' + esc(g.note) + '</div>' +
+        g.members.map(function(m){
+          return '<div class="org-m"><span class="let" style="background:' + m.c + '">' + esc(m.let) + '</span>' +
+            '<span class="mb"><span class="mn">' + esc(m.n) + '</span><span class="mr">' + esc(m.r) + '</span></span>' +
+            '<span class="brand b' + (m.b === 1 ? "1" : "2") + '">' + (m.b === 1 ? "1안" : "2안") + '</span></div>';
+        }).join("") + '</div>';
+    }).join("");
+  }
+
+  function openOrg(){
+    if (!orgEl) return;
+    renderOrg();
+    orgEl.classList.add("on");
+    orgEl.setAttribute("aria-hidden", "false");
+    var c = $("#orgClose"); if (c){ try { c.focus({ preventScroll:true }); } catch(e){ c.focus(); } }
+  }
+  function closeOrg(){
+    if (!orgEl) return;
+    orgEl.classList.remove("on");
+    orgEl.setAttribute("aria-hidden", "true");
+  }
+
+  /* 파트 요약 */
+  function renderOvParts(){
+    var tasks = (DATA && DATA.tasks) || [];
+    var v = $("#ovSchedVal");
+    if (v) v.textContent = tasks.length ? (tasks.length + "건") : "—";
+    var sub = $("#ovSchedSub");
+    if (sub){
+      var b = nextTask();
+      sub.textContent = b
+        ? ("다음 " + pad(b.when.getHours()) + ":" + pad(b.when.getMinutes()) + " · " + (b.task.title || "작업"))
+        : "예약 작업·다음 실행";
+    }
+  }
+
+  function renderOvPanelRows(){
+    var box = $("#ovPanelRows");
+    if (!box) return;
+    var tasks = (DATA && DATA.tasks) || [], now = new Date();
+    var rows = tasks.map(function(t){ return { t:t, w:nextRun(t.schedule, now) }; })
+      .filter(function(x){ return !!x.w; })
+      .sort(function(a, b){ return a.w - b.w; }).slice(0, 5);
+    if (!rows.length){
+      box.innerHTML = '<div class="ovrow"><span>예약된 작업이 아직 없어요.</span></div>';
+      return;
+    }
+    box.innerHTML = rows.map(function(x){
+      return '<div class="ovrow"><em>' + (x.w.getMonth()+1) + "/" + x.w.getDate() + "(" + WEEK_KO[x.w.getDay()] + ") " +
+        pad(x.w.getHours()) + ":" + pad(x.w.getMinutes()) + '</em>' +
+        '<span>' + esc(x.t.emoji || "•") + " " + esc(x.t.title || "작업") + '</span>' +
+        '<b>' + esc(x.t.where || "") + '</b></div>';
+    }).join("");
+  }
+  function toggleOvPanel(force){
+    var p = $("#ovPanel");
+    if (!p) return;
+    var open = (force === true) ? true : (force === false ? false : p.hidden);
+    if (open){ renderOvPanelRows(); p.hidden = false; }
+    else { p.hidden = true; }
+  }
+
+  function ovMark(kind, label){
+    $$('[data-part="' + kind + '"]').forEach(function(el){
+      el.classList.add("done");
+      var pv = el.querySelector(".pv");
+      if (pv && label) pv.textContent = label;
+    });
+  }
+  function switchTab(id){
+    var t = document.querySelector('.tab[data-tab="' + id + '"]');
+    if (t) t.click();
+  }
+  function handlePart(kind){
+    if (kind === "sched"){ toggleOvPanel(); return; }
+    if (kind === "notion"){ window.open(NOTION_URL, "_blank", "noopener"); ovMark("notion", "열림 ✓"); return; }
+    if (kind === "drive"){ window.open(DRIVE_URL, "_blank", "noopener"); ovMark("drive", "열림 ✓"); return; }
+    if (kind === "order"){ closeOffice(); switchTab("order"); return; }
+  }
+
+  function openOffice(){
+    if (!ovEl) return;
+    renderOvParts(); renderOrg();
+    ovEl.classList.add("on", "door");
+    ovEl.setAttribute("aria-hidden", "false");
+    document.body.style.overflow = "hidden";
+    var sc = ovEl.querySelector(".ov-scroll");
+    if (sc) sc.scrollTop = 0;
+    requestAnimationFrame(function(){
+      requestAnimationFrame(function(){ ovEl.classList.add("open"); });
+    });
+    setTimeout(function(){ ovEl.classList.remove("door", "open"); }, 880);
+    try { history.replaceState(null, "", "#chairman"); } catch(e){}
+    setTimeout(function(){
+      var b = $("#officeBack");
+      if (b){ try { b.focus({ preventScroll:true }); } catch(e){ b.focus(); } }
+    }, 90);
+  }
+  function closeOffice(){
+    if (!ovEl) return;
+    closeOrg();
+    ovEl.classList.remove("on", "door", "open");
+    ovEl.setAttribute("aria-hidden", "true");
+    document.body.style.overflow = "";
+    toggleOvPanel(false);
+    var p = $("#pinChairman");
+    if (p){ try { p.focus({ preventScroll:true }); } catch(e){} }
+    try { history.replaceState(null, "", location.pathname + location.search); } catch(e){}
+    var mapTab = document.querySelector('.tab[data-tab="map"]');
+    if (mapTab && mapTab.classList.contains("on")) setTimeout(layout, 40);
+  }
+
+  if (ovEl){
+    var backBtn = $("#officeBack");
+    if (backBtn) backBtn.addEventListener("click", closeOffice);
+    $$("[data-part]", ovEl).forEach(function(el){
+      el.addEventListener("click", function(){ handlePart(el.getAttribute("data-part")); });
+    });
+    var orgBtn = $("#orgOpen"); if (orgBtn) orgBtn.addEventListener("click", openOrg);
+    var pcl = $("#ovPanelClose"); if (pcl) pcl.addEventListener("click", function(){ toggleOvPanel(false); });
+    var gow = $("#ovGoWork");
+    if (gow) gow.addEventListener("click", function(){ closeOffice(); switchTab("work"); });
+  }
+  if (orgEl){
+    var oc = $("#orgClose"); if (oc) oc.addEventListener("click", closeOrg);
+    var ok = $("#orgOk"); if (ok) ok.addEventListener("click", closeOrg);
+    orgEl.addEventListener("click", function(e){ if (e.target === orgEl) closeOrg(); });
+  }
+  ["#pinChairman", "#waitDoor"].forEach(function(sel){
+    var el = $(sel);
+    if (el) el.addEventListener("click", function(e){ e.preventDefault(); openOffice(); });
+  });
+  document.addEventListener("keydown", function(e){
+    if (e.key !== "Escape") return;
+    if (orgEl && orgEl.classList.contains("on")){ closeOrg(); return; }
+    if (ovEl && ovEl.classList.contains("on")) closeOffice();
+  });
+  if (location.hash === "#chairman") setTimeout(openOffice, 260);
+
   /* 디버그 훅 (검증용) */
   window.__clay = {
     setSkin: setSkin,
@@ -1479,7 +1989,12 @@ footer .xmasline{display:block;letter-spacing:6px;margin-top:4px;color:#c9a34a;o
     chars: chars,
     chat: function(){ speakPair(); },
     demo: function(){ $("#demoBtn").click(); },
-    focus: focusOn
+    focus: focusOn,
+    openOffice: openOffice,
+    closeOffice: closeOffice,
+    openOrg: openOrg,
+    closeOrg: closeOrg,
+    part: handlePart
   };
 })();
 </script>
