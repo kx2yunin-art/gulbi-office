@@ -561,53 +561,32 @@
   },
   "liveTasks": [
     {
-      "id": "bubble-test-bori",
+      "id": "notion-jijeongri-bori",
       "assignee": "bori",
-      "title": "보리 말풍선 연동 확인",
-      "status": "working",
-      "updatedAt": "2026-11-30T14:51:00+09:00"
+      "title": "노션 정리함·함께한 일 페이지 정리 완료",
+      "status": "done",
+      "updatedAt": "2026-11-28T20:18:00+09:00"
     },
     {
-      "id": "bubble-test-mango",
+      "id": "notion-restore-bori",
+      "assignee": "bori",
+      "title": "노션 비서실 정리함 복원 완료",
+      "status": "done",
+      "updatedAt": "2026-11-28T08:05:00+09:00"
+    },
+    {
+      "id": "priv-7-mango",
       "assignee": "mango",
-      "title": "망고 말풍선 연동 확인",
-      "status": "working",
-      "updatedAt": "2026-11-30T14:51:00+09:00"
+      "title": "비공개 지시 처리 완료",
+      "status": "done",
+      "updatedAt": "2026-11-28T07:47:30+09:00"
     },
     {
-      "id": "bubble-test-cherry",
+      "id": "priv-6-cherry",
       "assignee": "cherry",
-      "title": "체리 말풍선 연동 확인",
-      "status": "working",
-      "updatedAt": "2026-11-30T14:51:00+09:00"
-    },
-    {
-      "id": "bubble-test-aengdu",
-      "assignee": "aengdu",
-      "title": "앵두 말풍선 연동 확인",
-      "status": "working",
-      "updatedAt": "2026-11-30T14:51:00+09:00"
-    },
-    {
-      "id": "bubble-test-gamgyul",
-      "assignee": "gamgyul",
-      "title": "감귤 말풍선 연동 확인",
-      "status": "working",
-      "updatedAt": "2026-11-30T14:51:00+09:00"
-    },
-    {
-      "id": "bubble-test-kiwi",
-      "assignee": "kiwi",
-      "title": "키위 말풍선 연동 확인",
-      "status": "working",
-      "updatedAt": "2026-11-30T14:51:00+09:00"
-    },
-    {
-      "id": "bubble-test-hongsi",
-      "assignee": "hongsi",
-      "title": "홍시 말풍선 연동 확인",
-      "status": "working",
-      "updatedAt": "2026-11-30T14:51:00+09:00"
+      "title": "비공개 지시 처리 완료",
+      "status": "done",
+      "updatedAt": "2026-11-28T06:56:00+09:00"
     }
   ]
 }
