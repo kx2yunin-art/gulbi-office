@@ -344,7 +344,9 @@ textarea{resize:vertical}
 .ov-col{min-width:0}
 @media (min-width:861px){
   .ov-wrap{max-width:1040px}
-  .ov-main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,500px);gap:16px;align-items:start}
+  .ov-main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,500px);gap:16px;align-items:stretch}
+  .ov-col.l{display:flex;flex-direction:column}
+  .ov-col.l .ov-help{margin-top:auto}
   .ov-diorama{margin-top:0}
   .ov-brand{padding:16px 17px}
   .ov-brand h2{font-size:21px}
@@ -824,7 +826,7 @@ footer .xmasline{display:block;letter-spacing:6px;margin-top:4px;color:#c9a34a;o
       </div>
 
       <div class="ov-main">
-      <div class="ov-col">
+      <div class="ov-col l">
       <div class="ov-brand">
         <div class="ov-emblem" aria-label="GULBI 1안 클래식 헤리티지 엠블럼">
           <svg viewBox="0 0 240 150" role="img">
