@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="robots" content="noindex, nofollow" />
 <meta name="theme-color" content="#101a17" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ctext y='52' font-size='52'%3E%F0%9F%8E%84%3C/text%3E%3C/svg%3E" />
 <title>굴비 비서실 · 3D 클레이 오피스</title>
 <style>
 :root{
@@ -651,7 +652,7 @@ footer .xmasline{display:block;letter-spacing:6px;margin-top:4px;color:#c9a34a;o
 .bgm-row .rmt{display:block;font-size:8.5px;color:#8a7a63;margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .bgm-row .rdt{margin-left:auto;flex:none;font-size:9px;color:#8a7a63;font-variant-numeric:tabular-nums}
 .bgmrowtxt{min-width:0;flex:1 1 auto}
-.bgm-playsrc{margin:6px 13px 0;font-size:8.5px;color:#a08b6b;line-height:1.35}
+.bgm-playsrc{margin:6px 13px 12px;font-size:8.5px;color:#a08b6b;line-height:1.35}
 .bgmframe{flex:none;height:232px;margin:0 10px;border-radius:14px;overflow:hidden;background:#121212;border:1px solid #0b0b0b}
 .bgmframe iframe{display:block;width:100%;height:100%;border:0}
 .bgm-foot{display:flex;align-items:center;gap:8px;padding:9px 13px 12px;font-size:10px;color:#8a7a63;line-height:1.4}
@@ -958,7 +959,7 @@ footer .xmasline{display:block;letter-spacing:6px;margin-top:4px;color:#c9a34a;o
         <div class="bgm-vol"><span aria-hidden="true">🔈</span><input type="range" id="bgmVol" min="0" max="100" step="1" value="70" aria-label="볼륨" title="아이폰은 기기 옆면 볼륨 버튼으로 조절돼요" style="--v:70%"></div>
       </div>
       <div class="bgm-tracks" id="bgmTracks" role="group" aria-label="연주곡 선택"></div>
-      <div class="bgm-playsrc">연주 · 미 공군 밴드(USAF Band) · Composition public domain · Wikimedia Commons</div>
+      <div class="bgm-playsrc">퍼블릭 도메인 음원 · 연주 미 공군 밴드(USAF Band) · Wikimedia Commons</div>
     </div>
 
     <!-- ── 모드 2 : 스포티파이 ── -->
@@ -2246,9 +2247,9 @@ footer .xmasline{display:block;letter-spacing:6px;margin-top:4px;color:#c9a34a;o
   ];
   /* 🎧 저작권 없는(퍼블릭 도메인) 연주 음원 — assets/bgm/ 에 함께 커밋되어 GitHub Pages에서 바로 흐른다 */
   var BGM_TRACKS = [
-    {key:"jingle", name:"Jingle Bells",     meta:"미 공군악대 · 스윙 재즈 편곡",          src:"assets/bgm/jingle-bells.mp3",    len:"2:13"},
+    {key:"jingle", name:"Jingle Bells",     meta:"미 공군악대 · 스윙 재즈 편곡",          src:"assets/bgm/jingle-bells.mp3",    len:"2:12"},
     {key:"silent", name:"Silent Night",     meta:"미 공군악대 콘서트 밴드 · 고요한 연주",  src:"assets/bgm/silent-night.mp3",    len:"2:42"},
-    {key:"tree",   name:"Oh Christmas Tree", meta:"미 공군악대 Raptor · 경쾌한 재즈",      src:"assets/bgm/o-christmas-tree.mp3", len:"2:50"}
+    {key:"tree",   name:"Oh Christmas Tree", meta:"미 공군악대 Raptor · 경쾌한 재즈",      src:"assets/bgm/o-christmas-tree.mp3", len:"2:49"}
   ];
   var bgmWrap = $("#bgmWrap"), bgmPanel = $("#bgmPanel"), bgmFrame = $("#bgmFrame"),
       bgmDock = $("#bgmDock"), bgmPill = $("#bgmPill"), bgmPillName = $("#bgmPillName"),
@@ -2337,6 +2338,16 @@ footer .xmasline{display:block;letter-spacing:6px;margin-top:4px;color:#c9a34a;o
     }).join("");
     $$(".bgm-row", bgmTracks).forEach(function(b){
       b.addEventListener("click", function(){ bgmPickTrack(parseInt(b.getAttribute("data-trk"), 10)); });
+    });
+  }
+
+  function bgmRefreshRowTimes(){
+    if (!bgmTracks) return;
+    $$(".bgm-row", bgmTracks).forEach(function(b, i){
+      var d = b.querySelector(".rdt");
+      if (!d) return;
+      var live = (i === bgmTrk && bgmAudio && isFinite(bgmAudio.duration) && bgmAudio.duration > 0) ? bgmAudio.duration : 0;
+      d.textContent = live ? bgmFmt(live) : (BGM_TRACKS[i] || {}).len;
     });
   }
 
@@ -2552,8 +2563,8 @@ footer .xmasline{display:block;letter-spacing:6px;margin-top:4px;color:#c9a34a;o
     }
     if (bgmAudio){
       bgmAudio.addEventListener("timeupdate", bgmPaintSeek);
-      bgmAudio.addEventListener("durationchange", function(){ bgmPaintSeek(); bgmRenderTracks(); });
-      bgmAudio.addEventListener("loadedmetadata", function(){ bgmPaintSeek(); bgmRenderTracks(); });
+      bgmAudio.addEventListener("durationchange", function(){ bgmPaintSeek(); bgmRefreshRowTimes(); });
+      bgmAudio.addEventListener("loadedmetadata", function(){ bgmPaintSeek(); bgmRefreshRowTimes(); });
       bgmAudio.addEventListener("play", bgmPaintState);
       bgmAudio.addEventListener("pause", bgmPaintState);
       bgmAudio.addEventListener("ended", function(){ bgmLoadTrack(bgmTrk + 1, true); });   /* 자동 다음 곡 */
