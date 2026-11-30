@@ -2406,6 +2406,7 @@ footer .xmasline{display:block;letter-spacing:6px;margin-top:4px;color:#c9a34a;o
   function bgmMineClear(){
     try { localStorage.removeItem(BGM_MINE_KEY); } catch(e){}
     bgmMineEditing = false;
+    bgmMineSay("");
     bgmLoaded = false;
     if (bgmFrame){ bgmFrame.innerHTML = ""; bgmFrame.hidden = true; }
     if (bgmMineInput) bgmMineInput.value = "";
