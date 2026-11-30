@@ -2870,7 +2870,7 @@ footer .xmasline{display:block;letter-spacing:6px;margin-top:4px;color:#c9a34a;o
     if (!play && bgmAudio && !bgmAudio.paused) bgmAudio.pause();
     if (spot) bgmMount();
     else { if (bgmFrame){ bgmFrame.innerHTML = ""; bgmFrame.hidden = true; } bgmLoaded = false; }
-    if (yt){ bgmYtPaint(); bgmYtMount(); }
+    if (yt){ bgmYtPaint(); if (bgmWrap && bgmWrap.classList.contains("on")) bgmYtMount(); }
     else bgmYtStop();
     bgmPaintState();
   }
