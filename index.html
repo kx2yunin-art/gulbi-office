@@ -3192,7 +3192,8 @@ footer .xmasline{display:block;letter-spacing:6px;margin-top:4px;color:#c9a34a;o
     }
     if (bgmEq) bgmEq.classList.toggle("paused", !playing);
     if (bgmDockPlay){
-      bgmDockPlay.style.display = bgmAudioSrc() ? "" : "none";
+      /* 로컬 음원 모드에서만 — 유튜브·수노·스포티파이 모드에서 누르면 소리가 겹친다 */
+      bgmDockPlay.style.display = (bgmMode === "play" && bgmAudioSrc()) ? "" : "none";
       bgmDockPlay.textContent = playing ? "⏸" : "▶";
       bgmDockPlay.setAttribute("aria-label", playing ? "일시정지" : "재생");
       bgmDockPlay.title = playing ? "일시정지" : "재생";
