@@ -390,7 +390,7 @@ textarea{resize:vertical}
 .ov-chip i.warm{background:#e0a838}
 .ov-chip i.red{background:#c0392b}
 .ov-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.ov-part{display:flex;align-items:center;gap:9px;text-align:left;font:inherit;cursor:pointer;
+.ov-part{display:flex;align-items:center;gap:9px;text-align:left;font:inherit;cursor:pointer;text-decoration:none;
   background:#fffdf8;border:1px solid #ecdfca;border-radius:15px;padding:10px 12px;color:#2c231c;
   box-shadow:0 6px 16px rgba(120,90,40,.09);transition:.18s}
 .ov-part:hover{transform:translateY(-2px);box-shadow:0 10px 22px rgba(120,90,40,.16)}
@@ -407,7 +407,7 @@ textarea{resize:vertical}
 .ovd-frame{position:relative;border-radius:22px;overflow:hidden;background:#f6eddb;
   border:1px solid #e8d8bb;box-shadow:0 22px 50px rgba(90,60,20,.22)}
 .ovd-img{display:block;width:100%;aspect-ratio:1/1;object-fit:cover}
-.ovpin{position:absolute;transform:translate(-50%,-100%);display:inline-flex;align-items:center;gap:5px;
+.ovpin{position:absolute;transform:translate(-50%,-100%);display:inline-flex;align-items:center;gap:5px;text-decoration:none;
   font:inherit;font-size:11.5px;font-weight:800;color:#3a2a10;cursor:pointer;
   background:linear-gradient(180deg,#fffdf5,#f6e6c2);border:1px solid #d9bf92;border-radius:999px;
   padding:6px 11px 6px 8px;box-shadow:0 8px 18px rgba(60,40,10,.28);white-space:nowrap;transition:.18s}
@@ -868,12 +868,12 @@ footer .xmasline{display:block;letter-spacing:6px;margin-top:4px;color:#c9a34a;o
         <button type="button" class="ov-part" data-part="sched">
           <span class="pe">📅</span><span class="ob"><b>일정·알림</b><span class="pd" id="ovSchedSub">예약 작업·다음 실행</span></span><span class="pv" id="ovSchedVal">—</span>
         </button>
-        <button type="button" class="ov-part" data-part="notion">
+        <a class="ov-part" data-part="notion" href="https://app.notion.com/p/425b21771aca81fc8a15c5509f2adb13" target="_blank" rel="noopener">
           <span class="pe">🪙</span><span class="ob"><b>비서실 정리함</b><span class="pd">노션 · 조사 자료·보고서</span></span><span class="pv">노션</span>
-        </button>
-        <button type="button" class="ov-part" data-part="drive">
+        </a>
+        <a class="ov-part" data-part="drive" href="https://drive.google.com/drive/folders/1Iquv6Vp7wwh0plEk8N8w2x9AyWIVwpxa" target="_blank" rel="noopener">
           <span class="pe">📁</span><span class="ob"><b>비서실 전용함</b><span class="pd">드라이브 · 전용 폴더</span></span><span class="pv">드라이브</span>
-        </button>
+        </a>
         <button type="button" class="ov-part" data-part="order">
           <span class="pe">📋</span><span class="ob"><b>비서실 지시</b><span class="pd">비공개 · 회장님과 보리만</span></span><span class="pv">비공개</span>
         </button>
@@ -900,9 +900,9 @@ footer .xmasline{display:block;letter-spacing:6px;margin-top:4px;color:#c9a34a;o
         <div class="ovd-head"><span>CHAIRMAN'S OFFICE · 4 PARTS</span><span class="r">핀을 눌러 이동</span></div>
         <div class="ovd-frame" id="ovFrame">
           <img class="ovd-img" src="assets/clay3d/chairman-office.jpg" alt="굴비 회장님 3D 클레이 회장실 디오라마 — 원목 책상 앞 의자에 앉은 회장님, 벽면 GULBI 1안 엠블럼, 크리스마스 트리와 가랜드" />
-          <button type="button" class="ovpin" data-part="notion" style="left:25%;top:34%"><span class="pi">🪙</span>비서실정리함</button>
+          <a class="ovpin" data-part="notion" style="left:25%;top:34%" href="https://app.notion.com/p/425b21771aca81fc8a15c5509f2adb13" target="_blank" rel="noopener"><span class="pi">🪙</span>비서실정리함</a>
           <button type="button" class="ovpin" data-part="sched" style="left:41%;top:63%"><span class="pi">📅</span>일정·알림</button>
-          <button type="button" class="ovpin" data-part="drive" style="left:72%;top:78%"><span class="pi">📁</span>비서실전용함</button>
+          <a class="ovpin" data-part="drive" style="left:72%;top:78%" href="https://drive.google.com/drive/folders/1Iquv6Vp7wwh0plEk8N8w2x9AyWIVwpxa" target="_blank" rel="noopener"><span class="pi">📁</span>비서실전용함</a>
           <button type="button" class="ovpin" data-part="order" style="left:76%;top:23%"><span class="pi">📋</span>비서실 지시</button>
         </div>
         <p class="ovd-cap">9시 쪽 대기실에서 문을 열고 들어오면 이 방이에요. 회장님 자리는 늘 켜 두었습니다.</p>
@@ -1952,8 +1952,8 @@ footer .xmasline{display:block;letter-spacing:6px;margin-top:4px;color:#c9a34a;o
   }
   function handlePart(kind){
     if (kind === "sched"){ toggleOvPanel(); return; }
-    if (kind === "notion"){ window.open(NOTION_URL, "_blank", "noopener"); ovMark("notion", "열림 ✓"); return; }
-    if (kind === "drive"){ window.open(DRIVE_URL, "_blank", "noopener"); ovMark("drive", "열림 ✓"); return; }
+    if (kind === "notion"){ ovMark("notion", "열림 ✓"); return; }
+    if (kind === "drive"){ ovMark("drive", "열림 ✓"); return; }
     if (kind === "order"){ closeOffice(); switchTab("order"); return; }
   }
 
