@@ -590,10 +590,10 @@ footer .xmasline{display:block;letter-spacing:6px;margin-top:4px;color:#c9a34a;o
 .bgmchan:hover{border-color:#cbb287}
 .bgmchan.on{background:linear-gradient(160deg,#1d2c4d,#0e1830);color:#f7e7bf;border-color:#d4af37;
   box-shadow:0 6px 14px rgba(20,30,50,.28)}
-/* 모드 탭 */
-.bgm-tabs{display:flex;gap:5px;padding:0 13px 9px}
-.bgmtab{flex:1 1 0;min-width:0;font:inherit;font-size:10.5px;font-weight:800;letter-spacing:-.2px;
-  padding:8px 4px;border-radius:10px;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+/* 모드 탭 — 4개를 한 줄에 (390px에서도 넘침 없이) */
+.bgm-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;padding:0 13px 9px}
+.bgmtab{flex:1 1 0;min-width:0;font:inherit;font-size:10px;font-weight:800;letter-spacing:-.3px;
+  padding:8px 2px;border-radius:10px;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
   background:#f3e7d2;border:1px solid #e2d3b8;color:#7c6a55;transition:.16s}
 .bgmtab:hover{border-color:#cbb287;color:#5f5142}
 .bgmtab.on{background:linear-gradient(160deg,#1d2c4d,#0e1830);color:#f7e7bf;border-color:#d4af37;
@@ -695,6 +695,12 @@ footer .xmasline{display:block;letter-spacing:6px;margin-top:4px;color:#c9a34a;o
 .bgm-ytframe[hidden]{display:none}
 .bgm-ytframe iframe{position:absolute;inset:0;display:block;width:100%;height:100%;border:0}
 .bgm-ytnote{margin:6px 13px 0;font-size:8.5px;line-height:1.4;color:#a08b6b}
+/* 🎤 내 수노 모드 — Suno 공식 임베드 */
+.bgm-sunoframe{height:208px;background:#0d0d10;border-color:#16161b}
+.bgm-sunoframe iframe{display:block;width:100%;height:100%;border:0}
+.bgm-sunolist{margin-bottom:8px;max-height:230px;overflow-y:auto;overscroll-behavior:contain;padding-right:2px}
+.bgm-suno-hint{margin:2px 13px 8px;font-size:8.5px;line-height:1.4;color:#a08b6b}
+.bgm-suno-hint b{color:#8a6d1f}
 .bgm-foot{display:flex;align-items:center;gap:8px;padding:9px 13px 12px;font-size:10px;color:#8a7a63;line-height:1.4}
 .bgm-foot a{margin-left:auto;flex:none;font-weight:800;color:#1d4ed8;text-decoration:none;font-size:10.5px}
 .bgmdock{position:fixed;right:16px;bottom:16px;z-index:155;display:none;align-items:center;gap:6px}
@@ -714,13 +720,14 @@ footer .xmasline{display:block;letter-spacing:6px;margin-top:4px;color:#c9a34a;o
   .bgmpanel{right:8px;left:8px;bottom:8px;width:auto;border-radius:18px;max-height:calc(100% - 16px)}
   .bgmframe{height:232px}
   .bgm-tabs{gap:4px}
-  .bgmtab{font-size:10px;padding:7px 3px}
+  .bgmtab{font-size:9.5px;padding:7px 2px}
   .bgm-vol input{width:52px}
   .bgmdock{right:10px;bottom:10px}
   .bgmpill{font-size:10.5px;padding:8px 11px}
 }
 @media (max-width:430px){
-  .bgmtab{font-size:9.5px;letter-spacing:-.3px;padding:7px 2px}
+  .bgm-tabs{gap:3px;padding:0 10px 9px}
+  .bgmtab{font-size:9px;letter-spacing:-.4px;padding:7px 1px}
   .bgmtab .bgmtab-x{display:none}
 }
 @media (prefers-reduced-motion:reduce){
@@ -875,7 +882,7 @@ footer .xmasline{display:block;letter-spacing:6px;margin-top:4px;color:#c9a34a;o
 
       <div class="sec"><h2>구역 · 자리</h2><span>7곳</span></div>
       <div id="zoneList" class="zonelist"></div>
-      <p class="note">캐릭터를 누르면 그 요원의 3D 클레이 카드가 열려요. 캐릭터들은 데스크·회의실·라운지·자료실·현관 사이를 걸어 다니고, 수다 모드가 켜져 있으면 서로 대화를 주고받아요. 🪙 비서실정리함은 노션, 📁 비서실전용함은 구글 드라이브로 바로 열립니다. <b>9시 쪽 대기실</b>의 🚪 문을 누르면 굴비 회장실로 들어가요. 라운지 트리 옆 <b>🎵 BGM</b>을 누르면 크리스마스 재즈·캐롤이 흘러나와요. <b>🎧 바로 재생 (전곡)</b>을 고르면 30초 제한 없이 전곡이 이어집니다. <b>📺 유튜브</b> 탭에선 크리스마스 재즈·벽난로 캐럴 영상을 틀고, 내 유튜브 링크도 붙여 넣을 수 있어요.</p>
+      <p class="note">캐릭터를 누르면 그 요원의 3D 클레이 카드가 열려요. 캐릭터들은 데스크·회의실·라운지·자료실·현관 사이를 걸어 다니고, 수다 모드가 켜져 있으면 서로 대화를 주고받아요. 🪙 비서실정리함은 노션, 📁 비서실전용함은 구글 드라이브로 바로 열립니다. <b>9시 쪽 대기실</b>의 🚪 문을 누르면 굴비 회장실로 들어가요. 라운지 트리 옆 <b>🎵 BGM</b>을 누르면 크리스마스 재즈·캐롤이 흘러나와요. <b>🎧 바로 재생 (전곡)</b>을 고르면 30초 제한 없이 전곡이 이어집니다. <b>📺 유튜브</b> 탭에선 크리스마스 재즈·벽난로 캐럴 영상을 틀고, 내 유튜브 링크도 붙여 넣을 수 있어요. <b>🎤 내 수노</b> 탭에선 비공개로 둔 내 수노 곡(🎄 cms·🎵 제작곡)을 임베드 플레이어로 들어요.</p>
     </section>
 
     <!-- ============ 비서현황 ============ -->
@@ -981,9 +988,10 @@ footer .xmasline{display:block;letter-spacing:6px;margin-top:4px;color:#c9a34a;o
       <button type="button" class="bgm-x" id="bgmClose" aria-label="BGM 패널 닫기">✕</button>
     </div>
     <div class="bgm-tabs" role="tablist" aria-label="BGM 방식 선택">
-      <button type="button" class="bgmtab on" id="bgmTabPlay" role="tab" aria-selected="true" aria-controls="bgmModePlay" aria-label="바로 재생 (전곡)">🎧 바로 재생<span class="bgmtab-x"> (전곡)</span></button>
+      <button type="button" class="bgmtab on" id="bgmTabPlay" role="tab" aria-selected="true" aria-controls="bgmModePlay" aria-label="바로 재생">🎧 바로 재생</button>
       <button type="button" class="bgmtab" id="bgmTabSpot" role="tab" aria-selected="false" aria-controls="bgmModeSpot">💚 스포티파이</button>
       <button type="button" class="bgmtab" id="bgmTabYt" role="tab" aria-selected="false" aria-controls="bgmModeYt">📺 유튜브</button>
+      <button type="button" class="bgmtab" id="bgmTabSuno" role="tab" aria-selected="false" aria-controls="bgmModeSuno">🎤 내 수노</button>
     </div>
 
     <!-- ── 모드 1 : 바로 재생(전곡) ── -->
@@ -1071,6 +1079,18 @@ footer .xmasline{display:block;letter-spacing:6px;margin-top:4px;color:#c9a34a;o
       <div class="bgm-foot">
         <span id="bgmYtNow">크리스마스 재즈 · YouTube</span>
         <a id="bgmYtOpen" href="https://www.youtube.com/watch?v=84snC-C5DZM" target="_blank" rel="noopener">YouTube에서 열기 ↗</a>
+      </div>
+    </div>
+    <!-- ── 모드 4 : 내 수노 (비공개 곡 임베드 · Suno 공개 설정은 건드리지 않음) ── -->
+    <div class="bgm-mode" id="bgmModeSuno" role="tabpanel" aria-labelledby="bgmTabSuno" hidden>
+      <p class="bgm-tipbar"><span aria-hidden="true">🎤</span><span>수노 비공개 곡이라 이 브라우저에 Suno 로그인이 안 돼 있으면 재생이 제한될 수 있어요 · 안 나올 땐 아래 <b>Suno에서 열기</b>를 눌러 주세요.</span></p>
+      <div class="bgm-chans" id="bgmSunoChans" role="group" aria-label="수노 플레이리스트 선택"></div>
+      <div class="bgmframe bgm-sunoframe" id="bgmSunoFrame" hidden></div>
+      <p class="bgm-suno-hint" id="bgmSunoHint">🎧 곡을 누르면 그 곡의 Suno 플레이어가 열려요 · 재생은 플레이어 안에서 눌러 주세요</p>
+      <div class="bgm-tracks bgm-sunolist" id="bgmSunoTracks" role="group" aria-label="수노 곡 선택"></div>
+      <div class="bgm-foot">
+        <span id="bgmSunoNow">🎄 CMS · 52곡</span>
+        <a id="bgmSunoOpen" href="https://suno.com/playlist/a9ad1447-a4a5-4407-9243-ac08f2bd33bf" target="_blank" rel="noopener">Suno에서 열기 ↗</a>
       </div>
     </div>
     <audio id="bgmAudio" preload="none" playsinline></audio>
@@ -2353,6 +2373,237 @@ footer .xmasline{display:block;letter-spacing:6px;margin-top:4px;color:#c9a34a;o
     {key:"fire",  chip:"🔥 벽난로 캐롤",     name:"벽난로 캐롤",     meta:"4K 벽난로 + 캐럴 · 2시간",            id:"iGwawktAMRg"},
     {key:"mine",  chip:"⭐ 내 유튜브 링크",   name:"내 유튜브 링크", custom:true}
   ];
+  /* 🎤 내 수노 — 사용자 Suno 계정(gyeonin)의 비공개 플레이리스트 곡 목록 (2026-12-01 07:2x 라이브 재조회)
+     · 🎄 CMS 52곡 / 🎵 제작곡 170곡 · 성가는 사용자 지시로 제외
+     · Suno 쪽 곡·플레이리스트 공개 설정은 절대 바꾸지 않는다. 여기서는 임베드·링크로만 연결한다. */
+  var SUNO_LIST = [
+    {key:"cms", name:"CMS", emoji:"🎄", playlist:"a9ad1447-a4a5-4407-9243-ac08f2bd33bf", songs:[
+      {title:"주님의영광2", id:"2fcb87b6-3b12-4458-befd-b842854d42ef", len:"5:08", styles:"Cinematic"},
+      {title:"주님의영광", id:"0e2103b6-14ff-4018-be54-62f7266c6dc0", len:"4:22", styles:"Cinematic"},
+      {title:"십자가를 통해 드리는 감사 ii", id:"19987c39-b455-4a7c-b54e-45371187edbd", len:"5:58", styles:"Cinematic"},
+      {title:"평강의 노래", id:"30e9f087-893c-46d3-a9f4-7c2502d5f7ed", len:"3:59", styles:"Epic Cinematic"},
+      {title:"모세의 기적 (Remastered)iii", id:"d8962a45-30c5-4061-99f6-8c2320c451e3", len:"3:43", styles:"Female Vocal"},
+      {title:"거룩한 빛 ii", id:"94f32a92-40ec-4ff1-80b7-37843b8f4670", len:"4:38", styles:"Cinematic"},
+      {title:"폭풍속의 등불", id:"ac68989c-f9e9-463b-baa2-4625a887ba93", len:"5:47", styles:"Cinematic Worship Pop"},
+      {title:"목자이신 주님 ii", id:"8d9c2a97-4ae5-4c2c-b198-402157a1c541", len:"5:03", styles:"Film Score"},
+      {title:"My Shepherd Lord ii", id:"063f63e4-ceb6-463f-a8dc-8be1b489df8a", len:"4:37", styles:"Film Score"},
+      {title:"성산 깃발", id:"ddb3211c-5e2d-4af1-abe8-0b613d369f2b", len:"4:48", styles:"Korean Military March"},
+      {title:"My Shepherd Love", id:"7b85196b-2595-4b85-943e-be852784f2b2", len:"4:49", styles:"Cinematic Orchestral"},
+      {title:"Love That Conquered Death ii", id:"888443fd-053a-4132-8cec-14026d2e9a18", len:"4:44", styles:"R&B Worship"},
+      {title:"못 자국 두손 Cv", id:"8e2286d1-8974-4fa7-8cd2-310b5f1e2d8d", len:"5:54", styles:"R B Worship"},
+      {title:"영원한 수호자", id:"96424c31-1532-4dc4-bd2b-ac6a2521b6b9", len:"4:04", styles:"Cinematic"},
+      {title:"영원한 수호자", id:"bb2fa904-2955-4efa-a183-d5cf41a1b63c", len:"4:03", styles:"Symphonic Metal"},
+      {title:"불멸의 방패", id:"5bfb0e1c-14ff-467e-98d8-df9d0eef203a", len:"4:13", styles:"Cinematic Orchestral"},
+      {title:"불멸의 방패", id:"8352f33d-c9e8-4d54-aafe-04b7fa022bc5", len:"3:48", styles:"Cinematic Orchestral"},
+      {title:"진리가 주는 자유 ii s 유", id:"5124c87b-06f0-4e74-8184-cf4146c44cb8", len:"5:53", styles:"K-Pop"},
+      {title:"진리가 주는 자유 i s 유", id:"5d8e5028-c2fa-4510-8dc0-5e41734c8d29", len:"5:38", styles:"K-Pop"},
+      {title:"그 길을 걸어가게 해주세요 ii s 유", id:"8e811c18-9740-4d1d-8bb0-a708dfa092d1", len:"5:09", styles:"Acoustic Ballad"},
+      {title:"그 길을 걸어가게 해주세요  i s 유", id:"fd2f66f7-3c64-4304-9c7f-75a5875ee514", len:"5:27", styles:"Acoustic Ballad"},
+      {title:"어떤 어려움이와도 ii s 유", id:"7b0014f7-5b52-4ea7-add0-5ba6efc2d0d2", len:"4:19", styles:"Worship"},
+      {title:"어떤 어려움이와도 i s 유", id:"52c01e23-6379-4a4a-a89b-43e89e2a6507", len:"4:33", styles:"Acoustic Worship Ballad"},
+      {title:"독수리처럼 날아오르도록 i s 유", id:"a87c8479-d549-49e5-bc2e-73b2b781e86d", len:"5:53", styles:"K-Pop"},
+      {title:"독수리처럼 날아오르도록 ii s 유", id:"54ff1b93-0594-4726-a416-b65d05f8c60f", len:"6:03", styles:"K-Pop"},
+      {title:"흰 백성을 지켜주소서 ii s 유", id:"9ec9bbaa-6b62-4109-9134-2e222f283158", len:"6:23", styles:"Acoustic Pop"},
+      {title:"흰 백성을 지켜주소서 i s 유", id:"a687042e-114c-45e1-830e-acee42a39e57", len:"5:36", styles:"K-Pop"},
+      {title:"가을날의 기도 ii s 유", id:"e6edaf3e-6eaf-4c74-9dd8-f384088f939a", len:"5:20", styles:"Folk Pop"},
+      {title:"가을날의 기도 i s 유", id:"ed509b32-5915-4c3b-b1e7-c2b868223320", len:"5:08", styles:"Folk Pop"},
+      {title:"여호와의 승리 24 ii s", id:"dce0b799-1666-4450-8f65-b8659874b643", len:"3:19", styles:"Hymn"},
+      {title:"주님의 신실한 품 ii s 유", id:"a9ee3ffa-dba2-485c-8512-b1a4fd1b6184", len:"5:44", styles:"Folk Pop"},
+      {title:"주님의 신실한 품 i s 유", id:"0107bc44-8d23-43f5-969b-2e5bcc94fde7", len:"5:03", styles:"Folk Pop"},
+      {title:"존재만으로 iv s 유", id:"030f80a4-7916-499c-9ae4-9b9eeee52111", len:"5:24", styles:"Film Ost"},
+      {title:"존재만으로 iii s 유", id:"779c2214-4181-42ab-99b0-809bd733e173", len:"4:58", styles:"Film Ost"},
+      {title:"존재만으로 i s 듀엣", id:"e4d12762-3f2c-49c1-b3ac-7bc863a26a0b", len:"5:12", styles:"Film Ost"},
+      {title:"존재만으로 ii s 유", id:"92acce46-e213-4645-83ed-e4cefeaec1c2", len:"5:16", styles:"Film Ost"},
+      {title:"주님 품이라는 집 i s 유", id:"ab541cc3-4016-4730-8293-b0651890dbe0", len:"4:32", styles:"Acoustic Pop"},
+      {title:"주님 품이라는 집 ii s 유", id:"ece6de0c-8bd6-4113-b9d2-651ff0c9deb5", len:"4:53", styles:"Acoustic Pop"},
+      {title:"고요함의 품에 (Remastered) i s 유", id:"efc53681-d0d1-4c1a-af51-58a7dde63adb", len:"3:49", styles:"Acoustic Pop"},
+      {title:"고요함의 품 i s 유", id:"bc44cdd4-d39c-41f1-a3f9-17f671483605", len:"3:49", styles:"Acoustic Pop"},
+      {title:"고요함의 품에 (Remastered) ii s유", id:"a38df933-6ad6-47a5-a23a-95f4455e4278", len:"3:49", styles:"Acoustic Pop"},
+      {title:"모든 순간에ii C 무", id:"39e55d32-649b-44cb-bb73-f78281e781df", len:"6:44", styles:"Soul"},
+      {title:"하나가 되는 이 시간속에 s 무", id:"0985476f-a9f1-4901-b0f7-d566a0315f44", len:"3:33", styles:"Electropop"},
+      {title:"Love That Conquered Death", id:"72e1e291-180e-4f49-a318-dac7b9b76d83", len:"5:04", styles:"R&B Worship"},
+      {title:"My Shepherd Love ii", id:"86b3dae1-1b38-4b38-a79e-840a189035f8", len:"4:54", styles:"Cinematic Orchestral"},
+      {title:"My Shepherd Lord", id:"d29a1359-6fc4-49f5-9314-cf3c38c38694", len:"3:56", styles:"Film Score"},
+      {title:"목자이신 주님", id:"870d86e3-5822-4e96-a513-15bb810324f7", len:"5:21", styles:"Film Score"},
+      {title:"폭풍속의 등불 ii", id:"63eacbbc-7fc3-4538-bb6f-f027c9333652", len:"5:57", styles:"Cinematic Worship Pop"},
+      {title:"거룩한 빛", id:"c325ce9b-b1ea-4f6e-b9af-fb5c57c2a7fa", len:"4:39", styles:"Cinematic"},
+      {title:"모세의 기적 (Remastered)iv", id:"dddccd70-580d-4e19-8d8f-72b11b15ea61", len:"3:43", styles:"Female Vocal"},
+      {title:"모세의 기적", id:"4ced6f58-e2b3-421e-a1ab-157b63581f59", len:"3:43", styles:"Cinematic Pop"},
+      {title:"십자가를 통해 드리는 감사", id:"84c0a68f-6a17-465e-82ff-f3809f65d18f", len:"5:19", styles:"Cinematic"}
+    ]},
+    {key:"jejakgok", name:"제작곡", emoji:"🎵", playlist:"3ae31e1a-5826-4217-aee1-3aeb9d895c0a", songs:[
+      {title:"산책", id:"1334c7e2-b77b-41a8-a90d-4af40e237a00", len:"3:39", styles:"Beat"},
+      {title:"수영", id:"de6ae730-99d2-40df-ab23-f88ea37d677d", len:"3:48", styles:"Epic"},
+      {title:"우리 강아지 희동이3", id:"a96db37a-cb80-4868-91be-246d87e3f959", len:"3:56", styles:"City Pop"},
+      {title:"낚시4", id:"3771dcdf-fce6-4016-98f5-40d7f35b135d", len:"3:44", styles:"Pop"},
+      {title:"봄꽃", id:"01d814d6-8e92-4abf-bac1-7bf5e523d3d8", len:"3:48", styles:"R&B"},
+      {title:"영원한 수호자", id:"96424c31-1532-4dc4-bd2b-ac6a2521b6b9", len:"4:04", styles:"Cinematic"},
+      {title:"영원한 수호자", id:"bb2fa904-2955-4efa-a183-d5cf41a1b63c", len:"4:03", styles:"Symphonic Metal"},
+      {title:"불멸의 방패", id:"5bfb0e1c-14ff-467e-98d8-df9d0eef203a", len:"4:13", styles:"Cinematic Orchestral"},
+      {title:"불멸의 방패", id:"8352f33d-c9e8-4d54-aafe-04b7fa022bc5", len:"3:48", styles:"Cinematic Orchestral"},
+      {title:"가을밤의 별빛", id:"b9912e96-9733-49b6-8824-4e32995a2512", len:"4:44", styles:"Worship"},
+      {title:"가秋的 오후 ii s 유", id:"9bd1b121-640d-47a0-80c0-ecbfc0c57a2a", len:"5:51", styles:"K-Pop"},
+      {title:"가을밤의 별빛", id:"3689d3ac-c7b3-4871-8264-4711bb3b3139", len:"4:49", styles:"Worship"},
+      {title:"가秋的 오후 i s 유", id:"e6b731f7-37fa-4ea4-9b95-5f149eabb8a0", len:"5:32", styles:"K-Pop"},
+      {title:"밤바다에서의 기도", id:"3c118d62-dc63-428f-a73a-a7f2d72bcc05", len:"5:53", styles:"Indie Pop"},
+      {title:"강가에서의 시간 ii  s 유", id:"47948eea-a4ad-4e5e-bb3d-ae6c7de5801a", len:"5:42", styles:"Indie Pop"},
+      {title:"강가에서의 시간 i s 유", id:"9b2761be-6428-452e-9f0a-0d269354e90f", len:"6:02", styles:"K-Pop"},
+      {title:"강가에서의 시간 i s 유", id:"1d392387-10ca-4e92-ae36-c8d48652b3b6", len:"6:17", styles:"K-Pop"},
+      {title:"진리가 주는 자유 ii s 유", id:"5124c87b-06f0-4e74-8184-cf4146c44cb8", len:"5:53", styles:"K-Pop"},
+      {title:"진리가 주는 자유 i s 유", id:"5d8e5028-c2fa-4510-8dc0-5e41734c8d29", len:"5:38", styles:"K-Pop"},
+      {title:"그 길을 걸어가게 해주세요 ii s 유", id:"8e811c18-9740-4d1d-8bb0-a708dfa092d1", len:"5:09", styles:"Acoustic Ballad"},
+      {title:"그 길을 걸어가게 해주세요  i s 유", id:"fd2f66f7-3c64-4304-9c7f-75a5875ee514", len:"5:27", styles:"Acoustic Ballad"},
+      {title:"해주세요 ii s 유", id:"5addf92f-d9f1-475d-9190-0b83a3e04775", len:"4:16", styles:"K-Pop"},
+      {title:"해주세요 i s 유", id:"2bf9e31b-dac1-41b0-921b-604a7e1886cf", len:"4:29", styles:"K-Pop"},
+      {title:"어떤 어려움이와도 ii s 유", id:"7b0014f7-5b52-4ea7-add0-5ba6efc2d0d2", len:"4:19", styles:"Worship"},
+      {title:"어떤 어려움이와도 i s 유", id:"52c01e23-6379-4a4a-a89b-43e89e2a6507", len:"4:33", styles:"Acoustic Worship Ballad"},
+      {title:"독수리처럼 날아오르도록 i s 유", id:"a87c8479-d549-49e5-bc2e-73b2b781e86d", len:"5:53", styles:"K-Pop"},
+      {title:"독수리처럼 날아오르도록 ii s 유", id:"54ff1b93-0594-4726-a416-b65d05f8c60f", len:"6:03", styles:"K-Pop"},
+      {title:"흰 백성을 지켜주소서 i s 유", id:"a687042e-114c-45e1-830e-acee42a39e57", len:"5:36", styles:"K-Pop"},
+      {title:"가을날의 기도 ii s 유", id:"e6edaf3e-6eaf-4c74-9dd8-f384088f939a", len:"5:20", styles:"Folk Pop"},
+      {title:"가을날의 기도 i s 유", id:"ed509b32-5915-4c3b-b1e7-c2b868223320", len:"5:08", styles:"Folk Pop"},
+      {title:"흰 백성을 지켜주소서 ii s 유", id:"9ec9bbaa-6b62-4109-9134-2e222f283158", len:"6:23", styles:"Acoustic Pop"},
+      {title:"들판 위에  누워 ii s 유", id:"371ecaa5-8919-4151-ac02-088435caa4e0", len:"4:02", styles:"Acoustic Pop"},
+      {title:"차 조심해요 ii s 유", id:"361ad712-0741-4be5-ad59-df992b48f38e", len:"3:22", styles:"Acoustic Indie Folk"},
+      {title:"들판 위에  누워", id:"96a21f35-49d1-47d6-8451-5a9a4e41bcfe", len:"3:59", styles:"Acoustic Pop"},
+      {title:"차 조심해요", id:"82be50f1-45a3-4f13-a7e4-9950369f347b", len:"3:17", styles:"Indie Folk"},
+      {title:"우리 집 노란 누렁아", id:"8040b58e-bdfa-4a33-804e-9023a1dc3234", len:"5:18", styles:"Folk Pop"},
+      {title:"우리 집 노란 누렁아 is유", id:"75f129c1-1402-44ac-b3d3-3121a8462ece", len:"4:06", styles:"Folk Pop"},
+      {title:"나의 누렁아 ii s 유", id:"3982016b-6723-4b47-ac8e-0be000d41de5", len:"5:07", styles:"Acoustic Pop"},
+      {title:"나의 누렁아 i s  유", id:"3c423b11-2cc8-4449-a99d-ca9b05986b6c", len:"6:01", styles:"Acoustic Pop"},
+      {title:"여호와의 승리 24 ii s", id:"dce0b799-1666-4450-8f65-b8659874b643", len:"3:19", styles:"Hymn"},
+      {title:"밤산책 ii s 유 픽", id:"2fe7fd60-4d59-4fba-bc1d-4db0c342aba2", len:"3:12", styles:"Acoustic-Pop"},
+      {title:"밤산책 i s 유", id:"1b498caf-7365-4e8f-b29a-0126a8b09e63", len:"3:04", styles:"Acoustic-Pop"},
+      {title:"오늘은 네게 쉬고 싶어 i s 유 연", id:"903b7260-d421-4309-b18d-d19a5ed5f0ef", len:"3:31", styles:"Acoustic-Pop"},
+      {title:"오늘은 네게 쉬고 싶어 i s 유", id:"fdda385c-b1ab-4e6b-87bb-c647c60303e1", len:"0:40", styles:"Acoustic-Pop"},
+      {title:"오늘은 네게 쉬고 싶어 i s 유", id:"defdb488-3d7b-4d2b-81eb-e4080d4e6a95", len:"0:42", styles:"Acoustic-Pop"},
+      {title:"오늘은 네게  i s", id:"42db3613-89b3-44ee-9091-9e5276130cae", len:"2:51", styles:"Acoustic-Pop"},
+      {title:"오늘은 네게", id:"e437b0de-b7a5-459d-a25a-5b469da7d6dd", len:"2:57", styles:"Acoustic-Pop"},
+      {title:"깊은 밤속에 방문 i s 유", id:"0b414362-91e2-46cf-be4c-55afcb4dc589", len:"3:22", styles:"Acoustic Pop"},
+      {title:"깊은 밤속에 방문 ii s 유", id:"e221009f-09d5-41c7-bf51-35a7429a78db", len:"3:53", styles:"Acoustic Pop"},
+      {title:"내꿈에 머문 분2 ii s", id:"25bc07f9-701b-40f9-84b2-d743a5ba0e6e", len:"3:53", styles:"Acoustic Pop"},
+      {title:"내꿈에 머문 분2 is", id:"0003fed5-e514-4677-9ee6-d89bcb7f6950", len:"4:01", styles:"Acoustic Pop"},
+      {title:"내꿈에 머문 분 i s 유", id:"ffabc9f2-0ddf-49a1-8166-8609170f31a4", len:"4:24", styles:"Acoustic Pop"},
+      {title:"내꿈에 머문 분 ii s 유", id:"369651d3-05e8-4f07-92f6-a959e0649d9e", len:"4:02", styles:"Acoustic Pop"},
+      {title:"꿈속에서 주신 평안 i s 유", id:"5a031482-83c0-4cf6-9522-b00cbf5a65d2", len:"6:02", styles:"Acoustic Pop"},
+      {title:"꿈속에서 주신 평안 ii s 유", id:"ada61805-cb69-4cc7-b6e7-b1dc78726d80", len:"6:02", styles:"Acoustic Pop"},
+      {title:"성도의 기도 남자버전 i s 유", id:"770efbe8-9f2f-4fce-bd9c-3700ccfdd54e", len:"3:39", styles:"Orchestral Worship"},
+      {title:"주님의 신실한 품 i s 유", id:"0107bc44-8d23-43f5-969b-2e5bcc94fde7", len:"5:03", styles:"Folk Pop"},
+      {title:"주님의 신실한 품 ii s 유", id:"a9ee3ffa-dba2-485c-8512-b1a4fd1b6184", len:"5:44", styles:"Folk Pop"},
+      {title:"가을 저녁 stroll  ii  s 유", id:"f077fe9f-3b66-48ed-95c5-003b2dc4f608", len:"4:08", styles:"Folk Pop"},
+      {title:"가을 저녁 stroll  i s 유", id:"4c4cb5d0-7166-41cc-b2a8-23dec23c37d6", len:"3:57", styles:"Folk Pop"},
+      {title:"하늘하늘 가을 i s 유", id:"40c2b022-64cb-45dd-b384-0813b9363335", len:"3:06", styles:"Folk"},
+      {title:"하늘하늘 가을  i i s 유", id:"1ac25a21-39e7-4357-adb6-106a7d42c099", len:"3:06", styles:"Folk"},
+      {title:"가을이 오면 널 불러 i s 유", id:"869bc8c4-69d2-471e-b463-5e2ed9f47050", len:"4:04", styles:"Folk"},
+      {title:"가을이 오면 널 불러  ii s 유", id:"71e7bce3-5a27-4f4b-9cc9-941556b0da81", len:"4:23", styles:"Folk In D Major"},
+      {title:"존재만으로 iv s 유", id:"030f80a4-7916-499c-9ae4-9b9eeee52111", len:"5:24", styles:"Film Ost"},
+      {title:"존재만으로 iii s 유", id:"779c2214-4181-42ab-99b0-809bd733e173", len:"4:58", styles:"Film Ost"},
+      {title:"존재만으로 ii s 유", id:"92acce46-e213-4645-83ed-e4cefeaec1c2", len:"5:16", styles:"Film Ost"},
+      {title:"존재만으로 i s 듀엣", id:"e4d12762-3f2c-49c1-b3ac-7bc863a26a0b", len:"5:12", styles:"Film Ost"},
+      {title:"개동이와 금동이 i s 유", id:"5968db6c-89b0-4db9-81f3-705450dcd704", len:"4:28", styles:"Indie Pop"},
+      {title:"개동이와 금동이 ii s 유", id:"c357f3c2-d95d-4b40-8ef5-3d8cab669eb1", len:"3:57", styles:"Indie Pop"},
+      {title:"장난꾸러기 낚시꾼 i s 유 듀엣", id:"015747ef-6f81-44e0-bc50-9d1d7ae15124", len:"4:11", styles:"Indie Pop"},
+      {title:"장난꾸러기 낚시꾼 ii s 유 듀엣", id:"f934b2d0-5c75-4362-87ad-5bf0c5f83c79", len:"3:29", styles:"Indie Pop"},
+      {title:"장난꾸러기 낚시꾼 i s 유", id:"faa7f8be-8133-4fc8-bb21-a5b37177d5cc", len:"3:50", styles:"Indie Pop"},
+      {title:"장난꾸러기 낚시꾼", id:"10103dee-b779-4bc0-a50f-90d5282d3907", len:"3:47", styles:"Indie Pop"},
+      {title:"항상 보고 계신 주님 i s 유", id:"c2ce3d3d-8164-4e3c-bfc1-4b9bf054bbb9", len:"4:47", styles:"Acoustic Pop"},
+      {title:"항상 보고 계신 주님 ii s 유", id:"f0b4ee98-0f43-4608-b5c7-890851ceec06", len:"4:52", styles:"Acoustic Pop"},
+      {title:"주님 품이라는 집 i s 유", id:"ab541cc3-4016-4730-8293-b0651890dbe0", len:"4:32", styles:"Acoustic Pop"},
+      {title:"주님 품이라는 집 ii s 유", id:"ece6de0c-8bd6-4113-b9d2-651ff0c9deb5", len:"4:53", styles:"Acoustic Pop"},
+      {title:"밤의 온기 s 유", id:"d90b857f-f6e9-4f4e-b69b-41f872096190", len:"4:16", styles:"Acoustic Pop"},
+      {title:"밤의 온기 ii  s 유", id:"645e56c9-2b22-4547-b701-1b45f21cff5a", len:"5:13", styles:"Acoustic Pop"},
+      {title:"보드라운 솜이불 i s 유 (Remastered)", id:"2c1b46a8-462b-4003-ab83-b7ce1e36acb8", len:"3:33", styles:"Acoustic Pop"},
+      {title:"보드라운 솜이불 i s ii 유 (Remastered)", id:"ab1d15f5-7cf1-4a8d-86ed-2e2fac8dafa0", len:"3:33", styles:"Acoustic Pop"},
+      {title:"고요함의 품에 (Remastered) ii s유", id:"a38df933-6ad6-47a5-a23a-95f4455e4278", len:"3:49", styles:"Acoustic Pop"},
+      {title:"고요함의 품에 (Remastered) i s 유", id:"efc53681-d0d1-4c1a-af51-58a7dde63adb", len:"3:49", styles:"Acoustic Pop"},
+      {title:"고요함의 품 i s 유", id:"bc44cdd4-d39c-41f1-a3f9-17f671483605", len:"3:49", styles:"Acoustic Pop"},
+      {title:"고요함의 품에 s 유", id:"a4d17da0-2fb0-4910-9e1d-65e55369a843", len:"3:49", styles:"Acoustic Pop"},
+      {title:"보드라운 솜이불 s 무", id:"fa48d5fb-7523-463b-9c61-16b9733d0a4a", len:"3:31", styles:"Acoustic Pop"},
+      {title:"보드라운 솜이불 i s 무", id:"ad4fc1ac-c6cf-434c-b334-e81794050f18", len:"3:33", styles:"Acoustic Pop"},
+      {title:"고요함의 품  sn 무", id:"ab514a91-f0b2-44bd-bb10-547ad1ee37fb", len:"3:49", styles:"Acoustic Pop"},
+      {title:"고요함의 품 ii  sn 무", id:"2e9fbbc2-66b4-48cf-8d23-20a64ce2bbf5", len:"3:54", styles:"Acoustic Pop"},
+      {title:"모든 순간에 무", id:"5010b6ce-069e-4a6a-8c52-e4b385283d68", len:"6:26", styles:"Cinematic"},
+      {title:"모든 순간에ii C 무", id:"39e55d32-649b-44cb-bb73-f78281e781df", len:"6:44", styles:"Soul"},
+      {title:"하나가 되는 이 시간속에 s 무", id:"0985476f-a9f1-4901-b0f7-d566a0315f44", len:"3:33", styles:"Electropop"},
+      {title:"하나가 되는 이 시간속에 ii s 무", id:"c376b712-3f38-4aeb-90ed-36b8159373a2", len:"3:34", styles:"Electropop"},
+      {title:"이 순간을 노래해 Rb s 무", id:"ed52a3e8-e4ad-4fb3-a042-90a6d09a97ff", len:"4:04", styles:"Contemporary Soul"},
+      {title:"이 순간을 노래해 ii Rb s 무", id:"bb96fcfd-1ddc-4c60-aa2a-5edb025d66d4", len:"4:18", styles:"Contemporary Soul"},
+      {title:"위대한 나의 왕 C  s 무", id:"eae230f6-225e-47a6-937a-443ca7555fef", len:"5:29", styles:"Cinematic Worship"},
+      {title:"위대한 나의 왕 ii C v  s 무", id:"05124126-746b-43e3-a153-d5c5a4a1c5b0", len:"5:13", styles:"Cinematic Worship"},
+      {title:"영원한 빛 C s 무", id:"e215c760-988c-467d-8076-c538604037e6", len:"5:04", styles:"Contemporary R&B"},
+      {title:"영원한 빛 ii 무", id:"69c5eee2-ca33-4044-b7e4-c6f39b46e880", len:"5:49", styles:"Contemporary R&B"},
+      {title:"봄이-오면2 s", id:"b4e67bad-0c8c-447e-9341-ec3013cd9afc", len:"3:41", styles:"K-Pop"},
+      {title:"맛좋은 육즙iii", id:"30e036e6-e6f3-4ae1-ab89-a1f6061f88ad", len:"4:18", styles:"Orchestral Fantasy Game Score"},
+      {title:"맛좋은 육즙iv", id:"379e964d-a5f5-4f15-87a1-c8057a94df3b", len:"4:02", styles:"Orchestral Fantasy Game Score"},
+      {title:"우주 끝까지", id:"4d53c0b0-c219-4a87-a7a4-84c4055f1e5c", len:"4:15", styles:"Anime Opening"},
+      {title:"우주 끝까지ii", id:"56869c76-e508-47bd-b8af-931806280896", len:"4:48", styles:"Anime Opening"},
+      {title:"저 바다 넘어 세상으로", id:"50c2bb1b-8aec-4bf7-883f-126c2e0b0d37", len:"3:48", styles:"Orchestral Fantasy Game Score"},
+      {title:"저 바다 넘어 세상으로ii", id:"4aac7703-8746-4a42-93fc-13a668c37998", len:"3:52", styles:"Orchestral Fantasy Game Score"},
+      {title:"또 다른 모험을 향해", id:"f323ecc1-351d-40fc-ac47-b6f539f6fadd", len:"3:44", styles:"Film Score"},
+      {title:"또 다른 모험을 향해ii", id:"afdb8abe-584a-49a7-9faa-85953b012f36", len:"3:36", styles:"Film Score"},
+      {title:"히어로", id:"11c8a5f9-9170-49c9-a066-4ceea824d836", len:"3:37", styles:"R&B Pop"},
+      {title:"히어로ii", id:"e3c033bc-db45-4a9f-ab1c-8a17f253e991", len:"4:02", styles:"R&B Pop"},
+      {title:"못 자국 두손 Cv", id:"8e2286d1-8974-4fa7-8cd2-310b5f1e2d8d", len:"5:54", styles:"R B Worship"},
+      {title:"못 자국 두손 ii", id:"24127ab9-0f58-482a-b0a2-1829c3f77980", len:"5:52", styles:"R B Worship"},
+      {title:"Love That Conquered Death ii", id:"888443fd-053a-4132-8cec-14026d2e9a18", len:"4:44", styles:"R&B Worship"},
+      {title:"Love That Conquered Death", id:"72e1e291-180e-4f49-a318-dac7b9b76d83", len:"5:04", styles:"R&B Worship"},
+      {title:"My Shepherd Love", id:"7b85196b-2595-4b85-943e-be852784f2b2", len:"4:49", styles:"Cinematic Orchestral"},
+      {title:"My Shepherd Love ii", id:"86b3dae1-1b38-4b38-a79e-840a189035f8", len:"4:54", styles:"Cinematic Orchestral"},
+      {title:"성산 깃발", id:"ddb3211c-5e2d-4af1-abe8-0b613d369f2b", len:"4:48", styles:"Korean Military March"},
+      {title:"My Shepherd Lord", id:"d29a1359-6fc4-49f5-9314-cf3c38c38694", len:"3:56", styles:"Film Score"},
+      {title:"My Shepherd Lord ii", id:"063f63e4-ceb6-463f-a8dc-8be1b489df8a", len:"4:37", styles:"Film Score"},
+      {title:"목자이신 주님", id:"870d86e3-5822-4e96-a513-15bb810324f7", len:"5:21", styles:"Film Score"},
+      {title:"목자이신 주님 ii", id:"8d9c2a97-4ae5-4c2c-b198-402157a1c541", len:"5:03", styles:"Film Score"},
+      {title:"폭풍속의 등불", id:"ac68989c-f9e9-463b-baa2-4625a887ba93", len:"5:47", styles:"Cinematic Worship Pop"},
+      {title:"폭풍속의 등불 ii", id:"63eacbbc-7fc3-4538-bb6f-f027c9333652", len:"5:57", styles:"Cinematic Worship Pop"},
+      {title:"거룩한 빛 ii", id:"94f32a92-40ec-4ff1-80b7-37843b8f4670", len:"4:38", styles:"Cinematic"},
+      {title:"거룩한 빛", id:"c325ce9b-b1ea-4f6e-b9af-fb5c57c2a7fa", len:"4:39", styles:"Cinematic"},
+      {title:"모세의 기적 (Remastered)iii", id:"d8962a45-30c5-4061-99f6-8c2320c451e3", len:"3:43", styles:"Female Vocal"},
+      {title:"모세의 기적 (Remastered)iv", id:"dddccd70-580d-4e19-8d8f-72b11b15ea61", len:"3:43", styles:"Female Vocal"},
+      {title:"모세의 기적", id:"4ced6f58-e2b3-421e-a1ab-157b63581f59", len:"3:43", styles:"Cinematic Pop"},
+      {title:"평강의 노래", id:"30e9f087-893c-46d3-a9f4-7c2502d5f7ed", len:"3:59", styles:"Epic Cinematic"},
+      {title:"벚꽃놀이ii (Remastered)iii", id:"f0184f6a-03e1-4646-845d-956c43a95ac4", len:"4:16", styles:"Country Pop"},
+      {title:"벚꽃놀이ii (Remastered)iv", id:"df453089-3f67-4b98-93a2-f2450f515e56", len:"4:16", styles:"Country Pop"},
+      {title:"벚꽃놀이", id:"0c563b68-290a-4af0-9b9e-20f3eaad4603", len:"3:24", styles:"Country Pop"},
+      {title:"벚꽃놀이ii", id:"d21e8ce8-f876-4636-8663-4f53b62c529e", len:"4:16", styles:"Country Pop"},
+      {title:"봄꽃 ii", id:"dc17e2d5-820f-4fff-ba8a-6f8bb8331b85", len:"3:14", styles:"R&B"},
+      {title:"십자가를 통해 드리는 감사", id:"84c0a68f-6a17-465e-82ff-f3809f65d18f", len:"5:19", styles:"Cinematic"},
+      {title:"십자가를 통해 드리는 감사 ii", id:"19987c39-b455-4a7c-b54e-45371187edbd", len:"5:58", styles:"Cinematic"},
+      {title:"낚시3", id:"3383c43a-03b7-46a4-8cc3-069e4855ca0b", len:"3:43", styles:"Pop"},
+      {title:"호흡", id:"76ccfa9e-d99d-4d38-9e7a-45acc66dadb6", len:"3:21", styles:"City Pop"},
+      {title:"호흡", id:"00be2e0f-ef5a-4c92-81f8-a58d3e71f505", len:"3:17", styles:"City Pop"},
+      {title:"산책", id:"e84692ec-2cb7-4e92-a562-ed7b6870de41", len:"3:49", styles:"Beat"},
+      {title:"수영", id:"a66c34f3-ff04-4fda-927f-9ecfd675039c", len:"3:48", styles:"Epic"},
+      {title:"주님의영광", id:"0e2103b6-14ff-4018-be54-62f7266c6dc0", len:"4:22", styles:"Cinematic"},
+      {title:"주님의영광2", id:"2fcb87b6-3b12-4458-befd-b842854d42ef", len:"5:08", styles:"Cinematic"},
+      {title:"우리 강아지 희동이4", id:"e7d61747-8c21-406e-a00b-b7b797fb6e5e", len:"3:39", styles:"City Pop"},
+      {title:"우리 강아지 희동이", id:"55261b94-08c3-461c-9f22-482c735f5a3c", len:"3:53", styles:"City Pop"},
+      {title:"수영", id:"c4c852fb-c699-490e-9f39-762620111e0d", len:"4:09", styles:"City Pop"},
+      {title:"수영2", id:"df8e8e2e-fea6-49dd-927d-93891108282d", len:"3:53", styles:"City Pop"},
+      {title:"수영", id:"816dff65-b691-4673-82db-1b8ea390454f", len:"3:47", styles:"City Pop"},
+      {title:"수영", id:"b3b74ae9-6975-4ee2-ac49-7d1b8ee8fe36", len:"3:13", styles:"City Pop"},
+      {title:"산책", id:"f1a1859c-53d8-4b2b-8a51-5fa78e7a53af", len:"3:51", styles:"City Pop"},
+      {title:"산책2", id:"3f22b7f1-24f6-4f6c-8ef4-04aca4e6c301", len:"4:13", styles:"City Pop"},
+      {title:"산책", id:"3327aeb8-6eb8-49c4-a0d9-778f1116669c", len:"3:24", styles:"City Pop"},
+      {title:"산책", id:"90d94930-3681-4727-abb0-467c8991f14f", len:"3:24", styles:"City Pop"},
+      {title:"호흡", id:"f607e930-8591-4eb6-be81-b2f3816c9a83", len:"3:17", styles:"City Pop R&B"},
+      {title:"호흡2", id:"15593763-0e5c-4a90-a296-28dbb211782b", len:"3:39", styles:"City Pop R&B"},
+      {title:"호흡", id:"5f5112f2-437c-4bd5-a8b4-73fe0b4fd3dc", len:"2:46", styles:"City Pop R&B"},
+      {title:"호흡", id:"16e51799-245a-4f78-9963-f464c216b7d5", len:"2:53", styles:"City Pop R&B"},
+      {title:"봄이 오면", id:"64bc26e4-0d72-4461-8781-fd75a3507358", len:"4:13", styles:"90s Old Pop"},
+      {title:"봄이 오면2", id:"f6605a21-5821-4ca1-9b96-7549d92f43c2", len:"3:41", styles:"90s Old Pop"},
+      {title:"봄이 오면", id:"08cd4622-d531-4a1f-b04b-55d53272bce7", len:"2:44", styles:"90s Old Pop"},
+      {title:"봄이 오면", id:"f5af4e1e-409c-4d84-a79b-6120eb4d5b7e", len:"4:29", styles:"90s Old Pop"},
+      {title:"낚시", id:"686b4d37-cedc-4e77-8c6b-fc3402e6695a", len:"4:04", styles:"70s Old Pop R&B"},
+      {title:"낚시2", id:"329ac79b-a648-4a59-815d-1d89da5cd553", len:"3:44", styles:"70s Old Pop R&B"},
+      {title:"낚시", id:"e84a0056-f533-491b-ba21-a604ff7a2ea1", len:"4:09", styles:"70s Old Pop R&B"},
+      {title:"낚시", id:"99e89ab8-e6ec-4d25-b298-454c26db6c1a", len:"4:19", styles:"70s Old Pop R&B"},
+      {title:"눈꽃이 내리는 밤", id:"338ec5c7-0c52-4e1d-a5dc-163309531b50", len:"2:39", styles:"Snowy R&B"},
+      {title:"눈꽃이 내리는 밤2", id:"ab4e8307-4419-4317-a8bb-965398be418c", len:"2:57", styles:"Snowy R&B"},
+      {title:"너의 향기", id:"3592a044-77bc-4f85-b2bb-88844cff5e54", len:"4:18", styles:"Smooth R&B"},
+      {title:"너의 향기2", id:"b069aab1-d453-448d-9c36-a8fb7e21c1e2", len:"5:01", styles:"Smooth R&B"}
+    ]}
+  ];
   /* 🎧 저작권 없는(퍼블릭 도메인) 연주 음원 — assets/bgm/ 에 함께 커밋되어 GitHub Pages에서 바로 흐른다
      전곡 -16 LUFS로 음량을 맞춰 곡을 바꿔도 볼륨이 튀지 않는다 */
   var BGM_TRACKS = [
@@ -2389,12 +2640,17 @@ footer .xmasline{display:block;letter-spacing:6px;margin-top:4px;color:#c9a34a;o
       bgmShuffle = $("#bgmShuffle"), bgmMine = $("#bgmMine"), bgmMineEmpty = $("#bgmMineEmpty"),
       bgmMineForm = $("#bgmMineForm"), bgmMineInput = $("#bgmMineInput"), bgmMineSave = $("#bgmMineSave"),
       bgmMineMsg = $("#bgmMineMsg"), bgmMineSaved = $("#bgmMineSaved"), bgmMineUri = $("#bgmMineUri"),
-      bgmMineEdit = $("#bgmMineEdit"), bgmMineDel = $("#bgmMineDel");
+      bgmMineEdit = $("#bgmMineEdit"), bgmMineDel = $("#bgmMineDel"),
+      bgmTabSuno = $("#bgmTabSuno"), bgmModeSuno = $("#bgmModeSuno"),
+      bgmSunoChans = $("#bgmSunoChans"), bgmSunoTracks = $("#bgmSunoTracks"),
+      bgmSunoFrame = $("#bgmSunoFrame"), bgmSunoNow = $("#bgmSunoNow"),
+      bgmSunoOpen = $("#bgmSunoOpen"), bgmSunoHint = $("#bgmSunoHint");
   var bgmMode = "play", bgmTrk = 0, bgmVolVal = 70, bgmSeeking = false;
   var bgmShuffleOn = false, bgmMineEditing = false;
   var BGM_MINE_KEY = "gulbi.bgm.customSpotify";
   var bgmYtIdx = 0, bgmYtLoaded = false, bgmYtSrc = "", bgmYtMineEditing = false;
   var YT_MINE_KEY = "gulbi.bgm.customYoutube";
+  var bgmSunoIdx = 0, bgmSunoSong = -1, bgmSunoLoaded = false, bgmSunoSrc = "";
 
   function bgmRead(k){ try { return localStorage.getItem(k); } catch(e){ return null; } }
   function bgmWrite(k, v){ try { localStorage.setItem(k, v); } catch(e){} }
@@ -2638,6 +2894,100 @@ footer .xmasline{display:block;letter-spacing:6px;margin-top:4px;color:#c9a34a;o
     }
   }
 
+  /* ---------- 🎤 내 수노 (비공개 곡 → Suno 공식 임베드) ---------- */
+  function bgmSunoCur(){ return SUNO_LIST[bgmSunoIdx] || SUNO_LIST[0]; }
+  function bgmSunoSongObj(){
+    var p = bgmSunoCur();
+    return (bgmSunoSong >= 0 && p.songs[bgmSunoSong]) ? p.songs[bgmSunoSong] : null;
+  }
+  function bgmSunoRenderChips(){
+    if (!bgmSunoChans) return;
+    bgmSunoChans.innerHTML = SUNO_LIST.map(function(p, i){
+      return '<button type="button" class="bgmchan' + (i === bgmSunoIdx ? " on" : "") + '" data-sunopl="' + i +
+        '" aria-pressed="' + (i === bgmSunoIdx ? "true" : "false") + '">' + p.emoji + ' ' + bgmEsc(p.name) +
+        ' (' + p.songs.length + ')</button>';
+    }).join("");
+    $$(".bgmchan", bgmSunoChans).forEach(function(b){
+      b.addEventListener("click", function(){ bgmSunoSelect(parseInt(b.getAttribute("data-sunopl"), 10)); });
+    });
+  }
+  function bgmSunoRenderTracks(){
+    if (!bgmSunoTracks) return;
+    var p = bgmSunoCur();
+    bgmSunoTracks.innerHTML = p.songs.map(function(s, i){
+      var on = (i === bgmSunoSong);
+      return '<button type="button" class="bgm-row' + (on ? " on" : "") + '" data-sunosong="' + i +
+        '" aria-pressed="' + (on ? "true" : "false") + '" title="' + bgmEsc(s.title + " — Suno에서 듣기") + '">' +
+        '<span class="rno">' + (on ? "▶" : (i + 1)) + '</span>' +
+        '<span class="bgmrowtxt"><b class="rnm">' + bgmEsc(s.title) + '</b><span class="rmt">' + bgmEsc(s.styles || "Suno") + '</span></span>' +
+        '<span class="rdt">' + bgmEsc(s.len) + '</span></button>';
+    }).join("");
+    $$(".bgm-row", bgmSunoTracks).forEach(function(b){
+      b.addEventListener("click", function(){ bgmSunoPick(parseInt(b.getAttribute("data-sunosong"), 10)); });
+    });
+  }
+  function bgmSunoSyncHead(){
+    var p = bgmSunoCur(), s = bgmSunoSongObj();
+    if (bgmSunoNow){
+      bgmSunoNow.textContent = s
+        ? (p.emoji + " " + s.title + " · Suno")
+        : (p.emoji + " " + p.name + " · " + p.songs.length + "곡");
+    }
+    if (bgmSunoOpen) bgmSunoOpen.href = s ? "https://suno.com/song/" + s.id : "https://suno.com/playlist/" + p.playlist;
+    if (bgmSunoHint) bgmSunoHint.hidden = !!s;
+  }
+  /* 목록을 다시 그리지 않고 선택 표시만 바꿔 — 170고 목록에서 스크롤 위치가 위로 튀지 않게 */
+  function bgmSunoMarkRows(){
+    if (!bgmSunoTracks) return;
+    $$(".bgm-row", bgmSunoTracks).forEach(function(b, i){
+      var on = (i === bgmSunoSong);
+      b.classList.toggle("on", on);
+      b.setAttribute("aria-pressed", on ? "true" : "false");
+      var no = b.querySelector(".rno");
+      if (no) no.textContent = on ? "▶" : (i + 1);
+    });
+  }
+  function bgmSunoPaint(){
+    bgmSunoSyncHead();
+    bgmSunoRenderChips();
+    bgmSunoRenderTracks();
+    bgmSyncPill();
+  }
+  function bgmSunoStopFrame(){
+    if (bgmSunoFrame){ bgmSunoFrame.innerHTML = ""; bgmSunoFrame.hidden = true; }
+    bgmSunoLoaded = false;
+    bgmSunoSrc = "";
+  }
+  function bgmSunoMount(){
+    if (!bgmSunoFrame) return;
+    var s = bgmSunoSongObj();
+    if (!s){ bgmSunoStopFrame(); return; }
+    bgmSunoFrame.hidden = false;
+    if (bgmSunoLoaded && bgmSunoSrc === s.id) return;
+    bgmSunoFrame.innerHTML = '<iframe src="https://suno.com/embed/' + s.id + '" title="' + bgmEsc(s.title + " — Suno") + '" ' +
+      'frameborder="0" allowfullscreen allow="autoplay; clipboard-write; encrypted-media; picture-in-picture" ' +
+      'referrerpolicy="strict-origin-when-cross-origin" loading="lazy"></iframe>';
+    bgmSunoSrc = s.id;
+    bgmSunoLoaded = true;
+  }
+  function bgmSunoSelect(i){
+    if (!SUNO_LIST[i]) return;
+    if (i === bgmSunoIdx){ bgmSunoPaint(); return; }
+    bgmSunoIdx = i;
+    bgmSunoSong = -1;
+    bgmWrite("gulbi.bgm.sunopl", SUNO_LIST[i].key);
+    bgmSunoStopFrame();
+    bgmSunoPaint();
+  }
+  function bgmSunoPick(i){
+    var p = bgmSunoCur();
+    if (!p.songs[i]) return;
+    bgmSunoSong = i;
+    bgmSunoMarkRows();
+    bgmSunoSyncHead();
+    if (bgmWrap && bgmWrap.classList.contains("on")) bgmSunoMount();
+  }
+
   /* ---------- 🔀 셔플 ---------- */
   function bgmPaintShuffle(){
     if (!bgmShuffle) return;
@@ -2848,9 +3198,9 @@ footer .xmasline{display:block;letter-spacing:6px;margin-top:4px;color:#c9a34a;o
 
   /* ---------- 모드 / 패널 ---------- */
   function bgmSetMode(m){
-    bgmMode = (m === "spotify") ? "spotify" : (m === "youtube" ? "youtube" : "play");
+    bgmMode = (m === "spotify") ? "spotify" : (m === "youtube" ? "youtube" : (m === "suno" ? "suno" : "play"));
     bgmWrite("gulbi.bgm.mode", bgmMode);
-    var play = bgmMode === "play", spot = bgmMode === "spotify", yt = bgmMode === "youtube";
+    var play = bgmMode === "play", spot = bgmMode === "spotify", yt = bgmMode === "youtube", suno = bgmMode === "suno";
     if (bgmTabPlay){
       bgmTabPlay.classList.toggle("on", play);
       bgmTabPlay.setAttribute("aria-selected", play ? "true" : "false");
@@ -2863,15 +3213,22 @@ footer .xmasline{display:block;letter-spacing:6px;margin-top:4px;color:#c9a34a;o
       bgmTabYt.classList.toggle("on", yt);
       bgmTabYt.setAttribute("aria-selected", yt ? "true" : "false");
     }
+    if (bgmTabSuno){
+      bgmTabSuno.classList.toggle("on", suno);
+      bgmTabSuno.setAttribute("aria-selected", suno ? "true" : "false");
+    }
     if (bgmModePlay) bgmModePlay.hidden = !play;
     if (bgmModeSpot) bgmModeSpot.hidden = !spot;
     if (bgmModeYt) bgmModeYt.hidden = !yt;
+    if (bgmModeSuno) bgmModeSuno.hidden = !suno;
     /* 음원이 겹치지 않게 — 다른 탭으로 넘어가면 로컬 음원은 자동 일시정지 */
     if (!play && bgmAudio && !bgmAudio.paused) bgmAudio.pause();
     if (spot) bgmMount();
     else { if (bgmFrame){ bgmFrame.innerHTML = ""; bgmFrame.hidden = true; } bgmLoaded = false; }
     if (yt){ bgmYtPaint(); if (bgmWrap && bgmWrap.classList.contains("on")) bgmYtMount(); }
     else bgmYtStop();
+    if (suno){ bgmSunoPaint(); if (bgmWrap && bgmWrap.classList.contains("on")) bgmSunoMount(); }
+    else bgmSunoStopFrame();
     bgmPaintState();
   }
 
@@ -2879,6 +3236,7 @@ footer .xmasline{display:block;letter-spacing:6px;margin-top:4px;color:#c9a34a;o
     if (!bgmWrap) return;
     if (bgmMode === "spotify") bgmMount();
     if (bgmMode === "youtube"){ bgmYtPaint(); bgmYtMount(); }
+    if (bgmMode === "suno"){ bgmSunoPaint(); bgmSunoMount(); }
     bgmWrap.classList.add("on");
     bgmPanel.setAttribute("aria-hidden", "false");
     if (bgmBtn) bgmBtn.setAttribute("aria-pressed", "true");
@@ -2891,9 +3249,12 @@ footer .xmasline{display:block;letter-spacing:6px;margin-top:4px;color:#c9a34a;o
     bgmWrap.classList.remove("on");
     bgmPanel.setAttribute("aria-hidden", "true");
     if (bgmBtn) bgmBtn.setAttribute("aria-pressed", "false");
-    /* 유튜브는 패널을 닫으면 멈춘다(숨은 채로 계속 흐르지 않게) */
+    /* 유튜브·수노는 패널을 닫으면 멈춘다(숨은 채로 계속 흐르지 않게) */
     if (bgmMode === "youtube"){
       bgmYtStop();
+      if (bgmDock) bgmDock.classList.remove("on");
+    } else if (bgmMode === "suno"){
+      bgmSunoStopFrame();
       if (bgmDock) bgmDock.classList.remove("on");
     } else if (bgmDock && (bgmAudioSrc() || bgmLoaded)){
       /* 패널을 닫아도 <audio>는 계속 흐르고, 아래 알약으로 돌아온다 */
@@ -2915,6 +3276,7 @@ footer .xmasline{display:block;letter-spacing:6px;margin-top:4px;color:#c9a34a;o
     if (bgmFrame) bgmFrame.innerHTML = "";
     bgmLoaded = false;
     bgmYtStop();
+    bgmSunoStopFrame();
     if (bgmMode === "youtube") bgmYtUpdateMine();
     if (bgmDock) bgmDock.classList.remove("on");
     if (bgmBtn) bgmBtn.setAttribute("aria-pressed", "false");
@@ -2940,7 +3302,11 @@ footer .xmasline{display:block;letter-spacing:6px;margin-top:4px;color:#c9a34a;o
     if (bgmIosNote && (/iPhone|iPad|iPod/.test(navigator.userAgent) ||
         (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1))) bgmIosNote.hidden = false;
     var bgmSavedMode = bgmRead("gulbi.bgm.mode");
-    bgmMode = (bgmSavedMode === "spotify") ? "spotify" : (bgmSavedMode === "youtube" ? "youtube" : "play");
+    bgmMode = (bgmSavedMode === "spotify") ? "spotify" : (bgmSavedMode === "youtube" ? "youtube" : (bgmSavedMode === "suno" ? "suno" : "play"));
+    var bgmSavedSunoPl = bgmRead("gulbi.bgm.sunopl");
+    for (var bgmS = 0; bgmS < SUNO_LIST.length; bgmS++){
+      if (SUNO_LIST[bgmS].key === bgmSavedSunoPl) bgmSunoIdx = bgmS;
+    }
     var bgmSavedYtChan = bgmRead("gulbi.bgm.ytchan");
     for (var bgmK = 0; bgmK < YT_LIST.length; bgmK++){
       if (YT_LIST[bgmK].key === bgmSavedYtChan) bgmYtIdx = bgmK;
@@ -2950,6 +3316,7 @@ footer .xmasline{display:block;letter-spacing:6px;margin-top:4px;color:#c9a34a;o
 
     bgmPaint();
     bgmYtPaint();
+    bgmSunoPaint();
     bgmPaintTrackHead();
     bgmRenderTracks();
     bgmPaintSeek();
@@ -2967,6 +3334,7 @@ footer .xmasline{display:block;letter-spacing:6px;margin-top:4px;color:#c9a34a;o
     if (bgmTabPlay) bgmTabPlay.addEventListener("click", function(){ bgmShow(); bgmSetMode("play"); });
     if (bgmTabSpot) bgmTabSpot.addEventListener("click", function(){ bgmShow(); bgmSetMode("spotify"); });
     if (bgmTabYt) bgmTabYt.addEventListener("click", function(){ bgmShow(); bgmSetMode("youtube"); });
+    if (bgmTabSuno) bgmTabSuno.addEventListener("click", function(){ bgmShow(); bgmSetMode("suno"); });
     if (bgmYtSave) bgmYtSave.addEventListener("click", bgmYtMineApply);
     if (bgmYtInput) bgmYtInput.addEventListener("keydown", function(e){
       if (e.key === "Enter"){ e.preventDefault(); bgmYtMineApply(); }
@@ -3084,6 +3452,22 @@ footer .xmasline{display:block;letter-spacing:6px;margin-top:4px;color:#c9a34a;o
         src: f ? f.getAttribute("src") : null, hidden: bgmYtFrame ? bgmYtFrame.hidden : null,
         now: bgmYtNow ? bgmYtNow.textContent : null,
         open: bgmYtOpen ? bgmYtOpen.getAttribute("href") : null
+      };
+    },
+    sunoSelect: bgmSunoSelect,
+    sunoPick: bgmSunoPick,
+    sunoState: function(){
+      var f = bgmSunoFrame && bgmSunoFrame.querySelector("iframe");
+      var p = bgmSunoCur(), s = bgmSunoSongObj();
+      return {
+        idx: bgmSunoIdx, pl: p.key, count: p.songs.length,
+        songIdx: bgmSunoSong, song: s ? s.title : null, songId: s ? s.id : null,
+        src: f ? f.getAttribute("src") : null,
+        frameHidden: bgmSunoFrame ? bgmSunoFrame.hidden : null,
+        now: bgmSunoNow ? bgmSunoNow.textContent : null,
+        open: bgmSunoOpen ? bgmSunoOpen.getAttribute("href") : null,
+        chips: bgmSunoChans ? $$(".bgmchan", bgmSunoChans).map(function(b){ return b.textContent; }) : [],
+        rows: bgmSunoTracks ? $$(".bgm-row", bgmSunoTracks).map(function(b){ return b.textContent; }) : []
       };
     },
     state: function(){
