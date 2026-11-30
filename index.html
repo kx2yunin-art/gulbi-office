@@ -689,6 +689,12 @@ footer .xmasline{display:block;letter-spacing:6px;margin-top:4px;color:#c9a34a;o
 .bgmframe[hidden]{display:none}
 .bgmframe{flex:none;height:232px;margin:0 10px;border-radius:14px;overflow:hidden;background:#121212;border:1px solid #0b0b0b}
 .bgmframe iframe{display:block;width:100%;height:100%;border:0}
+/* 📺 유튜브 모드 — 16:9 반응형 */
+.bgm-ytframe{position:relative;flex:none;margin:0 10px;border-radius:14px;overflow:hidden;
+  background:#121212;border:1px solid #0b0b0b;aspect-ratio:16/9}
+.bgm-ytframe[hidden]{display:none}
+.bgm-ytframe iframe{position:absolute;inset:0;display:block;width:100%;height:100%;border:0}
+.bgm-ytnote{margin:6px 13px 0;font-size:8.5px;line-height:1.4;color:#a08b6b}
 .bgm-foot{display:flex;align-items:center;gap:8px;padding:9px 13px 12px;font-size:10px;color:#8a7a63;line-height:1.4}
 .bgm-foot a{margin-left:auto;flex:none;font-weight:800;color:#1d4ed8;text-decoration:none;font-size:10.5px}
 .bgmdock{position:fixed;right:16px;bottom:16px;z-index:155;display:none;align-items:center;gap:6px}
@@ -707,9 +713,15 @@ footer .xmasline{display:block;letter-spacing:6px;margin-top:4px;color:#c9a34a;o
 @media (max-width:640px){
   .bgmpanel{right:8px;left:8px;bottom:8px;width:auto;border-radius:18px;max-height:calc(100% - 16px)}
   .bgmframe{height:232px}
+  .bgm-tabs{gap:4px}
+  .bgmtab{font-size:10px;padding:7px 3px}
   .bgm-vol input{width:52px}
   .bgmdock{right:10px;bottom:10px}
   .bgmpill{font-size:10.5px;padding:8px 11px}
+}
+@media (max-width:430px){
+  .bgmtab{font-size:9.5px;letter-spacing:-.3px;padding:7px 2px}
+  .bgmtab .bgmtab-x{display:none}
 }
 @media (prefers-reduced-motion:reduce){
   .ch.walk .sp,.ch.idle .sp,.flake{animation:none !important}
@@ -863,7 +875,7 @@ footer .xmasline{display:block;letter-spacing:6px;margin-top:4px;color:#c9a34a;o
 
       <div class="sec"><h2>구역 · 자리</h2><span>7곳</span></div>
       <div id="zoneList" class="zonelist"></div>
-      <p class="note">캐릭터를 누르면 그 요원의 3D 클레이 카드가 열려요. 캐릭터들은 데스크·회의실·라운지·자료실·현관 사이를 걸어 다니고, 수다 모드가 켜져 있으면 서로 대화를 주고받아요. 🪙 비서실정리함은 노션, 📁 비서실전용함은 구글 드라이브로 바로 열립니다. <b>9시 쪽 대기실</b>의 🚪 문을 누르면 굴비 회장실로 들어가요. 라운지 트리 옆 <b>🎵 BGM</b>을 누르면 크리스마스 재즈·캐롤이 흘러나와요. <b>🎧 바로 재생 (전곡)</b>을 고르면 30초 제한 없이 전곡이 이어집니다.</p>
+      <p class="note">캐릭터를 누르면 그 요원의 3D 클레이 카드가 열려요. 캐릭터들은 데스크·회의실·라운지·자료실·현관 사이를 걸어 다니고, 수다 모드가 켜져 있으면 서로 대화를 주고받아요. 🪙 비서실정리함은 노션, 📁 비서실전용함은 구글 드라이브로 바로 열립니다. <b>9시 쪽 대기실</b>의 🚪 문을 누르면 굴비 회장실로 들어가요. 라운지 트리 옆 <b>🎵 BGM</b>을 누르면 크리스마스 재즈·캐롤이 흘러나와요. <b>🎧 바로 재생 (전곡)</b>을 고르면 30초 제한 없이 전곡이 이어집니다. <b>📺 유튜브</b> 탭에선 크리스마스 재즈·벽난로 캐럴 영상을 틀고, 내 유튜브 링크도 붙여 넣을 수 있어요.</p>
     </section>
 
     <!-- ============ 비서현황 ============ -->
@@ -969,8 +981,9 @@ footer .xmasline{display:block;letter-spacing:6px;margin-top:4px;color:#c9a34a;o
       <button type="button" class="bgm-x" id="bgmClose" aria-label="BGM 패널 닫기">✕</button>
     </div>
     <div class="bgm-tabs" role="tablist" aria-label="BGM 방식 선택">
-      <button type="button" class="bgmtab on" id="bgmTabPlay" role="tab" aria-selected="true" aria-controls="bgmModePlay">🎧 바로 재생 (전곡)</button>
+      <button type="button" class="bgmtab on" id="bgmTabPlay" role="tab" aria-selected="true" aria-controls="bgmModePlay" aria-label="바로 재생 (전곡)">🎧 바로 재생<span class="bgmtab-x"> (전곡)</span></button>
       <button type="button" class="bgmtab" id="bgmTabSpot" role="tab" aria-selected="false" aria-controls="bgmModeSpot">💚 스포티파이</button>
+      <button type="button" class="bgmtab" id="bgmTabYt" role="tab" aria-selected="false" aria-controls="bgmModeYt">📺 유튜브</button>
     </div>
 
     <!-- ── 모드 1 : 바로 재생(전곡) ── -->
@@ -1026,6 +1039,38 @@ footer .xmasline{display:block;letter-spacing:6px;margin-top:4px;color:#c9a34a;o
       <div class="bgm-foot">
         <span id="bgmNow">크리스마스 재즈 · Spotify</span>
         <a id="bgmOpenLink" href="https://open.spotify.com/playlist/37i9dQZF1DX5D4gDh3HAsM" target="_blank" rel="noopener">Spotify에서 열기 ↗</a>
+      </div>
+    </div>
+
+    <!-- ── 모드 3 : 유튜브 ── -->
+    <div class="bgm-mode" id="bgmModeYt" role="tabpanel" aria-labelledby="bgmTabYt" hidden>
+      <p class="bgm-tipbar"><span aria-hidden="true">📺</span><span>유튜브 영상으로 트는 크리스마스 음악 · 재생·일시정지는 영상 안에서 눌러 주세요</span></p>
+      <div class="bgm-chans" id="bgmYtChans" role="group" aria-label="유튜브 채널 선택"></div>
+      <div class="bgm-mine" id="bgmYtMine" hidden>
+        <div class="mine-head">
+          <b>⭐ 내 유튜브 링크</b>
+          <button type="button" class="mine-edit" id="bgmYtEdit" hidden>링크 바꾸기</button>
+        </div>
+        <div class="mine-empty" id="bgmYtEmpty">
+          <p>유튜브 앱 → 영상 → <b>공유</b> → <b>링크 복사</b> 로 복사한 주소를 아래에 붙여 넣어 주세요.</p>
+          <p class="mine-eg">예: youtu.be/dQw4w9WgXcQ · youtube.com/watch?v=… · /shorts/… · /live/… · playlist?list=…</p>
+          <p class="mine-eg">링크는 이 기기에만 저장돼요 · 공개 페이지에는 올라가지 않아요</p>
+        </div>
+        <div class="mine-form" id="bgmYtForm">
+          <input type="text" id="bgmYtInput" placeholder="https://youtu.be/…" autocomplete="off" spellcheck="false" inputmode="url" aria-label="유튜브 링크">
+          <button type="button" id="bgmYtSave">저장</button>
+        </div>
+        <p class="mine-msg" id="bgmYtMsg" hidden></p>
+        <div class="mine-saved" id="bgmYtSaved" hidden>
+          <span class="mine-uri" id="bgmYtUri"></span>
+          <button type="button" class="mine-del" id="bgmYtDel">지우기</button>
+        </div>
+      </div>
+      <div class="bgm-ytframe" id="bgmYtFrame"></div>
+      <p class="bgm-ytnote" id="bgmYtNote">📺 영상은 유튜브에서 흘러가고, 광고는 영상 안에서 나와요</p>
+      <div class="bgm-foot">
+        <span id="bgmYtNow">크리스마스 재즈 · YouTube</span>
+        <a id="bgmYtOpen" href="https://www.youtube.com/watch?v=84snC-C5DZM" target="_blank" rel="noopener">YouTube에서 열기 ↗</a>
       </div>
     </div>
     <audio id="bgmAudio" preload="none" playsinline></audio>
@@ -2302,6 +2347,12 @@ footer .xmasline{display:block;letter-spacing:6px;margin-top:4px;color:#c9a34a;o
     {key:"cozy",  chip:"☕ 코지 피아노",     name:"코지 피아노",     id:"37i9dQZF1DXbPHTEEyQ6Hv"},
     {key:"mine",  chip:"⭐ 내 플레이리스트", name:"내 플레이리스트", custom:true}
   ];
+  /* 📺 유튜브 채널 — 임베드 재생이 확인된 영상만 넣는다 (사내 페이지에서 실측: 썸네일·재생 버튼 정상) */
+  var YT_LIST = [
+    {key:"jazz",  chip:"🎷 크리스마스 재즈", name:"크리스마스 재즈", meta:"We Wish You a Jazzy Christmas · 1시간", id:"84snC-C5DZM"},
+    {key:"fire",  chip:"🔥 벽난로 캐롤",     name:"벽난로 캐롤",     meta:"4K 벽난로 + 캐럴 · 2시간",            id:"iGwawktAMRg"},
+    {key:"mine",  chip:"⭐ 내 유튜브 링크",   name:"내 유튜브 링크", custom:true}
+  ];
   /* 🎧 저작권 없는(퍼블릭 도메인) 연주 음원 — assets/bgm/ 에 함께 커밋되어 GitHub Pages에서 바로 흐른다
      전곡 -16 LUFS로 음량을 맞춰 곡을 바꿔도 볼륨이 튀지 않는다 */
   var BGM_TRACKS = [
@@ -2322,8 +2373,13 @@ footer .xmasline{display:block;letter-spacing:6px;margin-top:4px;color:#c9a34a;o
   var bgmIdx = 0, bgmLoaded = false;
 
   var bgmAudio = $("#bgmAudio"),
-      bgmTabPlay = $("#bgmTabPlay"), bgmTabSpot = $("#bgmTabSpot"),
-      bgmModePlay = $("#bgmModePlay"), bgmModeSpot = $("#bgmModeSpot"),
+      bgmTabPlay = $("#bgmTabPlay"), bgmTabSpot = $("#bgmTabSpot"), bgmTabYt = $("#bgmTabYt"),
+      bgmModePlay = $("#bgmModePlay"), bgmModeSpot = $("#bgmModeSpot"), bgmModeYt = $("#bgmModeYt"),
+      bgmYtFrame = $("#bgmYtFrame"), bgmYtNow = $("#bgmYtNow"), bgmYtOpen = $("#bgmYtOpen"),
+      bgmYtMine = $("#bgmYtMine"), bgmYtEmpty = $("#bgmYtEmpty"), bgmYtForm = $("#bgmYtForm"),
+      bgmYtInput = $("#bgmYtInput"), bgmYtSave = $("#bgmYtSave"), bgmYtMsg = $("#bgmYtMsg"),
+      bgmYtSaved = $("#bgmYtSaved"), bgmYtUri = $("#bgmYtUri"), bgmYtEdit = $("#bgmYtEdit"),
+      bgmYtDel = $("#bgmYtDel"),
       bgmNowBox = $("#bgmNowBox"), bgmEq = $("#bgmEq"),
       bgmTrackName = $("#bgmTrackName"), bgmTrackMeta = $("#bgmTrackMeta"),
       bgmSeek = $("#bgmSeek"), bgmCur = $("#bgmCur"), bgmDur = $("#bgmDur"),
@@ -2337,6 +2393,8 @@ footer .xmasline{display:block;letter-spacing:6px;margin-top:4px;color:#c9a34a;o
   var bgmMode = "play", bgmTrk = 0, bgmVolVal = 70, bgmSeeking = false;
   var bgmShuffleOn = false, bgmMineEditing = false;
   var BGM_MINE_KEY = "gulbi.bgm.customSpotify";
+  var bgmYtIdx = 0, bgmYtLoaded = false, bgmYtSrc = "", bgmYtMineEditing = false;
+  var YT_MINE_KEY = "gulbi.bgm.customYoutube";
 
   function bgmRead(k){ try { return localStorage.getItem(k); } catch(e){ return null; } }
   function bgmWrite(k, v){ try { localStorage.setItem(k, v); } catch(e){} }
@@ -2411,6 +2469,173 @@ footer .xmasline{display:block;letter-spacing:6px;margin-top:4px;color:#c9a34a;o
     if (bgmFrame){ bgmFrame.innerHTML = ""; bgmFrame.hidden = true; }
     if (bgmMineInput) bgmMineInput.value = "";
     bgmPaint();
+  }
+
+  /* ---------- 📺 유튜브 (링크는 이 기기 localStorage에만) ---------- */
+  function bgmEsc(s){
+    return String(s == null ? "" : s).replace(/[&<>"]/g, function(c){
+      return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c];
+    });
+  }
+  function bgmYtVideo(id){
+    if (!id || !/^[A-Za-z0-9_-]{11}$/.test(id)) return null;
+    return {type:"video", id:id, url:"https://www.youtube.com/watch?v=" + id,
+            embed:"https://www.youtube.com/embed/" + id + "?rel=0&playsinline=1"};
+  }
+  function bgmYtPlaylist(id){
+    if (!id || !/^[A-Za-z0-9_-]{10,}$/.test(id)) return null;
+    return {type:"playlist", id:id, url:"https://www.youtube.com/playlist?list=" + id,
+            embed:"https://www.youtube.com/embed/videoseries?list=" + id + "&rel=0&playsinline=1"};
+  }
+  /* watch?v= · youtu.be/ · /shorts/ · /live/ · /embed/ · playlist?list= 를 모두 받는다 */
+  function bgmYtParse(v){
+    if (!v) return null;
+    var s = String(v).trim().replace(/^[<>\s]+|[>\s]+$/g, "");
+    if (!s) return null;
+    if (/^[A-Za-z0-9_-]{11}$/.test(s)) return bgmYtVideo(s);
+    if (!/^[a-z][a-z0-9+.-]*:\/\//i.test(s)) s = "https://" + s.replace(/^\/+/, "");
+    var u;
+    try { u = new URL(s); } catch(e){ return null; }
+    var host = (u.hostname || "").toLowerCase().replace(/^(www|m|music)\./, "");
+    if (host === "youtu.be"){
+      var seg = (u.pathname || "").split("/").filter(Boolean);
+      return bgmYtVideo(seg[0]) || bgmYtPlaylist(u.searchParams.get("list"));
+    }
+    if (host !== "youtube.com" && host !== "youtube-nocookie.com") return null;
+    var parts = (u.pathname || "").split("/").filter(Boolean);
+    var listId = u.searchParams.get("list");
+    var vid = u.searchParams.get("v");
+    if (vid) return bgmYtVideo(vid) || bgmYtPlaylist(listId);
+    if (parts[0] === "playlist" && listId) return bgmYtPlaylist(listId);
+    if ((parts[0] === "shorts" || parts[0] === "live" || parts[0] === "embed" || parts[0] === "v") && parts[1])
+      return bgmYtVideo(parts[1]);
+    if (parts[0] === "watch" && listId) return bgmYtPlaylist(listId);
+    return null;
+  }
+  function bgmYtMineGet(){ return bgmYtParse(bgmRead(YT_MINE_KEY)); }
+  function bgmYtSay(msg, bad){
+    if (!bgmYtMsg) return;
+    bgmYtMsg.hidden = !msg;
+    bgmYtMsg.textContent = msg || "";
+    bgmYtMsg.classList.toggle("bad", !!bad);
+  }
+  function bgmYtTarget(){
+    var c = YT_LIST[bgmYtIdx] || YT_LIST[0];
+    if (c.custom){
+      var p = bgmYtMineGet();
+      return p ? {title:"내 유튜브 링크", src:p.embed, url:p.url, type:p.type} : null;
+    }
+    return {title:c.name + " · " + (c.meta || ""), src:"https://www.youtube.com/embed/" + c.id + "?rel=0&playsinline=1",
+            url:"https://www.youtube.com/watch?v=" + c.id, type:"video"};
+  }
+  function bgmYtUpdateMine(){
+    if (!bgmYtMine) return;
+    var mine = !!(YT_LIST[bgmYtIdx] && YT_LIST[bgmYtIdx].custom);
+    bgmYtMine.hidden = !mine;
+    if (!mine) return;
+    var p = bgmYtMineGet();
+    var editing = !p || bgmYtMineEditing;
+    if (bgmYtEmpty) bgmYtEmpty.hidden = !!p;
+    if (bgmYtForm) bgmYtForm.hidden = !editing;
+    if (bgmYtEdit){
+      bgmYtEdit.hidden = !p;
+      bgmYtEdit.textContent = bgmYtMineEditing ? "취소" : "링크 바꾸기";
+    }
+    if (bgmYtSaved) bgmYtSaved.hidden = !p || editing;
+    if (bgmYtUri && p) bgmYtUri.textContent = p.type + " · " + p.id;
+  }
+  function bgmYtRestart(){
+    bgmYtLoaded = false;
+    if (bgmYtFrame) bgmYtFrame.innerHTML = "";
+    if (bgmMode === "youtube") bgmYtMount();
+  }
+  function bgmYtMineApply(){
+    var raw = bgmYtInput ? bgmYtInput.value : "";
+    var p = bgmYtParse(raw);
+    if (!p){
+      bgmYtSay((raw || "").trim()
+        ? "유튜브 주소가 아니에요. youtu.be/… 또는 youtube.com/watch?v=… 형식으로 붙여 넣어 주세요."
+        : "링크를 먼저 붙여 넣어 주세요.", true);
+      return;
+    }
+    bgmWrite(YT_MINE_KEY, p.url);
+    bgmYtMineEditing = false;
+    if (bgmYtInput) bgmYtInput.value = "";
+    bgmYtSay("이 기기에 저장했어요. 이제 ⭐ 내 유튜브 링크가 바로 열려요.");
+    bgmYtPaint();
+    bgmYtRestart();
+  }
+  function bgmYtMineClear(){
+    try { localStorage.removeItem(YT_MINE_KEY); } catch(e){}
+    bgmYtMineEditing = false;
+    bgmYtSay("");
+    if (bgmYtInput) bgmYtInput.value = "";
+    bgmYtPaint();
+    bgmYtRestart();
+  }
+  function bgmYtRenderChips(){
+    var box = $("#bgmYtChans");
+    if (!box) return;
+    box.innerHTML = YT_LIST.map(function(c, i){
+      return '<button type="button" class="bgmchan' + (i === bgmYtIdx ? " on" : "") + '" data-bgmyt="' + i +
+        '" aria-pressed="' + (i === bgmYtIdx ? "true" : "false") + '">' + c.chip + '</button>';
+    }).join("");
+    $$(".bgmchan", box).forEach(function(b){
+      b.addEventListener("click", function(){ bgmYtSelect(parseInt(b.getAttribute("data-bgmyt"), 10)); });
+    });
+  }
+  function bgmYtPaint(){
+    var c = YT_LIST[bgmYtIdx] || YT_LIST[0];
+    var mine = c.custom ? bgmYtMineGet() : null;
+    if (bgmYtOpen){
+      bgmYtOpen.href = c.custom
+        ? (mine ? mine.url : "https://www.youtube.com/")
+        : "https://www.youtube.com/watch?v=" + c.id;
+    }
+    if (bgmYtNow){
+      bgmYtNow.textContent = c.custom
+        ? (mine ? "내 유튜브 링크 · YouTube" : "아직 링크가 없어요")
+        : c.name + " · YouTube";
+    }
+    bgmYtRenderChips();
+    bgmYtUpdateMine();
+  }
+  function bgmYtMount(){
+    if (!bgmYtFrame) return;
+    var t = bgmYtTarget();
+    if (!t){
+      bgmYtFrame.innerHTML = "";
+      bgmYtFrame.hidden = true;
+      bgmYtLoaded = false;
+      bgmYtSrc = "";
+      bgmYtUpdateMine();
+      return;
+    }
+    bgmYtFrame.hidden = false;
+    if (bgmYtLoaded && bgmYtSrc === t.src) return;
+    bgmYtFrame.innerHTML = '<iframe src="' + bgmEsc(t.src) + '" title="' + bgmEsc(t.title + " — YouTube") + '" ' +
+      'frameborder="0" allowfullscreen allow="autoplay; encrypted-media; picture-in-picture" ' +
+      'referrerpolicy="strict-origin-when-cross-origin" loading="lazy"></iframe>';
+    bgmYtSrc = t.src;
+    bgmYtLoaded = true;
+  }
+  function bgmYtStop(){
+    if (bgmYtFrame) bgmYtFrame.innerHTML = "";
+    bgmYtLoaded = false;
+    bgmYtSrc = "";
+  }
+  function bgmYtSelect(i){
+    if (!YT_LIST[i]) return;
+    var changed = (i !== bgmYtIdx);
+    bgmYtIdx = i;
+    bgmYtMineEditing = false;
+    bgmYtSay("");
+    bgmWrite("gulbi.bgm.ytchan", YT_LIST[i].key);
+    bgmYtPaint();
+    if (changed) bgmYtRestart();
+    if (YT_LIST[i].custom && !bgmYtMineGet() && bgmYtInput){
+      try { bgmYtInput.focus({ preventScroll:true }); } catch(e){}
+    }
   }
 
   /* ---------- 🔀 셔플 ---------- */
@@ -2623,29 +2848,37 @@ footer .xmasline{display:block;letter-spacing:6px;margin-top:4px;color:#c9a34a;o
 
   /* ---------- 모드 / 패널 ---------- */
   function bgmSetMode(m){
-    bgmMode = (m === "spotify") ? "spotify" : "play";
+    bgmMode = (m === "spotify") ? "spotify" : (m === "youtube" ? "youtube" : "play");
     bgmWrite("gulbi.bgm.mode", bgmMode);
-    var play = bgmMode === "play";
+    var play = bgmMode === "play", spot = bgmMode === "spotify", yt = bgmMode === "youtube";
     if (bgmTabPlay){
       bgmTabPlay.classList.toggle("on", play);
       bgmTabPlay.setAttribute("aria-selected", play ? "true" : "false");
     }
     if (bgmTabSpot){
-      bgmTabSpot.classList.toggle("on", !play);
-      bgmTabSpot.setAttribute("aria-selected", play ? "false" : "true");
+      bgmTabSpot.classList.toggle("on", spot);
+      bgmTabSpot.setAttribute("aria-selected", spot ? "true" : "false");
+    }
+    if (bgmTabYt){
+      bgmTabYt.classList.toggle("on", yt);
+      bgmTabYt.setAttribute("aria-selected", yt ? "true" : "false");
     }
     if (bgmModePlay) bgmModePlay.hidden = !play;
-    if (bgmModeSpot) bgmModeSpot.hidden = play;
-    if (!play){
-      if (bgmAudio && !bgmAudio.paused) bgmAudio.pause();
-      bgmMount();
-    }
+    if (bgmModeSpot) bgmModeSpot.hidden = !spot;
+    if (bgmModeYt) bgmModeYt.hidden = !yt;
+    /* 음원이 겹치지 않게 — 다른 탭으로 넘어가면 로컬 음원은 자동 일시정지 */
+    if (!play && bgmAudio && !bgmAudio.paused) bgmAudio.pause();
+    if (spot) bgmMount();
+    else { if (bgmFrame){ bgmFrame.innerHTML = ""; bgmFrame.hidden = true; } bgmLoaded = false; }
+    if (yt){ bgmYtPaint(); bgmYtMount(); }
+    else bgmYtStop();
     bgmPaintState();
   }
 
   function bgmShow(){
     if (!bgmWrap) return;
     if (bgmMode === "spotify") bgmMount();
+    if (bgmMode === "youtube"){ bgmYtPaint(); bgmYtMount(); }
     bgmWrap.classList.add("on");
     bgmPanel.setAttribute("aria-hidden", "false");
     if (bgmBtn) bgmBtn.setAttribute("aria-pressed", "true");
@@ -2658,8 +2891,14 @@ footer .xmasline{display:block;letter-spacing:6px;margin-top:4px;color:#c9a34a;o
     bgmWrap.classList.remove("on");
     bgmPanel.setAttribute("aria-hidden", "true");
     if (bgmBtn) bgmBtn.setAttribute("aria-pressed", "false");
-    /* 패널을 닫아도 <audio>는 계속 흐르고, 아래 알약으로 돌아온다 */
-    if (bgmDock && (bgmAudioSrc() || bgmLoaded)) bgmDock.classList.add("on");
+    /* 유튜브는 패널을 닫으면 멈춘다(숨은 채로 계속 흐르지 않게) */
+    if (bgmMode === "youtube"){
+      bgmYtStop();
+      if (bgmDock) bgmDock.classList.remove("on");
+    } else if (bgmDock && (bgmAudioSrc() || bgmLoaded)){
+      /* 패널을 닫아도 <audio>는 계속 흐르고, 아래 알약으로 돌아온다 */
+      bgmDock.classList.add("on");
+    }
     bgmPaintState();
   }
 
@@ -2675,6 +2914,8 @@ footer .xmasline{display:block;letter-spacing:6px;margin-top:4px;color:#c9a34a;o
     }
     if (bgmFrame) bgmFrame.innerHTML = "";
     bgmLoaded = false;
+    bgmYtStop();
+    if (bgmMode === "youtube") bgmYtUpdateMine();
     if (bgmDock) bgmDock.classList.remove("on");
     if (bgmBtn) bgmBtn.setAttribute("aria-pressed", "false");
     bgmPaintSeek();
@@ -2699,11 +2940,16 @@ footer .xmasline{display:block;letter-spacing:6px;margin-top:4px;color:#c9a34a;o
     if (bgmIosNote && (/iPhone|iPad|iPod/.test(navigator.userAgent) ||
         (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1))) bgmIosNote.hidden = false;
     var bgmSavedMode = bgmRead("gulbi.bgm.mode");
-    bgmMode = (bgmSavedMode === "spotify") ? "spotify" : "play";
+    bgmMode = (bgmSavedMode === "spotify") ? "spotify" : (bgmSavedMode === "youtube" ? "youtube" : "play");
+    var bgmSavedYtChan = bgmRead("gulbi.bgm.ytchan");
+    for (var bgmK = 0; bgmK < YT_LIST.length; bgmK++){
+      if (YT_LIST[bgmK].key === bgmSavedYtChan) bgmYtIdx = bgmK;
+    }
     bgmShuffleOn = bgmRead("gulbi.bgm.shuffle") === "1";
     bgmPaintShuffle();
 
     bgmPaint();
+    bgmYtPaint();
     bgmPaintTrackHead();
     bgmRenderTracks();
     bgmPaintSeek();
@@ -2720,6 +2966,23 @@ footer .xmasline{display:block;letter-spacing:6px;margin-top:4px;color:#c9a34a;o
     if (bgmDockPlay) bgmDockPlay.addEventListener("click", function(e){ e.stopPropagation(); bgmPlayPause(); });
     if (bgmTabPlay) bgmTabPlay.addEventListener("click", function(){ bgmShow(); bgmSetMode("play"); });
     if (bgmTabSpot) bgmTabSpot.addEventListener("click", function(){ bgmShow(); bgmSetMode("spotify"); });
+    if (bgmTabYt) bgmTabYt.addEventListener("click", function(){ bgmShow(); bgmSetMode("youtube"); });
+    if (bgmYtSave) bgmYtSave.addEventListener("click", bgmYtMineApply);
+    if (bgmYtInput) bgmYtInput.addEventListener("keydown", function(e){
+      if (e.key === "Enter"){ e.preventDefault(); bgmYtMineApply(); }
+    });
+    if (bgmYtEdit) bgmYtEdit.addEventListener("click", function(){
+      bgmYtMineEditing = !bgmYtMineEditing;
+      bgmYtSay("");
+      bgmYtUpdateMine();
+      if (bgmYtMineEditing && bgmYtInput){
+        var yp = bgmYtMineGet();
+        bgmYtInput.value = yp ? yp.url : "";
+        try { bgmYtInput.focus({ preventScroll:true }); } catch(e){}
+        try { bgmYtInput.select(); } catch(e){}
+      }
+    });
+    if (bgmYtDel) bgmYtDel.addEventListener("click", bgmYtMineClear);
     if (bgmPlayBtn) bgmPlayBtn.addEventListener("click", bgmPlayPause);
     if (bgmPrev) bgmPrev.addEventListener("click", function(){ bgmLoadTrack(bgmStep(-1), true); });
     if (bgmNext) bgmNext.addEventListener("click", function(){ bgmLoadTrack(bgmStep(1), true); });
@@ -2801,6 +3064,28 @@ footer .xmasline{display:block;letter-spacing:6px;margin-top:4px;color:#c9a34a;o
       return bgmMineGet();
     },
     saveMine: bgmMineApply,
+    ytMode: function(){ return bgmMode === "youtube"; },
+    ytSelect: bgmYtSelect,
+    ytCustom: function(v){
+      if (v === undefined) return bgmYtMineGet();
+      if (v === null){ bgmYtMineClear(); return null; }
+      var p = bgmYtParse(v);
+      if (!p) return null;
+      bgmWrite(YT_MINE_KEY, p.url);
+      bgmYtPaint();
+      bgmYtRestart();
+      return bgmYtMineGet();
+    },
+    ytState: function(){
+      var f = bgmYtFrame && bgmYtFrame.querySelector("iframe");
+      return {
+        idx: bgmYtIdx, chan: (YT_LIST[bgmYtIdx] || {}).key,
+        custom: bgmYtMineGet(), mineVisible: bgmYtMine ? !bgmYtMine.hidden : null,
+        src: f ? f.getAttribute("src") : null, hidden: bgmYtFrame ? bgmYtFrame.hidden : null,
+        now: bgmYtNow ? bgmYtNow.textContent : null,
+        open: bgmYtOpen ? bgmYtOpen.getAttribute("href") : null
+      };
+    },
     state: function(){
       return {
         mode: bgmMode, trk: bgmTrk, track: (BGM_TRACKS[bgmTrk] || {}).name,
