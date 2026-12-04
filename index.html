@@ -1420,6 +1420,122 @@ footer .xmasline{display:block;letter-spacing:6px;margin-top:4px;color:#c9a34a;o
     ["올해 마지막 달, 뭐 하나 잘하고 싶어","매일 하나씩 작게! 저희가 옆에서 챙길게요 💪"]
   ];
 
+  /* =====================================================
+     캐릭터별 개성 대사 — 1인당 10개, 모두 70개
+     (공개 화면용: 실명·연락처·핸들·실제 번호는 넣지 않음)
+  ===================================================== */
+  var CHAR_CHAT = {
+    /* 비서실장 · 브리핑 · 일정·예약 총괄 */
+    bori: [
+      "오늘 아침 브리핑은 날씨·환율·핫종목 순서로 올렸어요. 3분이면 읽어요 🗞️",
+      "9시 일정 하나, 오후 통화 하나. 사이 시간은 비워 뒀습니다 📅",
+      "일은 제가 받아서 여섯 명에게 나눠요. 회장님은 고르기만 하세요 🐯",
+      "예약은 제게 맡기세요. 변경·취소까지 제가 끝까지 봅니다 ✅",
+      "마감이 몰리면 가장 급한 것부터 표시해 둘게요. 빨간 점이 그거예요 🔴",
+      "오늘 할 일 다섯 개 중 셋은 벌써 끝났어요. 남은 둘도 금방입니다 💪",
+      "회의 자료는 전날 밤에 미리 깔아 둡니다. 아침에 찾지 않게요 🗂️",
+      "결정이 필요한 것만 골라 올릴게요. 나머지는 알아서 정리해 둡니다 ✍️",
+      "창밖에 눈이 와도 일정은 흔들리지 않게 짜 뒀어요 ❄️",
+      "오늘 하루도 제가 앞에서 길을 열겠습니다. 뒤만 따라오세요 🚪"
+    ],
+    /* 네이버페이 적립 · 로또·연금복권 · 당첨 확인 */
+    mango: [
+      "출석 체크랑 클릭 적립, 오늘 것도 다 챙겼어요. 0원 지출 유지! 💰",
+      "복권은 재미로만, 금액은 정해 두고 사요. 그게 오래 가는 비결이죠 🎈",
+      "적립 내역 한 장으로 정리해 뒀어요. 안 받은 포인트 없습니다 🧾",
+      "당첨 확인은 제가 매주 합니다. 결과는 조용히 알려 드릴게요 🤫",
+      "초코칩 쿠키 하나 먹고 적립 하나. 이게 제 하루 순서예요 🍪",
+      "이벤트 마감일은 달력에 다 표시해 뒀어요. 놓치면 아까우니까요 📌",
+      "포인트로 결제하면 현금은 그대로 남아요. 작아도 쌓이면 커요 🪙",
+      "쿠폰함 열어 봤는데 쓸 만한 게 세 개 있어요. 곧 만료예요 ⏳",
+      "복권은 사는 날을 정해 두면 안 흔들려요. 저는 금요일 담당입니다 🗓️",
+      "오늘도 알뜰하게, 한 푼도 안 새게 챙기겠습니다 🥭"
+    ],
+    /* 메일·정보 정리 · 자료 조사 · 보고서 초안 */
+    cherry: [
+      "메일함 정리 끝났어요. 중요한 것만 위에 남겨 뒀습니다 📬",
+      "조사 자료 세 곳 비교해서 표로 만들었어요. 차 한 잔 하고 보세요 🍒",
+      "보고서 초안은 반 페이지로 줄였어요. 길면 아무도 안 읽더라고요 📄",
+      "출처는 전부 링크로 달아 뒀어요. 나중에 확인하기 편하게요 🔗",
+      "호두과자 하나 깨물고 한 문단 더 씁니다. 이게 제 속도예요 🥮",
+      "이번 주 소식 중에 회장님이 좋아하실 만한 것만 골랐습니다 🗞️",
+      "모르는 건 모른다고 적어 뒀어요. 그게 제일 정확한 보고예요 ✍️",
+      "찻잔이 식으면 생각이 정리돼요. 한 모금 더 하고 마저 볼게요 🍵",
+      "비교표는 장단점 두 줄씩만. 결정은 회장님이 하시면 됩니다 ⚖️",
+      "자료는 폴더 하나에 모아 뒀어요. 찾느라 시간 쓰지 마세요 📚"
+    ],
+    /* 꽃·생활 정보 · 메모 정리 · 데스크 지원 */
+    aengdu: [
+      "데스크에 꽃 한 송이 꽂았어요. 겨울엔 빨간 게 잘 어울려요 🌸",
+      "메모는 한 장에 하나씩만 적어요. 그래야 안 잊어버리더라고요 📝",
+      "생활 정보 중에 바로 쓸 만한 것만 골라 알려 드릴게요 💡",
+      "오늘은 바깥 공기 괜찮대요. 창문은 잠깐 열어 두세요 🪟",
+      "초코칩 쿠키 구웠어요. 식기 전에 한 개씩 나눠요 🍪",
+      "다른 자리에서 뭐 필요한지 하루에 한 번씩 물어보고 있어요 🫶",
+      "메모장이랑 펜은 늘 같은 자리에 둬요. 찾는 시간이 아까워서요 ✏️",
+      "겨울엔 손이 트니까 핸드크림 하나쯤 책상에 두세요 🧴",
+      "정리하다 보면 중복된 할 일이 꼭 나와요. 그건 제가 지울게요 🧹",
+      "작은 일도 말해 주세요. 제가 제일 먼저 달려갈게요 🏃"
+    ],
+    /* 음악·콘텐츠 · 가사 정리 · 수노/BGM */
+    gamgyul: [
+      "라운지 BGM 새로 골랐어요. 크리스마스 재즈 열 곡입니다 🎧",
+      "가사는 한 줄씩 소리 내어 읽어 보고 다듬어요. 그래야 자연스러워요 🎤",
+      "세계 소식 세 줄로 요약해 뒀어요. 커피 마시면서 보세요 🌍",
+      "새 곡 만드실 때 키워드만 주세요. 제목 후보 열 개 뽑아 올게요 🎵",
+      "초콜릿 한 조각 먹고 한 소절 더. 이게 제 집중 비결이에요 🍫",
+      "헤드폰 끼면 주변이 조용해져요. 작업할 땐 한마디만 걸어 주세요 🎶",
+      "곡 순서는 시작과 끝만 바꿔도 분위기가 확 달라져요 🔀",
+      "플레이리스트는 계절마다 갈아 끼워요. 지금은 겨울 판입니다 ❄️",
+      "녹음 들어 보시고 어색한 줄만 짚어 주세요. 제가 고칠게요 🎚️",
+      "오늘도 좋은 소리로 하루 채워 드릴게요 🍊"
+    ],
+    /* 노션 협업 보드 · 시세 확인 · 조사 */
+    kiwi: [
+      "노션 보드에 이번 주 행 전부 올라갔어요. 빈칸은 없습니다 📋",
+      "시세는 아침·저녁 두 번 확인해요. 급히 알릴 것만 따로 말씀드려요 📈",
+      "돋보기 들고 찾으면 웬만한 건 다 나와요. 뭐든 물어보세요 🔍",
+      "조사는 출처 세 곳을 볼 때까지 결론 내지 않습니다 🧭",
+      "아몬드 초콜릿은 조사할 때만 꺼내요. 안 그러면 금방 비어요 🍫",
+      "보드는 각자 자기 행만 채우게 해 뒀어요. 중복이 없습니다 ✍️",
+      "숫자는 반올림하지 않고 그대로 적어요. 나중에 틀리면 곤란하니까요 🔢",
+      "궁금한 종목 있으면 이름만 주세요. 오늘 흐름 정리해 드릴게요 📊",
+      "나침반은 늘 책상 위에 있어요. 길 잃으면 제가 찾습니다 🧭",
+      "확인한 것과 추측은 꼭 나눠서 보고합니다 🥝"
+    ],
+    /* 일정 확인 · 서류 정리 · 따뜻한 머그컵 */
+    hongsi: [
+      "머그컵 따뜻하게 채워 왔어요. 손부터 녹이세요 ☕",
+      "이번 주 일정 한 장으로 정리했어요. 벽에 붙여 둬도 좋아요 📅",
+      "서류는 종류별로 묶어 두었어요. 서명할 것만 표시해 뒀습니다 🗂️",
+      "기한 있는 서류 세 건, 순서대로 봐 두겠습니다 ⏳",
+      "호두과자는 식으면 맛이 없어요. 지금 드세요 🥮",
+      "일정 사이에 이동 시간 꼭 넣어요. 안 그러면 하루가 꼬여요 🚗",
+      "확인 필요한 건 제가 미리 챙겨 둘게요. 회장님은 답만 하세요 ✅",
+      "서류 사본은 한 부 더 떠 뒀어요. 원본은 제가 보관합니다 📎",
+      "오늘 저녁 일정은 없어요. 마음 놓고 쉬셔도 됩니다 🌙",
+      "따뜻한 차 한 잔씩 돌리고 서류 마무리할게요 🍅"
+    ]
+  };
+
+  /* 캐릭터 대사 뒤에 붙는 상대의 짧은 리액션 */
+  var REACTS = [
+    "오, 그거 좋네요!",
+    "역시 우리 비서실이죠 👍",
+    "그거 저도 챙겨 볼게요.",
+    "바로 확인해 볼게요 🔎",
+    "회장님도 좋아하시겠어요.",
+    "한 잔 하면서 보죠 ☕",
+    "기록해 뒀어요 ✍️",
+    "그건 제가 맡을게요 🙋",
+    "좋아요, 그렇게 하죠.",
+    "덕분에 하나 배웠어요 😊",
+    "잠깐만, 제가 정리해 볼게요.",
+    "오늘도 야무지네요 ✨",
+    "그래서 오늘은 뭐부터 할까요?",
+    "따뜻한 거 한 잔씩 하고요 ☕"
+  ];
+
   var ZONES = [
     {id:"hq",      em:"👑", name:"지휘실", who:"보리 실장", desc:"비서실을 총괄하는 자리. GULBI 1안 클래식 엠블럼이 걸려 있어요.", x:250, y:250},
     {id:"desks",   em:"🖥️", name:"업무 데스크 1–6", who:"망고·체리·앵두·감귤·키위·홍시", desc:"여섯 요원이 각자 소품을 두고 일하는 자리예요.", x:800, y:430},
@@ -1767,17 +1883,81 @@ footer .xmasline{display:block;letter-spacing:6px;margin-top:4px;color:#c9a34a;o
     }
   }
 
+  /* 같은 대사가 연달아 나오지 않게 고르기 */
+  var lastOwn = {}, lastChatIdx = -1, lastReactIdx = -1;
+  function pickOwnLine(id){
+    var arr = CHAR_CHAT[id];
+    if (!arr || !arr.length) return null;
+    var i = Math.floor(Math.random()*arr.length);
+    if (arr.length > 1 && i === lastOwn[id]) i = (i + 1 + Math.floor(Math.random()*(arr.length-1))) % arr.length;
+    lastOwn[id] = i;
+    return arr[i];
+  }
+  function pickChatPair(){
+    var i = Math.floor(Math.random()*CHAT.length);
+    if (CHAT.length > 1 && i === lastChatIdx) i = (i + 1) % CHAT.length;
+    lastChatIdx = i;
+    return CHAT[i];
+  }
+  function pickReact(){
+    var i = Math.floor(Math.random()*REACTS.length);
+    if (REACTS.length > 1 && i === lastReactIdx) i = (i + 1) % REACTS.length;
+    lastReactIdx = i;
+    return REACTS[i];
+  }
+  function otherChar(a){
+    var i = CHARS.indexOf(a);
+    if (i < 0) return CHARS[0];
+    var off = 1 + Math.floor(Math.random()*(CHARS.length-1));
+    return CHARS[(i + off) % CHARS.length];
+  }
+
+  /* 수다 모드: 2인 대화(CHAT)와 캐릭터 고유 대사(CHAR_CHAT)를 반반 섞어서 */
   function speakPair(){
-    var pair = CHAT[Math.floor(Math.random()*CHAT.length)];
     var a = CHARS[Math.floor(Math.random()*CHARS.length)];
-    var b = CHARS[Math.floor(Math.random()*CHARS.length)];
-    if (b.id === a.id) b = CHARS[(CHARS.indexOf(a)+3) % CHARS.length];
+    var b = otherChar(a);
     var ra = chars[a.id], rb = chars[b.id];
-    if (!ra || !rb || ra.bubble || rb.bubble) return;
+    if (!ra || !rb || ra.bubble || rb.bubble) return false;
+
+    if (Math.random() < 0.5){
+      var own = pickOwnLine(a.id);
+      if (own){
+        setBubble(ra, "chat", own, 5200);
+        setTimeout(function(){
+          if (!rb.bubble && chatOn) setBubble(rb, "chat", pickReact(), 4400);
+        }, 2400);
+        return true;
+      }
+    }
+    var pair = pickChatPair();
     setBubble(ra, "chat", pair[0], 4200);
     setTimeout(function(){
       if (!rb.bubble && chatOn) setBubble(rb, "chat", pair[1], 4600);
     }, 2100);
+    return true;
+  }
+
+  /* 카드에서 한마디 걸기: 그 캐릭터 고유 대사 → 없으면 CHAT 폴백 */
+  function talkTo(id){
+    var rt = chars[id], c = BY_ID[id];
+    if (!rt || !c) return null;
+    var line = pickOwnLine(id);
+    if (!line){
+      var pair = pickChatPair();
+      line = pair[0];
+      setTimeout(function(){
+        var rb = chars[otherChar(c).id];
+        if (rb && !rb.bubble && chatOn) setBubble(rb, "chat", pair[1], 4600);
+      }, 2100);
+      setBubble(rt, "chat", line, 6000);
+      return line;
+    }
+    setBubble(rt, "chat", line, 6000);
+    var ro = chars[otherChar(c).id];
+    setTimeout(function(){
+      if (ro && !ro.bubble && chatOn) setBubble(ro, "chat", pickReact(), 4400);
+    }, 2400);
+    return line;
   }
 
   /* =====================================================
@@ -1920,9 +2100,10 @@ footer .xmasline{display:block;letter-spacing:6px;margin-top:4px;color:#c9a34a;o
   document.addEventListener("keydown", function(e){ if (e.key === "Escape") closeSheet(); });
   $("#sheetTalk").addEventListener("click", function(){
     if (!currentWho) return;
-    var pair = CHAT[Math.floor(Math.random()*CHAT.length)];
-    setBubble(chars[currentWho], "chat", pair[0], 6000);
-    $("#sheetBody").querySelector(".say").innerHTML = '<b>지금 하는 말</b>' + esc(pair[0]);
+    var line = talkTo(currentWho);
+    if (!line) return;
+    var sayEl = $("#sheetBody").querySelector(".say");
+    if (sayEl) sayEl.innerHTML = '<b>지금 하는 말</b>' + esc(line);
   });
   $("#sheetGo").addEventListener("click", function(){
     if (!currentWho) return;
@@ -3575,7 +3756,12 @@ footer .xmasline{display:block;letter-spacing:6px;margin-top:4px;color:#c9a34a;o
     view: view,
     layout: layout,
     chars: chars,
-    chat: function(){ speakPair(); },
+    chat: function(){ return speakPair(); },
+    talk: function(id){ return talkTo(id); },
+    charChat: function(){
+      var out = {}; CHARS.forEach(function(c){ out[c.id] = (CHAR_CHAT[c.id] || []).length; });
+      return { counts: out, total: Object.keys(out).reduce(function(s,k){ return s + out[k]; }, 0), reacts: REACTS.length };
+    },
     demo: function(){ $("#demoBtn").click(); },
     focus: focusOn,
     openOffice: openOffice,
