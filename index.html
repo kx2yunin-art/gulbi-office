@@ -263,6 +263,10 @@ textarea{resize:vertical}
   border-radius:999px;padding:6px 9px;cursor:pointer}
 .whochip.on{background:#2f4a3c;color:#fff6e2;border-color:#2f4a3c}
 .whochip em{font-style:normal;opacity:.7;font-weight:500}
+.whochip.all{border-style:dashed;border-color:#c9a878;background:#fbf4e4}
+.whochip.all.on{background:#6b4218;border-color:#6b4218;border-style:solid;color:#fff6e2}
+.whohint{font-size:9.8px;color:#9a8a72;margin:-3px 0 9px;line-height:1.45}
+.whohint.warn{color:#a8541d;font-weight:700}
 .sendbtn{width:100%;border:0;border-radius:12px;padding:11px;font:inherit;font-size:12.5px;font-weight:800;
   background:linear-gradient(160deg,#f7dc9c,#d9af54);color:#3a2a10;cursor:pointer;box-shadow:0 8px 18px rgba(200,160,70,.3)}
 .fineprint{font-size:10px;color:#9a8a72;margin:7px 0 0;line-height:1.45}
@@ -956,11 +960,12 @@ footer .xmasline{display:block;letter-spacing:6px;margin-top:4px;color:#c9a34a;o
       <div class="sec"><h2>📢 보리에게 지시하기</h2><span>GitHub 접수</span></div>
       <div class="order-card">
         <label class="fld" for="orderTitle">
-          <span class="lbl">지시 내용 <em>(한 줄)</em></span>
-          <input type="text" id="orderTitle" maxlength="120" autocomplete="off" placeholder="예: 이 3D 클레이 화면으로 정식 올려줘" />
+          <span class="lbl">지시 내용 <em>(여러 줄 · 멀티 명령 가능)</em></span>
+          <textarea id="orderTitle" rows="4" maxlength="2000" autocomplete="off" placeholder="한 줄에 하나씩 적으면 여러 건을 한 번에 맡길 수 있어요.&#10;예)&#10;1. 오늘 뉴스 정리&#10;2. 내일 사천 날씨 확인"></textarea>
         </label>
-        <div class="lbl">담당 지정</div>
+        <div class="lbl">담당 지정 <em>(여러 명 선택 가능)</em></div>
         <div class="whochips" role="group" aria-label="담당 지정">
+          <button type="button" class="whochip all" data-who-all="1" aria-pressed="false">👥 전체</button>
           <button type="button" class="whochip on" data-who="보리 실장" aria-pressed="true">🐯 보리 <em>실장</em></button>
           <button type="button" class="whochip" data-who="망고 데스크 1" aria-pressed="false">🥭 망고 <em>데스크 1</em></button>
           <button type="button" class="whochip" data-who="체리 데스크 2" aria-pressed="false">🍒 체리 <em>데스크 2</em></button>
@@ -969,6 +974,7 @@ footer .xmasline{display:block;letter-spacing:6px;margin-top:4px;color:#c9a34a;o
           <button type="button" class="whochip" data-who="키위 데스크 5" aria-pressed="false">🥝 키위 <em>데스크 5</em></button>
           <button type="button" class="whochip" data-who="홍시 데스크 6" aria-pressed="false">🍅 홍시 <em>데스크 6</em></button>
         </div>
+        <p class="whohint" id="whoHint" role="status" aria-live="polite"></p>
         <label class="fld" for="orderDetail">
           <span class="lbl">세부 내용 <em>(선택)</em></span>
           <textarea id="orderDetail" rows="3" placeholder="언제까지, 무엇을, 참고할 점"></textarea>
@@ -2345,23 +2351,83 @@ footer .xmasline{display:block;letter-spacing:6px;margin-top:4px;color:#c9a34a;o
   /* =====================================================
      지시 · 메모
   ===================================================== */
-  var WHO = "보리 실장";
-  $$(".whochip").forEach(function(b){
+  /* 담당 지정 — 클릭할 때마다 켜고 끄는 복수(멀티) 선택 */
+  var WHO_DEFAULT = "보리 실장";
+  var WHOS = [WHO_DEFAULT];
+  function whoChips(){ return $$(".whochip[data-who]"); }
+  function whoAllChip(){ return $(".whochip[data-who-all]"); }
+  function whoHint(msg, warn){
+    var h = $("#whoHint");
+    if (!h) return;
+    h.textContent = msg || "";
+    h.classList.toggle("warn", !!warn);
+  }
+  function syncWho(){
+    var chips = whoChips(), on = 0;
+    chips.forEach(function(c){
+      var sel = WHOS.indexOf(c.getAttribute("data-who")) >= 0;
+      c.classList.toggle("on", sel);
+      c.setAttribute("aria-pressed", sel ? "true" : "false");
+      if (sel) on++;
+    });
+    var all = whoAllChip();
+    if (all){
+      var isAll = chips.length > 0 && on === chips.length;
+      all.classList.toggle("on", isAll);
+      all.setAttribute("aria-pressed", isAll ? "true" : "false");
+    }
+    if (on > 1) whoHint("담당 " + on + "명 동시 지정 · " + WHOS.join(", "));
+    else if (on === 1) whoHint("담당 · " + WHOS[0]);
+    else whoHint("");
+  }
+  whoChips().forEach(function(b){
     b.addEventListener("click", function(){
-      $$(".whochip").forEach(function(x){ x.classList.remove("on"); x.setAttribute("aria-pressed","false"); });
-      b.classList.add("on"); b.setAttribute("aria-pressed","true");
-      WHO = b.getAttribute("data-who");
+      var who = b.getAttribute("data-who");
+      var i = WHOS.indexOf(who);
+      if (i >= 0) WHOS.splice(i, 1);
+      else WHOS.push(who);
+      if (!WHOS.length){
+        WHOS = [WHO_DEFAULT];
+        syncWho();
+        whoHint("아무도 고르지 않으면 보리 실장으로 접수돼요 — 지금은 보리 실장으로 담을게요.", true);
+        return;
+      }
+      syncWho();
     });
   });
+  var allWhoBtn = whoAllChip();
+  if (allWhoBtn){
+    allWhoBtn.addEventListener("click", function(){
+      var all = whoChips().map(function(c){ return c.getAttribute("data-who"); });
+      var isAll = all.length > 0 && all.every(function(w){ return WHOS.indexOf(w) >= 0; });
+      if (isAll){
+        WHOS = [WHO_DEFAULT];
+        syncWho();
+        whoHint("전체 선택을 풀었어요. 아무도 없으면 보리 실장으로 접수돼요.", true);
+      } else {
+        WHOS = all.slice();
+        syncWho();
+      }
+    });
+  }
+  syncWho();
   $("#orderSend").addEventListener("click", function(){
-    var title = ($("#orderTitle").value || "").trim();
-    if (!title){ $("#orderMsg").textContent = "지시 내용을 한 줄 적어 주세요."; return; }
+    var raw = $("#orderTitle").value || "";
+    var lines = raw.split(/\r?\n/).map(function(s){ return s.trim(); }).filter(function(s){ return s.length; });
+    if (!lines.length){ $("#orderMsg").textContent = "지시 내용을 한 줄 이상 적어 주세요."; return; }
+    if (!WHOS.length) WHOS = [WHO_DEFAULT];
     var detail = ($("#orderDetail").value || "").trim();
-    var full = "[지시][" + WHO + "] " + title + (detail ? "\n\n" + detail : "");
-    var url = "https://github.com/kx2yunin-art/gulbi-commands/issues/new?title=" + encodeURIComponent(full.split("\n")[0]) +
-      "&body=" + encodeURIComponent(full);
+    var head = lines[0].length > 80 ? lines[0].slice(0, 80).replace(/\s+$/, "") + "…" : lines[0];
+    var more = lines.length > 1 ? " (외 " + (lines.length - 1) + "건)" : "";
+    var title = "[지시][" + WHOS.join(", ") + "] " + head + more;
+    var body = "담당: " + WHOS.join(", ") + "\n\n[지시 내용]\n" + raw.trim();
+    if (detail) body += "\n\n[세부 내용]\n" + detail;
+    var url = "https://github.com/kx2yunin-art/gulbi-commands/issues/new?title=" + encodeURIComponent(title) +
+      "&body=" + encodeURIComponent(body);
     window.open(url, "_blank", "noopener");
-    $("#orderMsg").textContent = "비공개 GitHub 화면을 새 창으로 열었어요. Create를 눌러 접수해 주세요.";
+    var whoTxt = WHOS.length > 1 ? "담당 " + WHOS.length + "명(" + WHOS.join(", ") + ")" : WHOS[0];
+    var cntTxt = lines.length > 1 ? "지시 " + lines.length + "건" : "지시 1건";
+    $("#orderMsg").textContent = whoTxt + "에게 " + cntTxt + "을 담았어요. 새 창에서 Create를 눌러 접수해 주세요.";
     var a = $("#orderAgain"); a.href = url; a.hidden = false;
   });
 
