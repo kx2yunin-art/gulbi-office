@@ -267,6 +267,21 @@ textarea{resize:vertical}
 .whochip.all.on{background:#6b4218;border-color:#6b4218;border-style:solid;color:#fff6e2}
 .whohint{font-size:9.8px;color:#9a8a72;margin:-3px 0 9px;line-height:1.45}
 .whohint.warn{color:#a8541d;font-weight:700}
+.orderlist{display:flex;flex-direction:column;gap:6px}
+.oitem{background:#fffdf8;border:1px solid #eadfc8;border-radius:12px;padding:9px 10px;font-size:11px;line-height:1.5}
+.oitem .otop{display:flex;gap:6px;align-items:flex-start;justify-content:space-between}
+.oitem .owho{display:flex;flex-wrap:wrap;gap:4px;flex:1}
+.oitem .obadge{font-size:9.5px;font-weight:800;background:#2f4a3c;color:#fff6e2;border-radius:999px;padding:2px 7px;white-space:nowrap}
+.oitem .odt{font-size:9.5px;color:#a79578;flex:none;white-space:nowrap}
+.oitem .odel{border:0;background:transparent;color:#b0a08a;font-size:12px;cursor:pointer;padding:0 2px}
+.oitem .otxt{white-space:pre-wrap;word-break:break-word;color:#3a2f24;margin:5px 0 0}
+.oitem .odet{white-space:pre-wrap;word-break:break-word;color:#7c6a55;margin:5px 0 0;font-size:10.5px;border-top:1px dashed #eadfc8;padding-top:5px}
+.oitem .olink{display:inline-block;font-size:10px;color:#1d4ed8;margin-top:5px;text-decoration:none}
+.orderlist-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:9px}
+.hlp{font-size:9.5px;color:#9a8a72;line-height:1.4}
+.clrbtn{border:1px solid #e2d3b8;background:#fffdf8;color:#8a7460;border-radius:999px;padding:5px 10px;
+  font:inherit;font-size:10px;font-weight:700;cursor:pointer;flex:none}
+.clrbtn[disabled]{opacity:.45}
 .sendbtn{width:100%;border:0;border-radius:12px;padding:11px;font:inherit;font-size:12.5px;font-weight:800;
   background:linear-gradient(160deg,#f7dc9c,#d9af54);color:#3a2a10;cursor:pointer;box-shadow:0 8px 18px rgba(200,160,70,.3)}
 .fineprint{font-size:10px;color:#9a8a72;margin:7px 0 0;line-height:1.45}
@@ -983,6 +998,14 @@ footer .xmasline{display:block;letter-spacing:6px;margin-top:4px;color:#c9a34a;o
         <p class="fineprint">보내기 후 열리는 비공개 GitHub 화면에서 <b>Create</b> 버튼을 눌러야 접수돼요.</p>
         <div class="sendmsg" id="orderMsg" role="status" aria-live="polite"></div>
         <a class="gitlink" id="orderAgain" href="#" target="_blank" rel="noopener" hidden>GitHub 새 창 다시 열기 →</a>
+      </div>
+      <div class="sec"><h2>📋 내가 보낸 지시 내역</h2><span id="orderHistoryCount">0건</span></div>
+      <div class="order-card">
+        <div class="orderlist" id="orderList"></div>
+        <div class="orderlist-foot">
+          <span class="hlp">이 기기에만 저장돼 다른 사람에겐 보이지 않아요.</span>
+          <button type="button" class="clrbtn" id="orderClear">전체 비우기</button>
+        </div>
       </div>
       <div class="sec"><h2>🔒 비공개 지시함</h2><span>회장님과 보리만</span></div>
       <div class="order-card lockcard">
@@ -2429,7 +2452,55 @@ footer .xmasline{display:block;letter-spacing:6px;margin-top:4px;color:#c9a34a;o
     var cntTxt = lines.length > 1 ? "지시 " + lines.length + "건" : "지시 1건";
     $("#orderMsg").textContent = whoTxt + "에게 " + cntTxt + "을 담았어요. 새 창에서 Create를 눌러 접수해 주세요.";
     var a = $("#orderAgain"); a.href = url; a.hidden = false;
+    var hist = sentOrders();
+    hist.unshift({ whos: WHOS.slice(), title: raw.trim(), detail: detail, time: orderStamp(new Date()), url: url });
+    saveSentOrders(hist.slice(0, 60));
+    renderSentOrders();
   });
+
+  /* 내가 보낸 지시 내역 — 이 기기(localStorage)에만 저장 */
+  var ORDER_KEY = "gulbi-clay3d-orders";
+  function sentOrders(){
+    try { var a = JSON.parse(localStorage.getItem(ORDER_KEY) || "[]"); return Array.isArray(a) ? a : []; }
+    catch(e){ return []; }
+  }
+  function saveSentOrders(a){ try { localStorage.setItem(ORDER_KEY, JSON.stringify(a)); } catch(e){} }
+  function orderStamp(d){
+    var p = function(n){ return (n < 10 ? "0" : "") + n; };
+    return (d.getMonth() + 1) + "/" + d.getDate() + " " + p(d.getHours()) + ":" + p(d.getMinutes());
+  }
+  function renderSentOrders(){
+    var a = sentOrders();
+    var cnt = $("#orderHistoryCount"); if (cnt) cnt.textContent = a.length + "건";
+    var clr = $("#orderClear"); if (clr) clr.disabled = !a.length;
+    var list = $("#orderList"); if (!list) return;
+    if (!a.length){
+      list.innerHTML = '<div class="empty">아직 보낸 지시가 없어요. 위에서 지시를 보내면 여기에 남아요.</div>';
+      return;
+    }
+    list.innerHTML = a.map(function(o, i){
+      var whos = (o.whos || []).map(function(w){ return '<span class="obadge">' + esc(w) + '</span>'; }).join("");
+      return '<div class="oitem">' +
+        '<div class="otop"><div class="owho">' + whos + '</div>' +
+          '<div class="odt">' + esc(o.time || "") +
+          ' <button type="button" class="odel" data-odel="' + i + '" aria-label="삭제">✕</button></div></div>' +
+        '<div class="otxt">' + esc(o.title || "") + '</div>' +
+        (o.detail ? '<div class="odet">' + esc(o.detail) + '</div>' : "") +
+        (o.url ? '<a class="olink" href="' + esc(o.url) + '" target="_blank" rel="noopener">GitHub 다시 열기 →</a>' : "") +
+        '</div>';
+    }).join("");
+  }
+  $("#orderList").addEventListener("click", function(e){
+    var b = e.target.closest ? e.target.closest("[data-odel]") : null; if (!b) return;
+    var arr = sentOrders(); arr.splice(+b.getAttribute("data-odel"), 1);
+    saveSentOrders(arr); renderSentOrders();
+  });
+  $("#orderClear").addEventListener("click", function(){
+    if (!sentOrders().length) return;
+    if (!window.confirm("이 기기에 저장된 지시 내역을 모두 지울까요?")) return;
+    saveSentOrders([]); renderSentOrders();
+  });
+  renderSentOrders();
 
   var MEMO_KEY = "gulbi-clay3d-memo";
   function memos(){ try { return JSON.parse(localStorage.getItem(MEMO_KEY) || "[]"); } catch(e){ return []; } }
