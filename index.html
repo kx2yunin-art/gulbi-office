@@ -247,6 +247,29 @@ body[data-skin="pastel"] .sec span{color:#8a7a63}
 .taskrow b{font-size:12.5px}
 .taskrow .tw{font-size:10.5px;color:#8a7a63;margin-top:2px}
 .taskrow p{margin:3px 0 0;font-size:10.5px;color:#6d5c4c;line-height:1.4}
+
+/* 작업실 — 노션 데이터 동기화 · AI 협업 보드 */
+.syncbar{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-top:11px;padding-top:11px;
+  border-top:1px dashed var(--cardline)}
+.syncbtn{display:inline-flex;align-items:center;gap:6px;border:0;border-radius:12px;padding:10px 14px;
+  font:inherit;font-size:12px;font-weight:800;background:linear-gradient(160deg,#f7dc9c,#d9af54);color:#3a2a10;
+  cursor:pointer;box-shadow:0 8px 18px rgba(200,160,70,.28);white-space:nowrap;transition:.16s}
+.syncbtn:hover{filter:brightness(1.04)}
+.syncbtn:active{transform:translateY(1px)}
+.syncnote{flex:1 1 210px;font-size:10.5px;color:#8a7a63;line-height:1.45}
+.syncnote.ok{color:#2f6440;font-weight:800}
+body[data-skin="night"] .syncnote{color:#c3b193}
+body[data-skin="night"] .syncnote.ok{color:#9fe3b6}
+.boardlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px}
+.boardcard{display:block;background:var(--card);border:1px solid var(--cardline);border-radius:14px;
+  padding:11px 12px;text-decoration:none;color:#6d5c4c;transition:.18s;box-shadow:0 6px 14px rgba(0,0,0,.10)}
+.boardcard:hover{transform:translateY(-1px);border-color:#d9c39a;box-shadow:0 10px 20px rgba(0,0,0,.16)}
+.bc-top{display:flex;align-items:center;gap:7px;margin-bottom:6px}
+.bc-date{margin-left:auto;font-size:10px;font-weight:700;color:#9a8a72;font-variant-numeric:tabular-nums}
+.bc-title{display:block;font-size:12.5px;color:#2c231c;line-height:1.35;letter-spacing:-.2px}
+.bc-meta{font-size:10.5px;color:#8a5b18;margin-top:3px;font-weight:700}
+.bc-sum{margin:4px 0 0;font-size:10.5px;color:#6d5c4c;line-height:1.45}
+.bc-link{display:inline-block;margin-top:7px;font-size:10.5px;font-weight:800;color:#1d4ed8}
 .note{background:rgba(255,250,240,.08);border:1px dashed rgba(255,240,210,.28);border-radius:12px;padding:10px 12px;
   font-size:10.5px;color:#d3c3a5;line-height:1.5;margin-top:10px}
 body[data-skin="pastel"] .note{background:rgba(255,255,255,.6);border-color:#e0cda8;color:#7a6852}
@@ -960,8 +983,14 @@ footer .xmasline{display:block;letter-spacing:6px;margin-top:4px;color:#c9a34a;o
         <span class="hero-badge">📋 예약 작업</span>
         <h2>회장님 일, 제가 챙기고 있어요</h2>
         <p>시간이 되면 알아서 움직이고, 결과만 알려드려요.</p>
+        <div class="syncbar">
+          <button type="button" class="syncbtn" id="notionSyncBtn">🔄 노션 데이터 동기화</button>
+          <span class="syncnote" id="notionSyncNote" role="status" aria-live="polite">노션 AI 협업 보드 최신 내용을 이 작업실로 가져와요. 누르면 비공개 지시가 열리고, 접수되면 5분 안에 반영돼요.</span>
+        </div>
       </div>
       <div id="taskGroups"></div>
+      <div class="sec"><h2>📊 노션 AI 협업 보드 최신 현황</h2><span id="notionBoardCount">–</span></div>
+      <div id="notionBoardList" class="boardlist"></div>
       <div class="note">일정은 바뀔 수 있어요. 새로 맡기고 싶은 일은 채팅으로 말해 주세요 — 제가 여기에 바로 등록할게요.</div>
     </section>
 
@@ -2265,12 +2294,15 @@ footer .xmasline{display:block;letter-spacing:6px;margin-top:4px;color:#c9a34a;o
       return t;
     }
     if (sch.type === "weekly"){
-      var t2 = new Date(d.getFullYear(), d.getMonth(), d.getDate(), sch.h || 0, sch.m || 0, 0);
-      var dow = sch.dow == null ? 1 : sch.dow;
-      var diff = (dow - t2.getDay() + 7) % 7;
-      t2.setDate(t2.getDate() + diff);
-      if (t2 <= d) t2.setDate(t2.getDate() + 7);
-      return t2;
+      var dows = (sch.dows && sch.dows.length) ? sch.dows : [sch.dow == null ? 1 : sch.dow];
+      var bestW = null;
+      dows.forEach(function(dw){
+        var t2 = new Date(d.getFullYear(), d.getMonth(), d.getDate(), sch.h || 0, sch.m || 0, 0);
+        t2.setDate(t2.getDate() + ((dw - t2.getDay() + 7) % 7));
+        if (t2 <= d) t2.setDate(t2.getDate() + 7);
+        if (!bestW || t2 < bestW) bestW = t2;
+      });
+      return bestW;
     }
     if (sch.type === "once" && sch.at){
       var t3 = new Date(sch.at);
@@ -2345,8 +2377,56 @@ footer .xmasline{display:block;letter-spacing:6px;margin-top:4px;color:#c9a34a;o
     $("#statToday").textContent = cnt;
   }
 
+  /* ---- 노션 AI 협업 보드 ---- */
+  var BOARD_ST = { "완료": "done", "진행중": "work", "대기": "idle", "보류": "idle" };
+  function boardDate(d){
+    var m = String(d || "").match(/^(\d{4})-(\d{2})-(\d{2})/);
+    return m ? (m[2] + "/" + m[3]) : String(d || "");
+  }
+  function renderBoard(){
+    var list = (DATA && DATA.notionBoard) || [];
+    var box = $("#notionBoardList"), cnt = $("#notionBoardCount");
+    if (cnt) cnt.textContent = list.length ? list.length + "건" : "";
+    if (!box) return;
+    if (!list.length){
+      box.innerHTML = '<div class="empty">아직 보드에서 가져온 항목이 없어요. 위의 <b>🔄 노션 데이터 동기화</b>를 눌러 주세요.</div>';
+      return;
+    }
+    box.innerHTML = list.map(function(b){
+      var st = BOARD_ST[b.status] || "idle";
+      var meta = [b.team, b.owner].filter(function(v){ return v; }).join(" · ");
+      return '<a class="boardcard" href="' + esc(b.url || "#") + '" target="_blank" rel="noopener">' +
+        '<div class="bc-top"><span class="st ' + st + '">' + esc(b.status || "완료") + '</span>' +
+        '<span class="bc-date">' + esc(boardDate(b.date)) + '</span></div>' +
+        '<b class="bc-title">' + esc(b.title || "") + '</b>' +
+        (meta ? '<div class="bc-meta">' + esc(meta) + '</div>' : '') +
+        (b.summary ? '<p class="bc-sum">' + esc(b.summary) + '</p>' : '') +
+        '<span class="bc-link">노션에서 보기 ↗</span></a>';
+    }).join("");
+  }
+
+  /* ---- 노션 데이터 동기화 — 비공개 지시(gulbi-commands) 새 이슈 열기 ---- */
+  var NOTION_SYNC_TITLE = "[지시][보리 실장] 노션 작업실 데이터 동기화";
+  var NOTION_SYNC_BODY = "담당: 보리 실장\n\n[지시 내용]\n노션 AI 협업 보드 최신 데이터를 작업실(status.json)에 동기화해 주세요.";
+  function notionSyncUrl(){
+    return "https://github.com/kx2yunin-art/gulbi-commands/issues/new?title=" +
+      encodeURIComponent(NOTION_SYNC_TITLE) + "&body=" + encodeURIComponent(NOTION_SYNC_BODY);
+  }
+  (function(){
+    var btn = $("#notionSyncBtn");
+    if (!btn) return;
+    btn.addEventListener("click", function(){
+      window.open(notionSyncUrl(), "_blank", "noopener");
+      var n = $("#notionSyncNote");
+      if (n){
+        n.textContent = "새 창에서 Create를 눌러 접수해 주세요. 접수되면 5분 안에 이 작업실에 반영돼요.";
+        n.classList.add("ok");
+      }
+    });
+  })();
+
   function renderAll(){
-    renderStaff(); renderTasks(); tickNext();
+    renderStaff(); renderTasks(); renderBoard(); tickNext();
     if (document.getElementById("ovGrid")){ renderOvParts(); }
   }
 
@@ -2354,7 +2434,7 @@ footer .xmasline{display:block;letter-spacing:6px;margin-top:4px;color:#c9a34a;o
     fetch(STATUS_URL + "?t=" + Date.now(), { cache: "no-store" })
       .then(function(r){ if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
       .then(function(json){
-        var sig = JSON.stringify([json.updatedAt, json.staff, json.tasks, json.liveTasks]);
+        var sig = JSON.stringify([json.updatedAt, json.staff, json.tasks, json.liveTasks, json.notionBoard]);
         lastOk = Date.now();
         $("#syncLine").classList.remove("bad");
         if (sig !== lastSig || first){
