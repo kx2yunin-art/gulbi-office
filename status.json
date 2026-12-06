@@ -1,6 +1,6 @@
 {
   "version": 5,
-  "updatedAt": "2026-12-06T13:39:00+09:00",
+  "updatedAt": "2026-12-06T18:15:00+09:00",
   "office": {
     "title": "굴비 비서실",
     "ownerLabel": "굴비 회장님"
@@ -635,6 +635,46 @@
   ],
   "notionBoard": [
     {
+      "id": "42eb2177-1aca-8139-b86d-fb181f9c900f",
+      "title": "[외부협업] 무료 AI 교육 사이트 10곳 정리",
+      "team": "공통",
+      "owner": "공통",
+      "status": "완료",
+      "summary": "무료 AI 교육 사이트 10곳(입문·실무·빅테크) 정리 및 2026-12-05 기준 확인사항 반영 완료.",
+      "date": "2026-12-06",
+      "url": "https://app.notion.com/p/42eb21771aca8139b86dfb181f9c900f"
+    },
+    {
+      "id": "42eb2177-1aca-81c8-a717-fd814db2d2ae",
+      "title": "[자료] 전국 온천 호텔 BEST 10 정리",
+      "team": "피클 본부",
+      "owner": "홍시",
+      "status": "완료",
+      "summary": "전국 온천 호텔 10곳 특징 및 2026년 12월 기준 1박·온천 요금 비교표 정리 완료.",
+      "date": "2026-12-06",
+      "url": "https://app.notion.com/p/42eb21771aca81c8a717fd814db2d2ae"
+    },
+    {
+      "id": "42eb2177-1aca-81ff-8e9f-c36ac35a3620",
+      "title": "[자료] 클로드 코드·코덱스 /grill-me 스킬 정리",
+      "team": "피클 본부",
+      "owner": "키위",
+      "status": "완료",
+      "summary": "질문으로 기획을 끌어내 정리해 주는 /grill-me 스킬 설치·사용법 정리 완료.",
+      "date": "2026-12-06",
+      "url": "https://app.notion.com/p/42eb21771aca81ff8e9fc36ac35a3620"
+    },
+    {
+      "id": "42eb2177-1aca-8159-a420-f6a968418c53",
+      "title": "[자료] 무료 AI 입문·실무·빅테크 교육 플랫폼 10곳",
+      "team": "피클 본부",
+      "owner": "앵두",
+      "status": "완료",
+      "summary": "입문·실무·빅테크 무료 AI 교육 플랫폼 10곳 정리 완료.",
+      "date": "2026-12-06",
+      "url": "https://app.notion.com/p/42eb21771aca8159a420f6a968418c53"
+    },
+    {
       "id": "42db2177-1aca-81b0-80c7-cfb2e00f3e7e",
       "title": "[세계뉴스-5선] 2026-12-06 오늘의 세계 핫뉴스 5선",
       "team": "피클 본부",
@@ -693,46 +733,6 @@
       "summary": "김정은 방중, GPT-6.2 아스트라 사이버 테스트 돌파 등 5건 정리.",
       "date": "2026-12-02",
       "url": "https://app.notion.com/p/429b21771aca812a8fd9ee98a78dfd89"
-    },
-    {
-      "id": "429b2177-1aca-8132-bf65-f842c5ea8cc2",
-      "title": "[조직도 배포] 3본부 13인 최신 조직도 확인 (키링 본부)",
-      "team": "키링 본부",
-      "owner": "키링",
-      "status": "완료",
-      "summary": "3본부 13명 조직도와 직책·이름 대조 완료.",
-      "date": "2026-12-01",
-      "url": "https://app.notion.com/p/429b21771aca8132bf65f842c5ea8cc2"
-    },
-    {
-      "id": "429b2177-1aca-8160-aa6a-d11ae99eb4bf",
-      "title": "[조직도 배포] 3본부 13인 최신 조직도 확인 (부이 본부)",
-      "team": "부이 본부",
-      "owner": "부이",
-      "status": "완료",
-      "summary": "부이 본부 3명 조직도와 직책·이름 대조 완료.",
-      "date": "2026-12-01",
-      "url": "https://app.notion.com/p/429b21771aca8160aa6ad11ae99eb4bf"
-    },
-    {
-      "id": "428b2177-1aca-810e-9ff8-d76c9a4673da",
-      "title": "[세계뉴스-5선] 2026-12-01 오늘의 세계 핫뉴스 5선",
-      "team": "피클 본부",
-      "owner": "감귤",
-      "status": "완료",
-      "summary": "스페인 총선, 엔비디아 의회 증언, 가자지구 국제안정화군 등 5건 정리.",
-      "date": "2026-12-01",
-      "url": "https://app.notion.com/p/428b21771aca810e9ff8d76c9a4673da"
-    },
-    {
-      "id": "428b2177-1aca-8107-8e36-f389c70553ed",
-      "title": "[알뜰폰-평생요금제] 실사용 최저가 평생할인 요금제 조사",
-      "team": "피클 본부",
-      "owner": "체리",
-      "status": "완료",
-      "summary": "2026년 12월 기준 알뜰폰 실사용 최저가 TOP 5 정리 완료.",
-      "date": "2026-12-01",
-      "url": "https://app.notion.com/p/428b21771aca81078e36f389c70553ed"
     }
   ]
 }
