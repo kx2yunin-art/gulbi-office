@@ -253,7 +253,7 @@ body[data-skin="pastel"] .sec span{color:#8a7a63}
   border-top:1px dashed var(--cardline)}
 .syncbtn{display:inline-flex;align-items:center;gap:6px;border:0;border-radius:12px;padding:10px 14px;
   font:inherit;font-size:12px;font-weight:800;background:linear-gradient(160deg,#f7dc9c,#d9af54);color:#3a2a10;
-  cursor:pointer;box-shadow:0 8px 18px rgba(200,160,70,.28);white-space:nowrap;transition:.16s}
+  cursor:pointer;box-shadow:0 8px 18px rgba(200,160,70,.28);white-space:nowrap;transition:.16s;text-decoration:none}
 .syncbtn:hover{filter:brightness(1.04)}
 .syncbtn:active{transform:translateY(1px)}
 .syncnote{flex:1 1 210px;font-size:10.5px;color:#8a7a63;line-height:1.45}
@@ -984,7 +984,7 @@ footer .xmasline{display:block;letter-spacing:6px;margin-top:4px;color:#c9a34a;o
         <h2>회장님 일, 제가 챙기고 있어요</h2>
         <p>시간이 되면 알아서 움직이고, 결과만 알려드려요.</p>
         <div class="syncbar">
-          <button type="button" class="syncbtn" id="notionSyncBtn">🔄 노션 데이터 동기화</button>
+          <a class="syncbtn" id="notionSyncBtn" href="#" target="_blank" rel="noopener">🔄 노션 데이터 동기화</a>
           <span class="syncnote" id="notionSyncNote" role="status" aria-live="polite">노션 AI 협업 보드 최신 내용을 이 작업실로 가져와요. 누르면 비공개 지시가 열리고, 접수되면 5분 안에 반영돼요.</span>
         </div>
       </div>
@@ -2415,11 +2415,11 @@ footer .xmasline{display:block;letter-spacing:6px;margin-top:4px;color:#c9a34a;o
   (function(){
     var btn = $("#notionSyncBtn");
     if (!btn) return;
+    btn.href = notionSyncUrl();
     btn.addEventListener("click", function(){
-      window.open(notionSyncUrl(), "_blank", "noopener");
       var n = $("#notionSyncNote");
       if (n){
-        n.textContent = "새 창에서 Create를 눌러 접수해 주세요. 접수되면 5분 안에 이 작업실에 반영돼요.";
+        n.textContent = "새로 열린 GitHub 창에서 Create를 눌러 접수해 주세요. 접수되면 5분 안에 이 작업실에 반영돼요.";
         n.classList.add("ok");
       }
     });
