@@ -1,6 +1,6 @@
 {
   "version": 5,
-  "updatedAt": "2026-12-07T06:17:25+09:00",
+  "updatedAt": "2026-12-07T18:19:00+09:00",
   "office": {
     "title": "굴비 비서실",
     "ownerLabel": "굴비 회장님"
@@ -635,6 +635,16 @@
   ],
   "notionBoard": [
     {
+      "id": "42fb2177-1aca-81dc-adba-dd00e1b6d0c0",
+      "title": "[국내주식-4선] 2026-12-07 장중 마감 10분 전 핫종목 4선",
+      "team": "피클 본부",
+      "owner": "망고",
+      "status": "완료",
+      "summary": "15:11 KRX 기준 SK하이닉스(-1.84%)·삼성전자(-1.69%)·지니언스(+29.96%)·삼성에스디에스(+9.87%) 정리 완료.",
+      "date": "2026-12-07",
+      "url": "https://app.notion.com/p/42fb21771aca81dcadbadd00e1b6d0c0"
+    },
+    {
       "id": "42eb2177-1aca-8172-b714-c9b912567901",
       "title": "[세계뉴스-5선] 2026-12-07 오늘의 세계 핫뉴스 5선",
       "team": "피클 본부",
@@ -723,16 +733,6 @@
       "summary": "러시아 키이우·하르키우 공습, 빅테크 AI 규제 논쟁 등 5건 정리.",
       "date": "2026-12-03",
       "url": "https://app.notion.com/p/42ab21771aca81269d6fe46bd1f163c0"
-    },
-    {
-      "id": "42ab2177-1aca-811e-acf5-f8b622bce1b9",
-      "title": "[속보] '오마하의 현인' 워런 버핏 별세 (향년 96세)",
-      "team": "피클 본부",
-      "owner": "보리",
-      "status": "완료",
-      "summary": "버크셔 해서웨이 공식 발표·연합뉴스 속보·CNBC 3곳 교차 확인 후 등록.",
-      "date": "2026-12-02",
-      "url": "https://app.notion.com/p/42ab21771aca811eacf5f8b622bce1b9"
     }
   ]
 }
