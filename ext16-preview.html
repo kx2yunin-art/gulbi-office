@@ -2213,9 +2213,11 @@ footer .xmasline{display:block;letter-spacing:6px;margin-top:4px;color:#c9a34a;o
   var ZONE_NODE = { hq:"hq", work:"corrM", middle:"botM", lounge:"lounge", meet:"meet", archive:"arch", lobby:"lobby", wait:"wait" };
   function nodeOf(zone){ return ZONE_NODE[zone] || "corrM"; }
 
+  /* 방 크기별로 고르는 횟수를 달리해 16명이 한 곳에 몰리지 않게 해요 */
+  var SPOT_KEYS = ["hq","work","work","work","middle","middle","middle","lounge","meet","meet","archive","archive","lobby","lobby","wait"];
   function pickSpot(rt){
-    var keys = Object.keys(SPOTS), best = null;
-    for (var tryN = 0; tryN < 10; tryN++){
+    var keys = SPOT_KEYS, best = null;
+    for (var tryN = 0; tryN < 18; tryN++){
       var k = keys[Math.floor(Math.random()*keys.length)];
       var arr = SPOTS[k];
       var s = arr[Math.floor(Math.random()*arr.length)];
@@ -2224,7 +2226,7 @@ footer .xmasline{display:block;letter-spacing:6px;margin-top:4px;color:#c9a34a;o
         if (!rt || o.id === rt.def.id) return false;
         var ro = chars[o.id];
         if (!ro) return false;
-        return Math.hypot(ro.x - s.x, ro.y - s.y) < 104;
+        return Math.hypot(ro.x - s.x, ro.y - s.y) < 132;
       });
       if (!crowded) return best;
     }
