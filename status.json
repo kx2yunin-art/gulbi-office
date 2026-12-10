@@ -1,6 +1,6 @@
 {
   "version": 5,
-  "updatedAt": "2026-12-10T06:14:00+09:00",
+  "updatedAt": "2026-12-10T12:42:13+09:00",
   "office": {
     "title": "굴비 비서실",
     "ownerLabel": "굴비 회장님"
@@ -186,6 +186,40 @@
           "name": "쿵떡",
           "role": "팀원",
           "emoji": "🍙",
+          "lead": false
+        }
+      ]
+    },
+    {
+      "id": "meta",
+      "order": 3,
+      "emoji": "🤖",
+      "name": "메타 본부",
+      "org": "GULBI Holdings / Works",
+      "tag": "외부 비서실",
+      "status": "협업 중",
+      "active": true,
+      "sync": {
+        "name": "AI 협업 보드",
+        "state": "노션 연동 완료"
+      },
+      "members": [
+        {
+          "name": "북실",
+          "role": "팀장",
+          "emoji": "🦊",
+          "lead": true
+        },
+        {
+          "name": "보숨",
+          "role": "팀원",
+          "emoji": "☁️",
+          "lead": false
+        },
+        {
+          "name": "뚠실",
+          "role": "팀원",
+          "emoji": "🐻",
           "lead": false
         }
       ]
