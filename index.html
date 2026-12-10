@@ -2417,7 +2417,8 @@ footer .xmasline{display:block;letter-spacing:6px;margin-top:4px;color:#c9a34a;o
   (function pan(){
     var dragging = false, lastX = 0, lastY = 0, moved = 0;
     stage.addEventListener("pointerdown", function(e){
-      if (e.target.closest(".pin") || e.target.closest(".zbtn") || e.target.closest(".wr-door")) return;
+      /* 캐릭터를 누를 때도 드래그(포인터 캡처)를 시작하지 않아요. 캡처를 잡으면 mouseup이 스테이지로 가서 카드가 안 열립니다. */
+      if (e.target.closest(".pin") || e.target.closest(".zbtn") || e.target.closest(".wr-door") || e.target.closest(".ch")) return;
       dragging = true; moved = 0; lastX = e.clientX; lastY = e.clientY;
       stage.setPointerCapture && stage.setPointerCapture(e.pointerId);
     });
