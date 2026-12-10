@@ -2235,7 +2235,8 @@ footer .xmasline{display:block;letter-spacing:6px;margin-top:4px;color:#c9a34a;o
 
   function startWalk(rt, target){
     var from = rt.node, to = target.node;
-    var nodes = route(from, to).map(function(n){ return NODES[n]; });
+    var jit = function(){ return (Math.random() * 2 - 1) * 14; };
+    var nodes = route(from, to).map(function(n){ var p = NODES[n]; return p ? { x:p.x + jit(), y:p.y + jit() } : null; });
     rt.path = nodes.filter(Boolean).concat([target.spot]);
     rt.node = to;
     rt.moving = true;
