@@ -1,6 +1,6 @@
 {
   "version": 5,
-  "updatedAt": "2026-12-10T12:42:13+09:00",
+  "updatedAt": "2026-12-10T14:57:24+09:00",
   "office": {
     "title": "굴비 비서실",
     "ownerLabel": "굴비 회장님"
@@ -118,6 +118,168 @@
       "duties": [
         "노션 협업 보드",
         "데스크 지원"
+      ]
+    },
+    "colli": {
+      "order": 8,
+      "emoji": "🐳",
+      "name": "콜리",
+      "role": "부이 본부장 · 라운지",
+      "tag": "부이 본부",
+      "hq": "buoy",
+      "boss": true,
+      "active": true,
+      "status": "협업 중",
+      "currentTask": "노션 AI 협업 보드 확인 중",
+      "room": "lounge",
+      "duties": [
+        "본부 총괄",
+        "노션 협업 보드",
+        "시세·뉴스 점검"
+      ]
+    },
+    "apple": {
+      "order": 9,
+      "emoji": "🍎",
+      "name": "애플",
+      "role": "부이 비서 · 회의실",
+      "tag": "부이 본부",
+      "hq": "buoy",
+      "boss": false,
+      "active": true,
+      "status": "대기",
+      "currentTask": "협업 대기 중",
+      "room": "meet",
+      "duties": [
+        "일정 확인",
+        "자료 정리",
+        "회의 준비"
+      ]
+    },
+    "cookie": {
+      "order": 10,
+      "emoji": "🍪",
+      "name": "쿠키",
+      "role": "부이 비서 · 회의실",
+      "tag": "부이 본부",
+      "hq": "buoy",
+      "boss": false,
+      "active": true,
+      "status": "대기",
+      "currentTask": "협업 대기 중",
+      "room": "meet",
+      "duties": [
+        "회의 준비",
+        "서류 확인",
+        "기록 정리"
+      ]
+    },
+    "mochi": {
+      "order": 11,
+      "emoji": "🔑",
+      "name": "모찌",
+      "role": "키링 본부장 · 대기실",
+      "tag": "키링 본부",
+      "hq": "keyring",
+      "boss": true,
+      "active": true,
+      "status": "협업 중",
+      "currentTask": "노션 AI 협업 보드 확인 중",
+      "room": "wait",
+      "duties": [
+        "본부 총괄",
+        "자격·서류 갱신",
+        "노션 보드"
+      ]
+    },
+    "bboksung": {
+      "order": 12,
+      "emoji": "🍑",
+      "name": "뽁숭",
+      "role": "키링 비서 · 대기실",
+      "tag": "키링 본부",
+      "hq": "keyring",
+      "boss": false,
+      "active": true,
+      "status": "대기",
+      "currentTask": "협업 대기 중",
+      "room": "wait",
+      "duties": [
+        "서류 정리",
+        "신청서 작성",
+        "기록"
+      ]
+    },
+    "kkungtteok": {
+      "order": 13,
+      "emoji": "🍙",
+      "name": "쿵떡",
+      "role": "키링 비서 · 대기실",
+      "tag": "키링 본부",
+      "hq": "keyring",
+      "boss": false,
+      "active": true,
+      "status": "대기",
+      "currentTask": "협업 대기 중",
+      "room": "wait",
+      "duties": [
+        "기록",
+        "기한 확인",
+        "서류 보조"
+      ]
+    },
+    "buksil": {
+      "order": 14,
+      "emoji": "🧶",
+      "name": "북실",
+      "role": "메타 팀장 · 자료실",
+      "tag": "메타 본부",
+      "hq": "meta",
+      "boss": true,
+      "active": true,
+      "status": "협업 중",
+      "currentTask": "노션 AI 협업 보드 확인 중",
+      "room": "arch",
+      "duties": [
+        "본부 총괄",
+        "AI 소식 조사",
+        "검수"
+      ]
+    },
+    "bosum": {
+      "order": 15,
+      "emoji": "☁️",
+      "name": "보숨",
+      "role": "메타 비서 · 자료실",
+      "tag": "메타 본부",
+      "hq": "meta",
+      "boss": false,
+      "active": true,
+      "status": "대기",
+      "currentTask": "협업 대기 중",
+      "room": "arch",
+      "duties": [
+        "조사",
+        "비교표",
+        "기록"
+      ]
+    },
+    "ttunsil": {
+      "order": 16,
+      "emoji": "📜",
+      "name": "뚠실",
+      "role": "메타 비서 · 자료실",
+      "tag": "메타 본부",
+      "hq": "meta",
+      "boss": false,
+      "active": true,
+      "status": "대기",
+      "currentTask": "협업 대기 중",
+      "room": "arch",
+      "duties": [
+        "서류 검토",
+        "숫자 확인",
+        "정리"
       ]
     }
   },

@@ -154,7 +154,8 @@ body[data-skin="night"] .pin{background:linear-gradient(180deg,#2a3350,#1b2238);
 .ch{position:absolute;left:0;top:0;transform:translate3d(calc(var(--x) * 1px),calc(var(--y) * 1px),0) translate(-50%,-100%);
   z-index:5;cursor:pointer;--lift:0px}
 .ch .sp{position:relative;display:block;width:auto;height:calc(var(--w,110) * 1px);transform-origin:50% 100%;will-change:transform}
-.ch .sp img{display:block;width:auto;height:100%;filter:drop-shadow(0 7px 8px rgba(20,10,0,.32));pointer-events:none;-webkit-user-drag:none}
+.ch .sp img{display:block;width:auto;height:100%;filter:drop-shadow(0 7px 8px rgba(20,10,0,.32));pointer-events:none;-webkit-user-drag:none;
+  transform:scale(var(--s,1));transform-origin:50% 100%}
 .ch.walk .sp{animation:bob .62s ease-in-out infinite}
 @keyframes bob{0%,100%{transform:translateY(0) rotate(-1.2deg) scaleY(1)}50%{transform:translateY(-6px) rotate(1.2deg) scaleY(1.02)}}
 .ch.idle .sp{animation:breathe 3.4s ease-in-out infinite}
@@ -236,6 +237,12 @@ body[data-skin="pastel"] .sec span{color:#8a7a63}
   background:#eef1f7;color:#3a4a6b;border:1px solid #d7deea}
 .staffcard .sc-r{font-size:10.5px;color:#8a7a63;margin-top:1px}
 .staffcard .sc-t{font-size:11px;color:#54452f;margin-top:3px;line-height:1.35}
+.staffcard .sc-ext{display:flex;align-items:flex-end;flex:none;width:104px;height:50px;padding-bottom:1px}
+.staffcard .sc-ext img{width:44px;height:48px;object-fit:contain;margin-left:-14px;
+  filter:drop-shadow(0 3px 3px rgba(0,0,0,.22))}
+.staffcard .sc-ext img:first-child{margin-left:0}
+.staffcard .sc-ext img:nth-child(2){z-index:2}
+.staffcard .sc-ext img:nth-child(3){z-index:3}
 .st{font-size:9.5px;font-weight:800;padding:3px 7px;border-radius:999px;border:1px solid transparent;flex:none}
 .st.work{background:#fff1cf;color:#7a4a10;border-color:#e8c887}
 .st.done{background:#e9f5dd;color:#2f6440;border-color:#bfd9ae}
@@ -960,8 +967,8 @@ footer .xmasline{display:block;letter-spacing:6px;margin-top:4px;color:#c9a34a;o
     <section class="pane" id="pane-staff" role="tabpanel" aria-label="비서현황">
       <div class="hero">
         <span class="hero-badge">🧑‍💼 근무 현황</span>
-        <h2>회장님, 피클 본부 7명이<br>3D 클레이 오피스에서 움직여요</h2>
-        <p>보리 실장이 총괄하고, 여섯 요원이 데스크를 나눠 맡아요. 외부 3본부는 노션 협업 보드로 이어져 있어요.</p>
+        <h2>회장님, 4본부 16명이<br>3D 클레이 오피스에서 움직여요</h2>
+        <p>보리 실장이 총괄하고, 여섯 요원이 데스크를 나눠 맡아요. 외부 3본부 9명도 오피스에서 함께 걸어 다녀요.</p>
       </div>
       <div class="stats">
         <div class="stat"><b id="statTasks">7</b><span>예약 작업</span></div>
@@ -1365,39 +1372,105 @@ footer .xmasline{display:block;letter-spacing:6px;margin-top:4px;color:#c9a34a;o
     return ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c];
   }); };
   var STATUS_URL = "./status.json";
+  var SPRITE_BASE = "assets/clay3d/";
+  function spriteSrc(c){ return SPRITE_BASE + ((c && c.img) || ("sprites/" + (c && c.id) + ".png")); }
+  /* 받침 유무에 따라 조사를 골라요 (받침 있으면 withB, 없으면 withNoB) */
+  function josa(str, withB, withNoB){
+    var t = String(str || "").replace(/\s+$/, "");
+    var ch = t.charCodeAt(t.length - 1);
+    if (!(ch >= 0xAC00 && ch <= 0xD7A3)) return withNoB;
+    return ((ch - 0xAC00) % 28) ? withB : withNoB;
+  }
 
   /* =====================================================
-     직원 정의 — 자음·색·자리·소품
+     직원 정의 — 4본부 16인 (피클 7 · 부이 3 · 키링 3 · 메타 3)
+     자음·색·자리·소품, 그리고 스프라이트 경로(img)를 각자 여기서 정한다
   ===================================================== */
   var CHARS = [
-    { id:"bori",   name:"보리",   let:"ㅂ", role:"비서실장 · 지휘실", color:"#7fa7f0",
+    /* ---------- 피클 본부 7인 ---------- */
+    { id:"bori",   name:"보리",   let:"ㅂ", role:"비서실장 · 지휘실", color:"#7fa7f0", hq:"pickle",
       emoji:"🐯", props:"왕관 · 노트북", duties:["아침 브리핑","일정·메모","작업 총괄"],
-      home:{x:300, y:318}, start:{x:300, y:318, node:"hqD"}, size:132, node:"hqD", lead:true,
+      home:{x:300, y:318}, start:{x:250, y:302, node:"hq"}, size:120, node:"hq", lead:true,
+      img:"sprites/bori.png",
       blurb:"비서실을 총괄하는 실장. 회장님 지시를 가장 먼저 받아 여섯 요원에게 나눠 줘요." },
-    { id:"mango",  name:"망고",   let:"ㅁ", role:"서브 비서 · 데스크 1", color:"#f2c14e",
+    { id:"mango",  name:"망고",   let:"ㅁ", role:"서브 비서 · 데스크 1", color:"#f2c14e", hq:"pickle",
       emoji:"🥭", props:"서류 · 태블릿", duties:["네이버페이 적립","로또·연금복권","당첨 확인"],
-      home:{x:645, y:462}, start:{x:645, y:462, node:"midL"}, size:104, node:"corrM",
+      home:{x:645, y:462}, start:{x:645, y:462, node:"midL"}, size:96, node:"corrM",
+      img:"sprites/mango.png",
       blurb:"돈이 되는 일을 매일 챙기는 자리. 포인트 적립부터 복권 구매까지 맡아요." },
-    { id:"cherry", name:"체리",   let:"ㅊ", role:"서브 비서 · 데스크 2", color:"#d64545",
+    { id:"cherry", name:"체리",   let:"ㅊ", role:"서브 비서 · 데스크 2", color:"#d64545", hq:"pickle",
       emoji:"🍒", props:"찻잔 · 책", duties:["메일·정보 정리","자료 조사","보고서 초안"],
-      home:{x:792, y:462}, start:{x:792, y:462, node:"midM"}, size:104, node:"corrM",
+      home:{x:792, y:462}, start:{x:800, y:462, node:"midM"}, size:96, node:"corrM",
+      img:"sprites/cherry.png",
       blurb:"차 한 잔 옆에 두고 자료를 정리하는 자리. 조사·비교를 맡아요." },
-    { id:"aengdu", name:"앵두",   let:"ㅇ", role:"서브 비서 · 데스크 3", color:"#f2a6c0",
+    { id:"aengdu", name:"앵두",   let:"ㅇ", role:"서브 비서 · 데스크 3", color:"#f2a6c0", hq:"pickle",
       emoji:"🌸", props:"꽃 · 메모", duties:["꽃·생활 정보","메모 정리","데스크 지원"],
-      home:{x:947, y:462}, start:{x:1140, y:244, node:"loungeD"}, size:104, node:"corrR",
+      home:{x:947, y:462}, start:{x:947, y:462, node:"corrR"}, size:96, node:"corrR",
+      img:"sprites/aengdu.png",
       blurb:"꽃 한 송이 꽂아 두고 메모를 정리하는 자리. 생활 정보를 챙겨요." },
-    { id:"gamgyul",name:"감귤",   let:"ㄱ", role:"서브 비서 · 데스크 4", color:"#f08a3c",
+    { id:"gamgyul",name:"감귤",   let:"ㄱ", role:"서브 비서 · 데스크 4", color:"#f08a3c", hq:"pickle",
       emoji:"🍊", props:"헤드폰 · 노트북", duties:["음악·콘텐츠","가사 정리","데스크 지원"],
-      home:{x:660, y:662}, start:{x:1250, y:545, node:"meet"}, size:104, node:"midM",
+      home:{x:660, y:662}, start:{x:660, y:662, node:"botL"}, size:96, node:"midM",
+      img:"sprites/gamgyul.png",
       blurb:"헤드폰 쓰고 집중하는 자리. 콘텐츠와 가사 작업을 맡아요." },
-    { id:"kiwi",   name:"키위",   let:"ㅋ", role:"서브 비서 · 데스크 5", color:"#b6cf5a",
+    { id:"kiwi",   name:"키위",   let:"ㅋ", role:"서브 비서 · 데스크 5", color:"#b6cf5a", hq:"pickle",
       emoji:"🥝", props:"돋보기 · 나침반", duties:["노션 협업 보드","시세 확인","조사"],
-      home:{x:805, y:662}, start:{x:1180, y:800, node:"arch"}, size:104, node:"midM",
+      home:{x:805, y:662}, start:{x:805, y:662, node:"botM"}, size:96, node:"midM",
+      img:"sprites/kiwi.png",
       blurb:"돋보기와 나침반을 든 자리. 노션 보드와 시세를 살펴요." },
-    { id:"hongsi", name:"홍시",   let:"ㅎ", role:"서브 비서 · 데스크 6", color:"#f0673c",
+    { id:"hongsi", name:"홍시",   let:"ㅎ", role:"서브 비서 · 데스크 6", color:"#f0673c", hq:"pickle",
       emoji:"🍅", props:"머그컵 · 서류", duties:["일정 확인","서류 정리","데스크 지원"],
-      home:{x:960, y:662}, start:{x:330, y:795, node:"lobby"}, size:104, node:"midR",
-      blurb:"따뜻한 머그컵을 든 자리. 일정과 서류를 정리해요." }
+      home:{x:960, y:662}, start:{x:960, y:662, node:"botR"}, size:96, node:"midR",
+      img:"sprites/hongsi.png",
+      blurb:"따뜻한 머그컵을 든 자리. 일정과 서류를 정리해요." },
+    /* ---------- 부이 본부 3인 ---------- */
+    { id:"colli",  name:"콜리",   let:"ㅋ", role:"부이 본부장 · 라운지", color:"#6fb3e0", hq:"buoy",
+      emoji:"🐳", props:"왕관 · 넥타이", duties:["본부 총괄","노션 협업 보드","시세·뉴스 점검"],
+      home:{x:1150, y:250}, start:{x:1090, y:250, node:"lounge"}, size:96, node:"lounge", lead:true,
+      img:"sprites/ext-colli.png",
+      blurb:"부이 본부를 이끄는 아기 고래. 피클 본부와 노션 보드로 쪽지를 주고받아요." },
+    { id:"apple",  name:"애플",   let:"ㅇ", role:"부이 비서 · 회의실", color:"#e05b5b", hq:"buoy",
+      emoji:"🍎", props:"고래 모자 · 태블릿", duties:["일정 확인","자료 정리","회의 준비"],
+      home:{x:1350, y:420}, start:{x:1430, y:378, node:"meet"}, size:96, node:"meet",
+      img:"sprites/ext-apple.png",
+      blurb:"태블릿을 든 부이 비서. 일정과 자료 정리를 맡아요." },
+    { id:"cookie", name:"쿠키",   let:"ㄲ", role:"부이 비서 · 회의실", color:"#c4925f", hq:"buoy",
+      emoji:"🍪", props:"고래 모자 · 수첩", duties:["회의 준비","서류 확인","기록 정리"],
+      home:{x:1200, y:470}, start:{x:1180, y:520, node:"meet"}, size:96, node:"meet",
+      img:"sprites/ext-cookie.png",
+      blurb:"수첩을 든 부이 비서. 회의 준비와 기록을 맡아요." },
+    /* ---------- 키링 본부 3인 (열쇠고리 때문에 몸통이 작아 보여 살짝 키움) ---------- */
+    { id:"mochi",  name:"모찌",   let:"ㅁ", role:"키링 본부장 · 대기실", color:"#a982c9", hq:"keyring",
+      emoji:"🔑", props:"왕관 · 노트북", duties:["본부 총괄","자격·서류 갱신","노션 보드"],
+      home:{x:296, y:492}, start:{x:296, y:492, node:"wait"}, size:116, node:"wait", lead:true, sc:1.22,
+      img:"sprites/ext-mochi.png",
+      blurb:"열쇠고리 참 인형 본부장. 자격·서류 갱신을 챙겨요." },
+    { id:"bboksung", name:"뽁숭", let:"ㅃ", role:"키링 비서 · 로비", color:"#d98079", hq:"keyring",
+      emoji:"🍑", props:"복숭아잎 · 수첩", duties:["서류 정리","신청서 작성","기록"],
+      home:{x:230, y:772}, start:{x:210, y:770, node:"lobby"}, size:116, node:"lobby", sc:1.22,
+      img:"sprites/ext-bboksung.png",
+      blurb:"복숭아 모양 키링 비서. 신청서와 서류 정리를 맡아요." },
+    { id:"kkungtteok", name:"쿵떡", let:"ㅋ", role:"키링 비서 · 로비", color:"#6cbdb6", hq:"keyring",
+      emoji:"🍙", props:"연필 · 종이", duties:["기록","기한 확인","서류 보조"],
+      home:{x:430, y:800}, start:{x:450, y:800, node:"lobby"}, size:116, node:"lobby", sc:1.22,
+      img:"sprites/ext-kkungtteok.png",
+      blurb:"연필을 든 키링 비서. 기한과 기록을 꼼꼼히 챙겨요." },
+    /* ---------- 메타 본부 3인 ---------- */
+    { id:"buksil", name:"북실",   let:"ㅂ", role:"메타 팀장 · 자료실", color:"#3f5c96", hq:"meta",
+      emoji:"🧶", props:"안경 · 태블릿", duties:["본부 총괄","AI 소식 조사","검수"],
+      home:{x:1080, y:790}, start:{x:1080, y:790, node:"arch"}, size:96, node:"arch", lead:true,
+      img:"sprites/ext-buksil.png",
+      blurb:"안경 쓴 실타래 팀장. AI 소식을 조사하고 검수해요." },
+    { id:"bosum",  name:"보숨",   let:"ㅂ", role:"메타 비서 · 자료실", color:"#6f86c9", hq:"meta",
+      emoji:"☁️", props:"수첩 · 구름", duties:["조사","비교표","기록"],
+      home:{x:1250, y:772}, start:{x:1250, y:772, node:"arch"}, size:96, node:"arch",
+      img:"sprites/ext-bosum.png",
+      blurb:"구름색 실타래 비서. 조사와 비교표를 맡아요." },
+    { id:"ttunsil", name:"뚠실",  let:"ㄸ", role:"메타 비서 · 자료실", color:"#9a86d0", hq:"meta",
+      emoji:"📄", props:"넥타이 · 서류", duties:["서류 검토","숫자 확인","정리"],
+      home:{x:1390, y:782}, start:{x:1390, y:782, node:"arch"}, size:96, node:"arch",
+      img:"sprites/ext-ttunsil.png",
+      blurb:"넥타이를 맨 실타래 비서. 서류 검토와 숫자 확인을 맡아요." }
   ];
   var BY_ID = {};
   CHARS.forEach(function(c){ BY_ID[c.id] = c; });
@@ -1431,12 +1504,12 @@ footer .xmasline{display:block;letter-spacing:6px;margin-top:4px;color:#c9a34a;o
   /* 돌아다닐 목적지 (방 안의 빈 바닥) */
   var SPOTS = {
     hq:[{x:200,y:300},{x:300,y:318},{x:430,y:322}],
-    work:[{x:645,y:462},{x:792,y:462},{x:947,y:462},{x:660,y:662},{x:805,y:662},{x:960,y:662},{x:600,y:290},{x:880,y:292}],
-    middle:[{x:780,y:470},{x:610,y:700},{x:880,y:706},{x:1010,y:700}],
-    lounge:[{x:1078,y:250},{x:1150,y:242},{x:1200,y:250}],
-    meet:[{x:1155,y:352},{x:1430,y:378},{x:1255,y:545},{x:1180,y:520}],
-    archive:[{x:1100,y:800},{x:1250,y:772},{x:1380,y:780}],
-    lobby:[{x:210,y:770},{x:330,y:790},{x:450,y:800}],
+    work:[{x:645,y:462},{x:792,y:462},{x:947,y:462},{x:660,y:662},{x:805,y:662},{x:960,y:662},{x:600,y:290},{x:880,y:292},{x:700,y:470},{x:1020,y:470}],
+    middle:[{x:780,y:470},{x:610,y:700},{x:880,y:706},{x:1010,y:700},{x:700,y:700},{x:900,y:640}],
+    lounge:[{x:1078,y:250},{x:1150,y:242},{x:1200,y:250},{x:1120,y:255}],
+    meet:[{x:1155,y:352},{x:1430,y:378},{x:1255,y:545},{x:1180,y:520},{x:1310,y:470}],
+    archive:[{x:1100,y:800},{x:1250,y:772},{x:1380,y:780},{x:1200,y:800}],
+    lobby:[{x:210,y:770},{x:330,y:790},{x:450,y:800},{x:380,y:780},{x:250,y:800}],
     wait:[{x:296,y:492}]
   };
 
@@ -1477,7 +1550,7 @@ footer .xmasline{display:block;letter-spacing:6px;margin-top:4px;color:#c9a34a;o
   ];
 
   /* =====================================================
-     캐릭터별 개성 대사 — 1인당 10개, 모두 70개
+     캐릭터별 개성 대사 — 4본부 16인 × 각 20개 = 320개
      (공개 화면용: 실명·연락처·핸들·실제 번호는 넣지 않음)
   ===================================================== */
   var CHAR_CHAT = {
@@ -1492,7 +1565,17 @@ footer .xmasline{display:block;letter-spacing:6px;margin-top:4px;color:#c9a34a;o
       "회의 자료는 전날 밤에 미리 깔아 둡니다. 아침에 찾지 않게요 🗂️",
       "결정이 필요한 것만 골라 올릴게요. 나머지는 알아서 정리해 둡니다 ✍️",
       "창밖에 눈이 와도 일정은 흔들리지 않게 짜 뒀어요 ❄️",
-      "오늘 하루도 제가 앞에서 길을 열겠습니다. 뒤만 따라오세요 🚪"
+      "오늘 하루도 제가 앞에서 길을 열겠습니다. 뒤만 따라오세요 🚪",
+      "오늘 회의는 세 건, 그중 두 건은 제가 대신 듣고 요약해 둘게요 🗂️",
+      "16명이 한 사무실에서 움직이니 발소리만 들어도 일이 돌아가는 게 보입니다 👟",
+      "새로 온 아홉 분께는 층 안내부터 하나씩 알려 드리고 있어요 🧭",
+      "지시가 길게 오면 제가 한 줄로 줄여서 다시 확인합니다 ✍️",
+      "오늘은 결재보다 사람 챙기는 날로 잡았습니다. 커피부터 돌릴게요 ☕",
+      "회장님이 물어보실 만한 건 미리 답을 만들어 뒀습니다. 편하게 물으세요 ❓",
+      "일이 몰릴 땐 순서를 바꾸는 게 제일 빠른 해결이더군요 🔀",
+      "외부 본부와는 노션 보드로만 주고받습니다. 말이 새지 않게요 🤝",
+      "하루 끝에 다섯 줄 회고를 씁니다. 내일이 조금 가벼워집니다 📓",
+      "어려운 결정은 제가 대신하지 않습니다. 대신 재료를 다 갖다 놓습니다 ⚖️"
     ],
     /* 네이버페이 적립 · 로또·연금복권 · 당첨 확인 */
     mango: [
@@ -1505,7 +1588,17 @@ footer .xmasline{display:block;letter-spacing:6px;margin-top:4px;color:#c9a34a;o
       "포인트로 결제하면 현금은 그대로 남아요. 작아도 쌓이면 커요 🪙",
       "쿠폰함 열어 봤는데 쓸 만한 게 세 개 있어요. 곧 만료예요 ⏳",
       "복권은 사는 날을 정해 두면 안 흔들려요. 저는 금요일 담당입니다 🗓️",
-      "오늘도 알뜰하게, 한 푼도 안 새게 챙기겠습니다 🥭"
+      "오늘도 알뜰하게, 한 푼도 안 새게 챙기겠습니다 🥭",
+      "이번 주 적립은 91원이에요. 작지만 안 받는 것보다 낫죠 🪙",
+      "쿠폰 만료가 사흘 남았습니다. 오늘 쓰면 딱 좋아요 ⏳",
+      "금요일 복권은 미리 번호를 정해 둡니다. 고민 없이 사러 가죠 🎫",
+      "연금복권 두 장, 로또 한 장. 늘 같은 금액만 삽니다 🎈",
+      "당첨 확인은 조용한 아침에 해요. 소리 지르지 않게요 🤫",
+      "포인트로 산 커피가 제일 맛있더라고요. 공짜라서 그런가 봐요 ☕",
+      "이벤트 페이지는 즐겨찾기 대신 달력에 걸어 둡니다 📌",
+      "오늘 지출 0원. 이 기록이 며칠째인지 세고 있어요 🔢",
+      "쿠키는 하나만. 두 개 먹으면 적립 하나가 아깝더라고요 🍪",
+      "돈 버는 일보다 안 새는 일이 먼저예요. 그게 제 원칙입니다 💰"
     ],
     /* 메일·정보 정리 · 자료 조사 · 보고서 초안 */
     cherry: [
@@ -1518,7 +1611,17 @@ footer .xmasline{display:block;letter-spacing:6px;margin-top:4px;color:#c9a34a;o
       "모르는 건 모른다고 적어 뒀어요. 그게 제일 정확한 보고예요 ✍️",
       "찻잔이 식으면 생각이 정리돼요. 한 모금 더 하고 마저 볼게요 🍵",
       "비교표는 장단점 두 줄씩만. 결정은 회장님이 하시면 됩니다 ⚖️",
-      "자료는 폴더 하나에 모아 뒀어요. 찾느라 시간 쓰지 마세요 📚"
+      "자료는 폴더 하나에 모아 뒀어요. 찾느라 시간 쓰지 마세요 📚",
+      "메일 34통 중 답이 필요한 건 세 통뿐이었어요. 나머지는 정리했습니다 📬",
+      "이번 주 세계 뉴스는 세 줄로 줄여서 올렸습니다 🌍",
+      "출처가 하나뿐인 내용은 확인 필요로 표시해 뒀어요 🔎",
+      "보고서는 결론을 맨 앞에 씁니다. 바쁘시면 거기까지만 읽으셔도 돼요 📄",
+      "번역이 필요한 문서는 통째로 주세요. 문맥까지 살립니다 🌐",
+      "차가 식을 때까지가 제 집중 시간이에요. 그 사이에 초안 하나 🍵",
+      "숫자가 섞인 보고는 표로, 글로 풀 게 많으면 목록으로 나눕니다 📊",
+      "호두과자 두 개 남았습니다. 하나는 회장님 몫이에요 🥮",
+      "오늘은 오래된 메일함부터 훑었어요. 반년 묵은 것도 있더군요 🗂️",
+      "틀린 걸 발견하면 바로 말씀드립니다. 나중에 알면 더 곤란하니까요 ✍️"
     ],
     /* 꽃·생활 정보 · 메모 정리 · 데스크 지원 */
     aengdu: [
@@ -1531,7 +1634,17 @@ footer .xmasline{display:block;letter-spacing:6px;margin-top:4px;color:#c9a34a;o
       "메모장이랑 펜은 늘 같은 자리에 둬요. 찾는 시간이 아까워서요 ✏️",
       "겨울엔 손이 트니까 핸드크림 하나쯤 책상에 두세요 🧴",
       "정리하다 보면 중복된 할 일이 꼭 나와요. 그건 제가 지울게요 🧹",
-      "작은 일도 말해 주세요. 제가 제일 먼저 달려갈게요 🏃"
+      "작은 일도 말해 주세요. 제가 제일 먼저 달려갈게요 🏃",
+      "창가에 히아신스 하나 들여놨어요. 향이 은은합니다 🌷",
+      "메모지 색을 바꿔 봤어요. 급한 건 노랑, 나중은 하늘색이에요 📝",
+      "핸드크림 새로 놓았습니다. 손 트시기 전에 한 번 바르세요 🧴",
+      "다른 본부에서 뭐 필요한지 묻는 시간을 오후 두 시로 정했어요 🕑",
+      "실내 습도가 30%까지 떨어졌어요. 가습기 켜 둘게요 💧",
+      "우산 꽂이를 현관 옆으로 옮겼습니다. 나가실 때 편하시라고요 ☂️",
+      "메모 중에 겹치는 게 셋이나 있어서 하나로 합쳤어요 🧹",
+      "쿠키 반죽 해 뒀어요. 오후에 구우면 딱입니다 🍪",
+      "휴지와 커피 원두가 다음 주에 떨어질 것 같아요. 미리 적어 뒀습니다 🧾",
+      "작은 불편은 말해 주세요. 크게 되기 전에 치우는 게 제 일이에요 🫶"
     ],
     /* 음악·콘텐츠 · 가사 정리 · 수노/BGM */
     gamgyul: [
@@ -1544,7 +1657,17 @@ footer .xmasline{display:block;letter-spacing:6px;margin-top:4px;color:#c9a34a;o
       "곡 순서는 시작과 끝만 바꿔도 분위기가 확 달라져요 🔀",
       "플레이리스트는 계절마다 갈아 끼워요. 지금은 겨울 판입니다 ❄️",
       "녹음 들어 보시고 어색한 줄만 짚어 주세요. 제가 고칠게요 🎚️",
-      "오늘도 좋은 소리로 하루 채워 드릴게요 🍊"
+      "오늘도 좋은 소리로 하루 채워 드릴게요 🍊",
+      "새 BGM 후보 열 곡 들어 봤어요. 마지막 곡이 제일 좋더군요 🎧",
+      "가사에서 겨울이라는 말이 세 번 나오면 한 번만 남깁니다 🎤",
+      "오늘 세계 뉴스는 짧게, 대신 출처를 붙였습니다 🌍",
+      "녹음 파일 이름 규칙을 정했어요. 날짜_제목_버전 순입니다 🗂️",
+      "헤드폰 충전이 자주 모자라요. 케이블 하나 더 두면 좋겠습니다 🔌",
+      "새 곡 주제를 사무실의 오후로 잡으면 어떨까요 🎵",
+      "플레이리스트 순서를 바꿨어요. 시작은 밝게, 끝은 잔잔하게 🔀",
+      "초콜릿은 한 칸씩만. 상자째 두면 순식간이더라고요 🍫",
+      "음량이 갑자기 커지는 구간을 표시해 뒀습니다 🔉",
+      "소리가 좋으면 일도 잘 풀립니다. 오늘은 유난히 잘 풀리네요 🎶"
     ],
     /* 노션 협업 보드 · 시세 확인 · 조사 */
     kiwi: [
@@ -1557,7 +1680,17 @@ footer .xmasline{display:block;letter-spacing:6px;margin-top:4px;color:#c9a34a;o
       "숫자는 반올림하지 않고 그대로 적어요. 나중에 틀리면 곤란하니까요 🔢",
       "궁금한 종목 있으면 이름만 주세요. 오늘 흐름 정리해 드릴게요 📊",
       "나침반은 늘 책상 위에 있어요. 길 잃으면 제가 찾습니다 🧭",
-      "확인한 것과 추측은 꼭 나눠서 보고합니다 🥝"
+      "확인한 것과 추측은 꼭 나눠서 보고합니다 🥝",
+      "노션 보드에 이번 주 행이 다섯 개 늘었습니다. 빈칸은 없어요 📋",
+      "시세는 어제보다 조금 올랐습니다. 급한 움직임은 아니에요 📈",
+      "돋보기로 약관 작은 글씨까지 읽었습니다. 놓친 조항은 없어요 🔎",
+      "조사할 때는 공식 자료를 먼저 봅니다. 블로그는 그다음이에요 🧭",
+      "숫자는 단위까지 적습니다. 원인지 달러인지 헷갈리면 안 되니까요 🔢",
+      "삼성 AI 안경 소식 정리해 뒀어요. 국내 출시 일정은 아직입니다 👓",
+      "수상레저 면허 갱신 서류 목록 뽑아 뒀습니다. 순서대로 보시면 돼요 🚤",
+      "아몬드 초콜릿은 조사 끝나면 한 알. 규칙을 지키고 있습니다 🍫",
+      "보드에 올린 글은 각자 자기 행만 고치게 해 뒀어요 ✍️",
+      "확인한 것과 추측을 나눠 쓰는 게 제일 큰 원칙입니다 🥝"
     ],
     /* 일정 확인 · 서류 정리 · 따뜻한 머그컵 */
     hongsi: [
@@ -1570,7 +1703,224 @@ footer .xmasline{display:block;letter-spacing:6px;margin-top:4px;color:#c9a34a;o
       "확인 필요한 건 제가 미리 챙겨 둘게요. 회장님은 답만 하세요 ✅",
       "서류 사본은 한 부 더 떠 뒀어요. 원본은 제가 보관합니다 📎",
       "오늘 저녁 일정은 없어요. 마음 놓고 쉬셔도 됩니다 🌙",
-      "따뜻한 차 한 잔씩 돌리고 서류 마무리할게요 🍅"
+      "따뜻한 차 한 잔씩 돌리고 서류 마무리할게요 🍅",
+      "머그컵 두 잔째입니다. 오늘은 캐모마일로 바꿨어요 ☕",
+      "이번 주 일정은 벽에 붙여 뒀습니다. 지나가며 보세요 📅",
+      "서명할 서류 세 건, 책상 위 왼쪽에 놓았습니다 🖊️",
+      "이동 시간 15분씩 넣었어요. 촉박하게 잡으면 하루가 힘들어집니다 🚗",
+      "건강워치 기록은 밤 열한 시에 올립니다. 오늘도 빠짐없이요 ⌚",
+      "서류 사본은 스캔해서 폴더에 넣어 뒀습니다. 원본은 제가 보관해요 📎",
+      "기한이 지난 것 없이 한 장으로 정리했습니다 ✅",
+      "따뜻한 물 자주 드세요. 말로만 하면 잊으시더라고요 💧",
+      "호두과자는 전자레인지에 10초면 다시 따뜻해집니다 🥮",
+      "저녁 일정은 비워 뒀습니다. 푹 쉬세요 🌙"
+    ],
+    /* 부이 본부장 · 본부 총괄 · 노션 협업 */
+    colli: [
+      "부이 본부 콜리입니다. 물 위로 한 번 숨 고르고 시작하죠 🐳",
+      "우리 본부는 노션 보드에서 피클 본부와 쪽지를 주고받습니다 🤝",
+      "오늘은 시세 점검표를 새로 만들었어요. 칸이 넓어서 보기 좋습니다 📊",
+      "넥타이는 매일 같은 걸 맵니다. 고민 줄이는 방법이죠 👔",
+      "고래는 노래를 길게 부른다고 하더군요. 저는 회의록을 길게 씁니다 🎵",
+      "바다처럼 넓게 보되, 결정은 한 점으로 좁혀야 합니다 🧭",
+      "애플과 쿠키가 오늘 몫을 다 끝냈어요. 자랑해도 될까요 🍎",
+      "회장님 지시는 제가 먼저 읽고 우리 본부 몫을 떼어 냅니다 ✍️",
+      "물을 자주 마시라고 팀에 알렸습니다. 저부터 지키는 중이에요 💧",
+      "급한 일은 왕관을 잠깐 벗고 달려갑니다. 그게 본부장이죠 👑",
+      "이번 주 뉴스는 세 줄로 정리했습니다. 길게 쓰면 아무도 안 봐서요 🗞️",
+      "우리 셋이 한 줄로 서면 딱 고래 한 마리 길이입니다 🐋",
+      "노션 행 하나에는 한 일만 적습니다. 두 개 넣으면 나중에 헷갈려요 📋",
+      "오늘 점심은 김과 밥이었습니다. 바다 쪽이라 익숙한 맛이에요 🍙",
+      "부이 본부 방은 조금 좁지만 창이 커서 좋습니다 🪟",
+      "일이 끝나면 서류를 뒤집어 놓습니다. 내일 다시 볼 게 없다는 뜻이죠 📄",
+      "새로 온 분들이 많아졌으니 인사 순서를 정해 봤습니다 👋",
+      "실수는 빨리 말하는 게 낫습니다. 늦으면 물이 더 깊어져요 🌊",
+      "오늘은 조용한 하루입니다. 이런 날 정리해 두면 나중이 편해요 🧹",
+      "필요한 게 있으면 소리 내어 부르세요. 물속에서도 듣습니다 👂"
+    ],
+    /* 부이 비서 · 일정과 자료 정리 */
+    apple: [
+      "애플입니다. 태블릿 들고 다니며 일정 확인하는 게 제 하루예요 📱",
+      "머리 위 고래 모자는 제 트레이드마크예요. 오늘도 잘 붙어 있습니다 🐋",
+      "일정표를 새로 짰어요. 오전은 조사, 오후는 정리로 나눴습니다 🗓️",
+      "사과는 아침에 하나. 껍질째 먹으면 속이 편해요 🍎",
+      "노션 보드에 제 행을 올렸습니다. 빈칸 없이 채웠어요 ✅",
+      "회의 자료는 세 장을 넘기지 않습니다. 그 이상은 안 읽히더라고요 📄",
+      "콜리 본부장님이 시킨 일은 바로 목록에 적습니다 ✍️",
+      "태블릿 배터리가 20%예요. 충전기 어디 있나요 🔌",
+      "오늘은 추워서 손이 시립니다. 커피 대신 따뜻한 물로 🍵",
+      "조사하다 막히면 표를 만들어 봅니다. 빈칸이 답을 알려 줘요 📊",
+      "새 소식 중에 눈에 띄는 건 표시해 뒀습니다. 세 개예요 🔖",
+      "링크는 짧게, 설명은 한 줄. 이게 제가 지키는 형식입니다 🔗",
+      "쿠키가 옆에서 자꾸 뭘 먹자고 합니다. 참는 중이에요 🍪",
+      "사무실이 넓어서 걷는 거리가 은근합니다. 오늘 6천 걸음이에요 👟",
+      "일을 두 개씩 같이 하면 꼭 하나를 놓치더라고요. 하나씩 합니다 🎯",
+      "번역이 필요한 자료는 제가 맡을게요. 어색한 문장은 고쳐 드려요 🌐",
+      "오늘 오후엔 앉아서 정리만 했습니다. 이런 날이 좋아요 🧹",
+      "모르는 건 모른다고 적습니다. 그게 다음 사람에게 도움이 돼요 ✍️",
+      "고래 모자가 무거워서 목이 조금 아픕니다. 그래도 계속 씁니다 🐳",
+      "필요한 서류 있으면 말씀하세요. 제 태블릿에 다 있어요 📱"
+    ],
+    /* 부이 비서 · 회의 준비와 기록 */
+    cookie: [
+      "쿠키입니다. 수첩 한 권이면 하루가 정리됩니다 📒",
+      "회의 준비는 제가 합니다. 물, 필기구, 자료 순서로요 🥤",
+      "몸이 쿠키라 부스러기가 걱정되지만, 깨끗하게 다닙니다 🍪",
+      "주황 넥타이는 부이 본부 색이에요. 셋이 다 맞춰 맸습니다 👔",
+      "오늘 확인할 서류는 다섯 장. 방금 다 읽었습니다 ✅",
+      "머리 위 고래가 자꾸 미끄러져서 자세를 자주 고칩니다 🐋",
+      "노션 보드에 회의 메모를 옮겨 적었어요. 빠진 줄 없습니다 📋",
+      "일정이 겹치면 먼저 온 쪽을 살립니다. 규칙으로 정했어요 🗓️",
+      "간식은 오후 세 시로 정했습니다. 그 전엔 안 먹어요 🕒",
+      "서류에 표시할 때는 연필을 씁니다. 나중에 지울 수 있게요 ✏️",
+      "모르는 이름이 나오면 바로 물어봅니다. 넘겨짚지 않아요 ❓",
+      "오늘 시세 표를 새로 만들었는데 칸이 예쁘게 맞았어요 📊",
+      "회의실 의자를 정리했습니다. 등받이가 삐뚤어져 있었어요 🪑",
+      "쿠키인데 쿠키를 안 먹으니 이상하죠. 그래도 참습니다 🍪",
+      "부스러기 대신 메모를 남깁니다. 이게 제 방식이에요 📝",
+      "오늘은 세 번 놀랐습니다. 좋은 쪽으로요 ✨",
+      "장부는 하루에 한 번, 자기 전에 맞춥니다 🧾",
+      "필요한 것 있으면 수첩에 적어 두세요. 제가 챙깁니다 📒",
+      "이 사무실은 따뜻해서 좋습니다. 쿠키는 추위에 약하거든요 🔥",
+      "오늘 하루도 알차게 채웠습니다. 내일도 잘 부탁드려요 🙇"
+    ],
+    /* 키링 본부장 · 자격·서류 갱신 */
+    mochi: [
+      "모찌입니다. 열쇠고리에 매달린 채로도 일은 다 합니다 🔑",
+      "왕관은 본부장 표시예요. 작지만 무게가 있습니다 👑",
+      "노트북을 열면 하루가 시작됩니다. 오늘은 조사 두 건이에요 💻",
+      "키링 본부는 자격·서류 갱신을 맡습니다. 기한을 놓치면 안 되니까요 📅",
+      "뽁숭과 쿵떡이 오늘 몫을 반씩 나눠 맡았어요 🤝",
+      "열쇠고리라 몸은 작아 보여도 실력은 그대로입니다 💪",
+      "수상레저 면허 갱신 절차를 정리해 봤어요. 교육 이수 순서가 핵심입니다 🚤",
+      "건강워치 기록은 매일 밤 올라갑니다. 빠진 날이 없어요 ⌚",
+      "일이 많으면 목록을 종이에 씁니다. 화면보다 손이 빨라요 ✍️",
+      "노션 보드에 우리 본부 행을 만들었어요. 이제 각자 채웁니다 📋",
+      "왕관이 걸리적거려도 벗지 않습니다. 책임의 표시니까요 👑",
+      "오늘은 서류 세 통을 검토했습니다. 하나는 다시 받아야 해요 📄",
+      "작은 몸으로 돌아다니면 다들 못 보고 지나칠 때가 있어요 🚶",
+      "매달린 채로 잠들면 어깨가 아픕니다. 그래도 좋아요 😴",
+      "새 규정이 나오면 제일 먼저 읽습니다. 팀에 알려야 하니까요 📌",
+      "오늘 간식은 찹쌀떡이에요. 쿵떡이 좋아할 것 같네요 🍡",
+      "업무는 나누되 책임은 제가 집니다. 본부장이니까요 ⚖️",
+      "오늘 하루 열두 번쯤 고개를 끄덕였습니다. 다 좋은 소식이었어요 🙂",
+      "필요한 서류가 있으면 말씀하세요. 제 목록에 다 있어요 🗂️",
+      "내일은 조금 더 일찍 시작해 볼게요. 아침이 조용해서 좋습니다 🌅"
+    ],
+    /* 키링 비서 · 신청서와 서류 정리 */
+    bboksung: [
+      "뽁숭입니다. 복숭아라서 그런지 겨울엔 몸이 잘 굳어요 🍑",
+      "수첩에 오늘 할 일을 다섯 개 적었습니다. 지금 셋 끝냈어요 ✍️",
+      "열쇠고리 고리가 자꾸 책상에 걸립니다. 조심조심 다녀요 🔑",
+      "서류 정리는 종류보다 날짜 순서가 편하더라고요 📅",
+      "모찌 본부장님 지시를 받으면 바로 첫 줄부터 적습니다 📝",
+      "오늘은 자격증 사본을 스캔했습니다. 원본은 봉투에 넣어 뒀어요 📎",
+      "노션 보드에 제 행을 채웠어요. 짧게, 대신 정확하게 ✅",
+      "추운 날엔 손난로 하나가 큰 힘이 됩니다 🔥",
+      "말이 느린 편이라 정리해서 말합니다. 오해가 줄어요 🗣️",
+      "잎사귀가 하나 붙어 있는데 떨어질까 늘 걱정입니다 🍃",
+      "쿵떡이랑 서류를 나눠 맡았어요. 저는 신청서 쪽입니다 📄",
+      "확인할 게 있으면 두 번 봅니다. 한 번은 부족하더라고요 👀",
+      "오늘 점심은 따뜻한 국물이었어요. 몸이 녹는 느낌입니다 🍲",
+      "일이 끝나면 수첩을 덮고 5분 쉽니다. 그게 습관이 됐어요 ⏸️",
+      "모르는 건 물어보는 게 제일 빠릅니다. 혼자 하면 더 느려요 🙋",
+      "오늘 아침엔 사무실이 조용했어요. 다들 늦게 온 것 같아요 🤫",
+      "필요한 서류가 있으면 미리 말해 주세요. 찾는 데 시간이 걸려요 🗂️",
+      "복숭아는 겨울에 없지만 저는 늘 있습니다 🍑",
+      "작은 일도 끝내고 나면 뿌듯합니다. 오늘은 네 개 끝냈어요 ✨",
+      "내일도 차근차근 하겠습니다. 서두르면 꼭 틀리더라고요 🐢"
+    ],
+    /* 키링 비서 · 기한과 기록 */
+    kkungtteok: [
+      "쿵떡입니다. 연필 하나로 하루를 기록합니다 ✏️",
+      "적어 두면 잊지 않아요. 머리보다 종이가 정확합니다 📄",
+      "열쇠고리라 몸은 작지만 걸음은 빠릅니다 🏃",
+      "민트색이 제 색이에요. 사무실에서 제일 차분한 색이죠 🌿",
+      "오늘은 신청서에 들어갈 항목을 다 채워 뒀습니다 ✅",
+      "연필은 무딘 게 좋아요. 눌러 써도 종이가 안 상해요 ✏️",
+      "모찌 본부장님이 시킨 목록을 순서대로 지우고 있습니다 🧾",
+      "노션 보드에 마감일을 꼭 적습니다. 날짜 없는 일은 안 끝나요 📅",
+      "일이 많을 땐 5분씩 나눠 합니다. 그러면 끝이 보여요 ⏱️",
+      "오늘 서류 두 장을 다시 썼습니다. 글씨가 마음에 안 들었어요 ✍️",
+      "추울 땐 손을 비비며 걷습니다. 그게 제 난방이에요 🧤",
+      "뽁숭이랑 서류를 나눠 봤는데 순조롭습니다 🤝",
+      "확인은 소리 내어 읽습니다. 그러면 오타가 보여요 📖",
+      "오늘 간식은 떡이에요. 이름처럼 되고 싶어서 자주 먹습니다 🍡",
+      "사무실 바닥이 넓어서 걷기 좋아요. 다만 조금 미끄럽습니다 🧹",
+      "실수는 바로 고칩니다. 감추면 두 배가 되더라고요 ⚠️",
+      "새 일을 받으면 먼저 기한을 묻습니다. 그래야 순서가 정해져요 ❓",
+      "오늘은 조용히 앉아 정리만 했습니다. 이런 날도 필요해요 🙂",
+      "필요한 양식이 있으면 말씀하세요. 제 종이에 다 있어요 🗂️",
+      "내일 아침엔 연필을 새로 깎아 두겠습니다 ✏️"
+    ],
+    /* 메타 팀장 · AI 소식 조사·검수 */
+    buksil: [
+      "북실입니다. 실타래라서 그런지 엉킨 일을 푸는 게 특기예요 🧶",
+      "안경을 썼더니 작은 글씨가 잘 보입니다. 검수할 때 큰 도움이에요 👓",
+      "메타 본부는 AI 쪽 소식을 맡습니다. 오늘은 안경 소식이 있었어요 🤖",
+      "삼성 AI 안경은 아직 국내 출시 전이라는 말만 확인했습니다 👓",
+      "방패 배지는 품질 표시예요. 확인 안 한 건 내보내지 않습니다 🛡️",
+      "보숨과 뚠실이 조사와 검수를 나눠 맡았어요. 손발이 맞습니다 🤝",
+      "실이 엉키면 끝을 찾아 천천히 풉니다. 일도 똑같아요 🧵",
+      "AI 도구는 세 개까지만 씁니다. 넷을 넘으면 관리가 안 돼요 🧰",
+      "오늘 노션 보드에 메타 본부 행을 세 개 올렸습니다 📋",
+      "태블릿에 원문을 띄워 두고 요약합니다. 원문 확인이 먼저예요 📱",
+      "확인한 것과 추측을 나눠 적습니다. 이게 검수의 기본이죠 ✍️",
+      "실타래라 몸이 둥글지만 앉으면 자리가 딱 맞습니다 🪑",
+      "새 도구가 나오면 일주일은 지켜봅니다. 반짝이는 건 금방 사라져요 ⏳",
+      "팀에 물어볼 게 있으면 한 번에 모아 묻습니다. 덜 방해되니까요 ❓",
+      "오늘은 오래된 자료 두 개를 버릴지 정했어요. 둘 다 버립니다 🗑️",
+      "안경이 흐려지면 닦습니다. 흐린 채로 판단하면 틀려요 👓",
+      "겨울엔 정전기가 심합니다. 실타래라 더 그렇네요 ⚡",
+      "좋은 소식은 짧게, 나쁜 소식은 자세히 전합니다 📣",
+      "오늘 하루 여섯 건 확인했습니다. 그중 둘은 다시 봐야 해요 🔍",
+      "내일은 조금 더 단단하게 엮어 보겠습니다 🧶"
+    ],
+    /* 메타 비서 · 조사와 비교표 */
+    bosum: [
+      "보숨입니다. 구름 같은 색이라 조용한 자리에 잘 어울려요 ☁️",
+      "수첩에 오늘 확인할 것만 적습니다. 다섯 개예요 📒",
+      "실타래라서 실을 자주 떼어 냅니다. 미안해요 🧶",
+      "AI 소식은 하루에 한 번만 봅니다. 너무 많이 보면 헷갈려요 🤖",
+      "북실 팀장님 검수 전에 제가 한 번 더 봅니다 👀",
+      "노션 보드에 정리한 내용을 올렸어요. 짧게 썼습니다 ✅",
+      "오늘은 안경 비교표를 만들었습니다. 무게와 배터리 위주로요 👓",
+      "말수가 적은 편이지만 필요한 말은 합니다 🗣️",
+      "겨울엔 실이 자꾸 엉킵니다. 손이 건조해서 그런가 봐요 🧤",
+      "일은 작게 나눠서 합니다. 한 번에 하면 실이 엉켜요 🧵",
+      "확인하지 않은 건 올리지 않습니다. 그게 제 원칙이에요 🛡️",
+      "오늘 점심은 따뜻한 차와 샌드위치. 가볍게 먹었어요 🥪",
+      "뚠실이 정리한 서류를 제가 한 번 더 봤습니다. 깔끔했어요 ✨",
+      "새 소식이 많아도 결론은 한 줄입니다. 그 한 줄을 찾습니다 🔎",
+      "오늘은 세 건 확인하고 두 건은 보류했습니다 ⏸️",
+      "실이 길어서 걷다 보면 발에 걸립니다. 조심조심 다녀요 🚶",
+      "필요한 자료 있으면 말씀하세요. 제 수첩에 다 적혀 있어요 📒",
+      "조용한 하루였습니다. 이런 날이 제일 좋아요 🙂",
+      "내일은 조금 더 일찍 와서 자리를 정리하겠습니다 🧹",
+      "오늘도 무사히 끝났습니다. 다행이에요 ☁️"
+    ],
+    /* 메타 비서 · 서류 검토와 숫자 확인 */
+    ttunsil: [
+      "뚠실입니다. 넥타이는 남색으로 고정입니다 👔",
+      "메타 본부 서류는 제가 맡습니다. 종이를 들고 다녀요 📄",
+      "실타래라서 서류가 자꾸 미끄러집니다. 그래도 괜찮아요 🧶",
+      "오늘은 AI 관련 기사 다섯 개를 읽고 셋만 남겼습니다 🗞️",
+      "확인한 건 표시해 둡니다. 나중에 누가 봐도 알 수 있게요 ✅",
+      "북실 팀장님 지시는 첫 줄이 핵심입니다. 거기부터 봅니다 🎯",
+      "노션 보드에 제 행을 올렸어요. 기한도 같이 적었습니다 📅",
+      "검수는 두 번 합니다. 한 번은 읽고, 한 번은 숫자만 봅니다 🔢",
+      "오늘 안경 얘기가 자주 나왔어요. 다들 궁금한가 봐요 👓",
+      "실이 라일락색이라 사무실에서 눈에 잘 띕니다 💜",
+      "서류는 오른쪽 위에 날짜를 씁니다. 그래야 순서가 잡혀요 📆",
+      "급한 일은 소리 내어 알립니다. 조용히 하면 놓쳐요 📣",
+      "오늘은 세 통을 검토했고 한 통은 반려했습니다 📄",
+      "말할 때 결론부터 말합니다. 서론은 생략하는 편이에요 🗣️",
+      "겨울엔 종이가 자꾸 말아 올라서 펴 두고 씁니다 📌",
+      "보숨이 정리한 목록을 제가 확인했습니다. 틀린 곳 없었어요 👀",
+      "일이 끝나면 책상을 비웁니다. 내일이 가벼워져요 🧹",
+      "오늘은 조용했지만 확인할 건 많았습니다 🙂",
+      "필요한 서류 있으면 이름만 말해 주세요. 제가 찾아 드려요 🗂️",
+      "내일은 넥타이를 바꿔 볼까 합니다. 기분 전환으로요 👔"
     ]
   };
 
@@ -1739,8 +2089,9 @@ footer .xmasline{display:block;letter-spacing:6px;margin-top:4px;color:#c9a34a;o
     el.className = "ch idle";
     el.setAttribute("data-who", c.id);
     el.style.setProperty("--w", c.size);
+    el.style.setProperty("--s", c.sc || 1);
     el.innerHTML =
-      '<div class="sp"><img src="assets/clay3d/sprites/' + c.id + '.png" alt="' + esc(c.name) + ' 3D 클레이 피규어" /></div>' +
+      '<div class="sp"><img src="' + spriteSrc(c) + '" alt="' + esc(c.name) + ' 3D 클레이 피규어" /></div>' +
       '<div class="nm"><span class="lt" style="background:' + c.color + '">' + c.let + '</span>' + esc(c.name) + '</div>';
     el.addEventListener("click", function(ev){ ev.stopPropagation(); openChar(c.id); });
     charsBox.appendChild(el);
@@ -1785,7 +2136,7 @@ footer .xmasline{display:block;letter-spacing:6px;margin-top:4px;color:#c9a34a;o
     if (!rt.bbEl || !rt.bubble) return;
     var sw = stage.clientWidth, sh = stage.clientHeight;
     var sx = view.tx + rt.x * view.k;
-    var sy = view.ty + (rt.y - rt.def.size - 8) * view.k;
+    var sy = view.ty + (rt.y - (rt.def.size * (rt.def.sc || 1)) - 8) * view.k;
     var w = rt.bbEl.offsetWidth || 120, h = rt.bbEl.offsetHeight || 34;
     var below = sy - h < 4;
     rt.bbEl.classList.toggle("below", below);
@@ -1844,9 +2195,11 @@ footer .xmasline{display:block;letter-spacing:6px;margin-top:4px;color:#c9a34a;o
   var ZONE_NODE = { hq:"hq", work:"corrM", middle:"botM", lounge:"lounge", meet:"meet", archive:"arch", lobby:"lobby", wait:"wait" };
   function nodeOf(zone){ return ZONE_NODE[zone] || "corrM"; }
 
+  /* 방 크기별로 고르는 횟수를 달리해 16명이 한 곳에 몰리지 않게 해요 */
+  var SPOT_KEYS = ["hq","work","work","work","middle","middle","middle","lounge","meet","meet","archive","archive","lobby","lobby","wait"];
   function pickSpot(rt){
-    var keys = Object.keys(SPOTS), best = null;
-    for (var tryN = 0; tryN < 10; tryN++){
+    var keys = SPOT_KEYS, best = null;
+    for (var tryN = 0; tryN < 18; tryN++){
       var k = keys[Math.floor(Math.random()*keys.length)];
       var arr = SPOTS[k];
       var s = arr[Math.floor(Math.random()*arr.length)];
@@ -1855,7 +2208,7 @@ footer .xmasline{display:block;letter-spacing:6px;margin-top:4px;color:#c9a34a;o
         if (!rt || o.id === rt.def.id) return false;
         var ro = chars[o.id];
         if (!ro) return false;
-        return Math.hypot(ro.x - s.x, ro.y - s.y) < 96;
+        return Math.hypot(ro.x - s.x, ro.y - s.y) < 132;
       });
       if (!crowded) return best;
     }
@@ -1864,7 +2217,8 @@ footer .xmasline{display:block;letter-spacing:6px;margin-top:4px;color:#c9a34a;o
 
   function startWalk(rt, target){
     var from = rt.node, to = target.node;
-    var nodes = route(from, to).map(function(n){ return NODES[n]; });
+    var jit = function(){ return (Math.random() * 2 - 1) * 14; };
+    var nodes = route(from, to).map(function(n){ var p = NODES[n]; return p ? { x:p.x + jit(), y:p.y + jit() } : null; });
     rt.path = nodes.filter(Boolean).concat([target.spot]);
     rt.node = to;
     rt.moving = true;
@@ -1904,7 +2258,7 @@ footer .xmasline{display:block;letter-spacing:6px;margin-top:4px;color:#c9a34a;o
             rt.moving = false;
             rt.el.classList.remove("walk");
             rt.el.classList.add("idle");
-            rt.wait = now + 2600 + Math.random()*9000;
+            rt.wait = now + 5200 + Math.random()*11000;
           }
         } else {
           var s = Math.min(dist, sp * dt);
@@ -2127,14 +2481,15 @@ footer .xmasline{display:block;letter-spacing:6px;margin-top:4px;color:#c9a34a;o
     var c = BY_ID[id], rt = chars[id];
     if (!c || !rt) return;
     currentWho = id;
-    $("#sheetImg").src = "assets/clay3d/sprites/" + id + ".png";
+    $("#sheetImg").src = spriteSrc(c);
     $("#sheetImg").alt = c.name + " 3D 클레이 피규어";
     $("#sheetTitle").textContent = c.let + " " + c.name;
     $("#sheetSub").textContent = c.role + " · " + c.props;
     var st = statusOf(id);
-    var nowTask = (DATA && DATA.staff && DATA.staff[id] && DATA.staff[id].currentTask) || "협업 대기 중";
+    var nowTask = (DATA && DATA.staff && DATA.staff[id] && DATA.staff[id].currentTask)
+      || (c.hq && c.hq !== "pickle" ? "노션 협업 보드 확인 중" : "협업 대기 중");
     var lv = liveFor(id);
-    var talk = rt.bubble ? rt.bubble.text : (c.name + "는 지금 " + (rt.moving ? "사무실을 돌아다니는 중이에요." : "자리에서 쉬는 중이에요."));
+    var talk = rt.bubble ? rt.bubble.text : (c.name + josa(c.name, "은", "는") + " 지금 " + (rt.moving ? "사무실을 돌아다니는 중이에요." : "자리에서 쉬는 중이에요."));
     $("#sheetBody").innerHTML =
       '<div class="kv"><b>지금 상태</b><span><span class="st ' + st.k + '">' + esc(st.t) + '</span></span></div>' +
       '<div class="kv"><b>하는 일</b><span>' + esc(lv ? lv.text : nowTask) + '</span></div>' +
@@ -2241,16 +2596,39 @@ footer .xmasline{display:block;letter-spacing:6px;margin-top:4px;color:#c9a34a;o
   /* =====================================================
      status.json 동기화 + 렌더
   ===================================================== */
+  /* 외부 본부 id → 오피스 캐릭터 id (미니 스프라이트 3개 겹치기) */
+  var EXT_MEMBERS = { buoy:["colli","apple","cookie"], keyring:["mochi","bboksung","kkungtteok"], meta:["buksil","bosum","ttunsil"] };
+  function extFaces(o){
+    var ids = EXT_MEMBERS[o.id] || [];
+    if (!ids.length) return '<div class="sc-ext"><span style="font-size:22px">🏢</span></div>';
+    return '<div class="sc-ext">' + ids.map(function(id){
+      var c = BY_ID[id];
+      if (!c) return "";
+      return '<img src="' + spriteSrc(c) + '" alt="' + esc(c.name) + '" title="' + esc(c.name) + '" />';
+    }).join("") + '</div>';
+  }
+
   function orderStaff(){
     var s = DATA && DATA.staff ? DATA.staff : {};
     return Object.keys(s).sort(function(a,b){ return (s[a].order||99) - (s[b].order||99); });
   }
+  /* status.json에 외부 9인이 함께 들어 있어도, 위 카드는 피클 본부 7명만 그려요.
+     외부 9인은 아래 '외부 비서실' 본부 카드에서 그립니다. */
+  function isPickle(id){
+    var s = DATA && DATA.staff && DATA.staff[id];
+    return !(s && s.hq && s.hq !== "pickle");
+  }
+  function extStaffCount(){
+    var s = DATA && DATA.staff ? DATA.staff : {};
+    return Object.keys(s).filter(function(id){ return !isPickle(id); }).length;
+  }
 
   function renderStaff(){
     var s = DATA && DATA.staff ? DATA.staff : {};
-    var ids = orderStaff();
+    var ids = orderStaff().filter(isPickle);
     $("#staffCount").textContent = ids.length + "명";
-    $("#chipStaff").textContent = ids.length;
+    var extN = extStaffCount() || ((DATA && DATA.externalOffices) ? 9 : 0);
+    $("#chipStaff").textContent = ids.length + extN;
     if (!ids.length){
       $("#staffList").innerHTML = '<div class="empty">명단을 불러오지 못했어요.</div>';
       return;
@@ -2259,7 +2637,7 @@ footer .xmasline{display:block;letter-spacing:6px;margin-top:4px;color:#c9a34a;o
       var st = s[id], c = BY_ID[id];
       var k = st.status === "작업중" ? "work" : st.status === "완료" ? "done" : "idle";
       return '<div class="staffcard">' +
-        '<img src="assets/clay3d/sprites/' + id + '.png" alt="" />' +
+        '<img src="' + spriteSrc(c) + '" alt="" />' +
         '<div class="sc-b"><div class="sc-n">' + (c ? '<span class="let">' + c.let + '</span>' : '') +
           esc(st.name || id) + '</div>' +
           '<div class="sc-r">' + esc(st.role || "") + '</div>' +
@@ -2273,7 +2651,7 @@ footer .xmasline{display:block;letter-spacing:6px;margin-top:4px;color:#c9a34a;o
     } else {
       $("#externalList").innerHTML = ext.map(function(o){
         var mem = (o.members || o.staff || []).map(function(m){ return esc(m.name || m); }).join(" · ");
-        return '<div class="staffcard"><div style="width:52px;height:52px;flex:none;display:grid;place-items:center;font-size:22px;background:#f3ecdd;border-radius:14px">🏢</div>' +
+        return '<div class="staffcard">' + extFaces(o) +
           '<div class="sc-b"><div class="sc-n">' + esc(o.name || o.title || "외부 본부") + '</div>' +
           '<div class="sc-r">' + mem + '</div>' +
           '<div class="sc-t">' + esc(o.note || "노션 AI 협업 보드로 함께 일해요") + '</div></div>' +
@@ -2630,7 +3008,7 @@ footer .xmasline{display:block;letter-spacing:6px;margin-top:4px;color:#c9a34a;o
   var ovEl = $("#officeView"), orgEl = $("#orgWrap");
 
   /* 조직도 — 4본부 16인 (공개 화면: 번호·핸들 없이) */
-  var ORG_PICKLE = CHARS.map(function(c){
+  var ORG_PICKLE = CHARS.filter(function(c){ return c.hq === "pickle"; }).map(function(c){
     return { n:c.name, r:(c.lead ? "비서실장" : (c.role.split("·")[1] || "").trim()), let:c.let, c:c.color, b:(c.lead ? 1 : 2) };
   });
   var ORG_BUI = [
