@@ -1392,6 +1392,13 @@ footer .xmasline{display:block;letter-spacing:6px;margin-top:4px;color:#c9a34a;o
   var STATUS_URL = "./status.json";
   var SPRITE_BASE = "assets/clay3d/";
   function spriteSrc(c){ return SPRITE_BASE + ((c && c.img) || ("sprites/" + (c && c.id) + ".png")); }
+  /* 받침 유무에 따라 조사를 골라요 (받침 있으면 withB, 없으면 withNoB) */
+  function josa(str, withB, withNoB){
+    var t = String(str || "").replace(/\s+$/, "");
+    var ch = t.charCodeAt(t.length - 1);
+    if (!(ch >= 0xAC00 && ch <= 0xD7A3)) return withNoB;
+    return ((ch - 0xAC00) % 28) ? withB : withNoB;
+  }
 
   /* =====================================================
      직원 정의 — 4본부 16인 (피클 7 · 부이 3 · 키링 3 · 메타 3)
@@ -2497,7 +2504,7 @@ footer .xmasline{display:block;letter-spacing:6px;margin-top:4px;color:#c9a34a;o
     var nowTask = (DATA && DATA.staff && DATA.staff[id] && DATA.staff[id].currentTask)
       || (c.hq && c.hq !== "pickle" ? "노션 협업 보드 확인 중" : "협업 대기 중");
     var lv = liveFor(id);
-    var talk = rt.bubble ? rt.bubble.text : (c.name + "는 지금 " + (rt.moving ? "사무실을 돌아다니는 중이에요." : "자리에서 쉬는 중이에요."));
+    var talk = rt.bubble ? rt.bubble.text : (c.name + josa(c.name, "은", "는") + " 지금 " + (rt.moving ? "사무실을 돌아다니는 중이에요." : "자리에서 쉬는 중이에요."));
     $("#sheetBody").innerHTML =
       '<div class="kv"><b>지금 상태</b><span><span class="st ' + st.k + '">' + esc(st.t) + '</span></span></div>' +
       '<div class="kv"><b>하는 일</b><span>' + esc(lv ? lv.text : nowTask) + '</span></div>' +
