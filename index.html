@@ -4,17 +4,21 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="robots" content="noindex, nofollow" />
-<meta name="theme-color" content="#101a17" />
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ctext y='52' font-size='52'%3E%F0%9F%8E%84%3C/text%3E%3C/svg%3E" />
-<title>굴비 비서실 · 3D 클레이 오피스</title>
+<meta name="theme-color" content="#241512" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ctext y='52' font-size='52'%3E%F0%9F%8C%85%3C/text%3E%3C/svg%3E" />
+<title>굴비 비서실 · 2027 새해맞이 3D 클레이 오피스</title>
 <style>
 :root{
   --cream:#fffaf1; --cream2:#fdf3e3; --ink:#2c231c; --ink2:#6d5c4c; --line:#ecdfca;
   --gold:#d4af37; --navy:#14213d; --pine:#0f3d2e; --red:#c0392b;
-  --page:radial-gradient(120% 90% at 50% 0%,#1b2b25 0%,#101a17 55%,#0a1210 100%);
-  --stagebg:#0a1210;
+  --page:radial-gradient(120% 90% at 50% 0%,#4a2c22 0%,#241512 52%,#120b0a 100%);
+  --stagebg:#120b0a;
   --card:#fffaf1; --cardink:#2c231c; --cardline:#ecdfca;
-  --accent:#c9a34a; --accent2:#2f6b52;
+  --accent:#e2b660; --accent2:#b3543f;
+}
+body[data-skin="newyear"]{
+  --page:radial-gradient(120% 90% at 50% 0%,#4a2c22 0%,#241512 52%,#120b0a 100%);
+  --stagebg:#120b0a; --accent:#e2b660; --accent2:#b3543f;
 }
 body[data-skin="pastel"]{
   --page:radial-gradient(120% 90% at 50% 0%,#fdf6ea 0%,#f4e9d8 55%,#e9dcc6 100%);
@@ -51,14 +55,15 @@ body[data-skin="pastel"] .badge{background:rgba(255,255,255,.7);border-color:#ea
 body[data-skin="pastel"] .badge b{color:#3b2f24}
 body[data-skin="pastel"] .badge .bd-day{color:#8a7a63}
 
-/* ---------- christmas ribbon ---------- */
+/* ---------- new year ribbon ---------- */
 .xmasbar{display:flex;align-items:center;gap:9px;padding:9px 14px;border-radius:14px;margin-bottom:8px;
-  background:linear-gradient(100deg,#a01f2b,#c0392b 45%,#8e1d2a);color:#fff6ea;font-size:12.5px;
-  box-shadow:0 8px 22px rgba(120,20,30,.35), inset 0 1px 0 rgba(255,255,255,.25)}
-.xmasbar .x-line{flex:1;height:1px;background:linear-gradient(90deg,rgba(255,255,255,.55),rgba(255,255,255,0))}
-.xmasbar b{letter-spacing:.4px}
-.xmasbar .x-d{font-weight:800;letter-spacing:.5px;color:#ffe9a8;font-variant-numeric:tabular-nums}
+  background:linear-gradient(100deg,#5e2320 0%,#a8452f 42%,#c9963f 78%,#8a3a2e 100%);color:#fff7e6;font-size:12.5px;
+  box-shadow:0 8px 22px rgba(140,70,30,.38), inset 0 1px 0 rgba(255,236,190,.35)}
+.xmasbar .x-line{flex:1;height:1px;background:linear-gradient(90deg,rgba(255,236,190,.6),rgba(255,236,190,0))}
+.xmasbar b{letter-spacing:.4px;text-shadow:0 1px 6px rgba(90,30,10,.45)}
+.xmasbar .x-d{font-weight:800;letter-spacing:.5px;color:#ffe9a8;font-variant-numeric:tabular-nums;text-shadow:0 1px 6px rgba(90,30,10,.5);white-space:nowrap}
 .xmasbar .x-em{font-size:14px}
+body[data-skin="pastel"] .xmasbar{box-shadow:0 8px 20px rgba(160,90,50,.25), inset 0 1px 0 rgba(255,236,190,.45)}
 
 /* ---------- skin bar ---------- */
 .skinbar{display:flex;align-items:center;gap:7px;margin-bottom:9px;overflow-x:auto;padding:2px;scrollbar-width:none}
@@ -127,11 +132,12 @@ body[data-skin="pastel"] .chip{background:rgba(255,255,255,.75);border-color:#e6
 .map .bgimg.on{opacity:1}
 .map.shake{animation:none}
 
-/* snow */
-.snow{position:absolute;inset:0;pointer-events:none;overflow:hidden;opacity:.9;transition:opacity .5s}
+/* new year sparkle · gold / cream / soft coral confetti-bokeh */
+.snow{position:absolute;inset:0;pointer-events:none;overflow:hidden;opacity:.92;transition:opacity .5s}
 body[data-skin="pastel"] .snow{opacity:0}
-.flake{position:absolute;top:-6%;border-radius:50%;background:rgba(255,255,255,.85);filter:blur(.3px);
+.flake{position:absolute;top:-6%;border-radius:50%;background:var(--fc,#f3d27a);box-shadow:0 0 8px var(--fg,rgba(243,210,122,.55));filter:blur(.2px);
   animation:fall linear infinite}
+.flake.sq{border-radius:2px;box-shadow:none}
 @keyframes fall{0%{transform:translate3d(0,-40px,0) rotate(0)}100%{transform:translate3d(26px,1080px,0) rotate(220deg)}}
 
 /* logo plates */
@@ -552,7 +558,7 @@ textarea{resize:vertical}
 .acts button.pri{background:#2f4a3c;color:#fff6e2;border-color:#2f4a3c}
 
 footer{text-align:center;font-size:10.5px;color:#a8977a;margin-top:18px;line-height:1.7}
-footer .xmasline{display:block;letter-spacing:6px;margin-top:4px;color:#c9a34a;opacity:.7}
+footer .xmasline{display:block;letter-spacing:6px;margin-top:4px;color:#e2b660;opacity:.75}
 
 @media (max-width:640px){
   body{padding:8px 8px 28px}
@@ -814,14 +820,14 @@ footer .xmasline{display:block;letter-spacing:6px;margin-top:4px;color:#c9a34a;o
 }
 </style>
 </head>
-<body data-skin="xmas">
+<body data-skin="newyear">
 <div class="app">
 
   <header class="hd">
     <div class="avatar" aria-hidden="true">🐟</div>
     <div>
-      <h1>굴비 비서실 <span aria-hidden="true">🎄</span></h1>
-      <p class="sub"><span class="dot"></span>굴비 회장님 전용 · 3D 클레이 오피스</p>
+      <h1>굴비 비서실 <span aria-hidden="true">🎆</span></h1>
+      <p class="sub"><span class="dot"></span>굴비 회장님 전용 · 2027 새해맞이 3D 클레이 오피스</p>
     </div>
     <div class="badge" title="실시간 시계">
       <b id="clockTime">--:--:--</b>
@@ -829,20 +835,20 @@ footer .xmasline{display:block;letter-spacing:6px;margin-top:4px;color:#c9a34a;o
     </div>
   </header>
 
-  <div class="xmasbar" aria-label="크리스마스 카운트다운">
-    <span class="x-em" aria-hidden="true">🎄</span>
-    <b>메리 크리스마스</b>
+  <div class="xmasbar" aria-label="2027 새해 카운트다운">
+    <span class="x-em" aria-hidden="true">🌅</span>
+    <b>HAPPY NEW YEAR 2027 · 굴비 비서실 새해맞이</b>
     <span class="x-line" aria-hidden="true"></span>
-    <span class="x-d" id="xmasCount">D-25</span>
-    <span class="x-em" aria-hidden="true">🎁</span>
+    <span class="x-d" id="xmasCount">D-1</span>
+    <span class="x-em" aria-hidden="true">🎆</span>
   </div>
 
   <nav class="skinbar" aria-label="배경 스킨">
     <span class="sb-k">SKIN</span>
-    <button class="skinbtn" id="autoSkinBtn" aria-pressed="false" title="낮·밤에 맞춰 스킨을 자동으로 바꿔요">🌓 자동<span class="sb-auto" id="autoBand" hidden>(밤)</span></button>
-    <button class="skinbtn on" data-skin-btn="xmas" aria-pressed="true">🎄 크리스마스</button>
+    <button class="skinbtn" id="autoSkinBtn" aria-pressed="false" title="낮·밤에 맞춰 스킨을 자동으로 바꿔요 (06:00~17:59 새해맞이 · 18:00~05:59 새해 밤)">🌓 자동<span class="sb-auto" id="autoBand" hidden>(밤)</span></button>
+    <button class="skinbtn on" data-skin-btn="newyear" aria-pressed="true">🌅 새해맞이</button>
     <button class="skinbtn" data-skin-btn="pastel" aria-pressed="false">☀️ 파스텔 클레이</button>
-    <button class="skinbtn" data-skin-btn="night" aria-pressed="false">🌙 다크 나이트</button>
+    <button class="skinbtn" data-skin-btn="night" aria-pressed="false">✨ 새해 밤</button>
   </nav>
 
   <nav class="tabs" role="tablist" aria-label="비서실 메뉴">
@@ -876,9 +882,9 @@ footer .xmasline{display:block;letter-spacing:6px;margin-top:4px;color:#c9a34a;o
 
       <div class="stage" id="stage">
         <div class="map" id="map">
-          <img class="bgimg on" data-skin-img="xmas" src="assets/clay3d/bg-xmas.jpg" alt="크리스마스 클레이 오피스" />
+          <img class="bgimg on" data-skin-img="newyear" src="assets/clay3d/bg-newyear.jpg" alt="2027 새해맞이 클레이 오피스" />
           <img class="bgimg" data-skin-img="pastel" src="assets/clay3d/bg-pastel.jpg" alt="파스텔 클레이 오피스" />
-          <img class="bgimg" data-skin-img="night" src="assets/clay3d/bg-night.jpg" alt="다크 나이트 클레이 오피스" />
+          <img class="bgimg" data-skin-img="night" src="assets/clay3d/bg-night-ny2027.jpg" alt="새해 밤 클레이 오피스" />
           <div class="snow" id="snow" aria-hidden="true"></div>
 
           <!-- GULBI 1안 클래식 헤리티지 엠블럼 (지휘실) -->
@@ -920,9 +926,9 @@ footer .xmasline{display:block;letter-spacing:6px;margin-top:4px;color:#c9a34a;o
           <a class="pin" id="pinDrive" style="left:88.2%;top:81.5%;z-index:908" href="https://drive.google.com/drive/folders/1Iquv6Vp7wwh0plEk8N8w2x9AyWIVwpxa"
              target="_blank" rel="noopener"><span class="pe">📁</span>비서실전용함</a>
 
-          <!-- 🎄 라운지 · 크리스마스 트리 옆 BGM 핀 -->
+          <!-- 🌅 라운지 · 새해 매화나무 옆 BGM 핀 -->
           <button type="button" class="pin bgmpin" id="pinBgm" style="left:84.6%;top:27.6%;z-index:1215"
-            aria-label="라운지 BGM — 크리스마스 음악 플레이어 열기"><span class="pe">🎵</span>BGM</button>
+            aria-label="라운지 BGM — 음악 플레이어 열기"><span class="pe">🎵</span>BGM</button>
 
           <!-- 9시 쪽 · 굴비 회장실 대기실 -->
           <div class="waitroom" id="waitRoom" aria-hidden="true">
@@ -960,7 +966,7 @@ footer .xmasline{display:block;letter-spacing:6px;margin-top:4px;color:#c9a34a;o
 
       <div class="sec"><h2>구역 · 자리</h2><span>7곳</span></div>
       <div id="zoneList" class="zonelist"></div>
-      <p class="note">캐릭터를 누르면 그 요원의 3D 클레이 카드가 열려요. 캐릭터들은 데스크·회의실·라운지·자료실·현관 사이를 걸어 다니고, 수다 모드가 켜져 있으면 서로 대화를 주고받아요. 🪙 비서실정리함은 노션, 📁 비서실전용함은 구글 드라이브로 바로 열립니다. <b>9시 쪽 대기실</b>의 🚪 문을 누르면 굴비 회장실로 들어가요. 라운지 트리 옆 <b>🎵 BGM</b>을 누르면 크리스마스 재즈·캐롤이 흘러나와요. 창을 <b>— 접기</b>로 내려도 음악은 그대로 이어지고, 오른쪽 아래 미니 바의 <b>🔊 음악 재생중</b>을 누르면 다시 열리고 <b>⏹️ 정지</b>로 끌 수 있어요. <b>🎧 바로 재생 (전곡)</b>을 고르면 30초 제한 없이 전곡이 이어집니다. <b>📺 유튜브</b> 탭에선 크리스마스 재즈·벽난로 캐럴 영상을 틀고, 내 유튜브 링크도 붙여 넣을 수 있어요. <b>🎤 내 수노</b> 탭에선 비공개로 둔 내 수노 곡(🎄 CMS·🎵 제작곡)을 임베드 플레이어로 들어요.</p>
+      <p class="note">캐릭터를 누르면 그 요원의 3D 클레이 카드가 열려요. 캐릭터들은 데스크·회의실·라운지·자료실·현관 사이를 걸어 다니고, 수다 모드가 켜져 있으면 서로 대화를 주고받아요. 🪙 비서실정리함은 노션, 📁 비서실전용함은 구글 드라이브로 바로 열립니다. <b>9시 쪽 대기실</b>의 🚪 문을 누르면 굴비 회장실로 들어가요. 라운지 매화나무 옆 <b>🎵 BGM</b>을 누르면 겨울 재즈·캐럴이 흘러나와요. 창을 <b>— 접기</b>로 내려도 음악은 그대로 이어지고, 오른쪽 아래 미니 바의 <b>🔊 음악 재생중</b>을 누르면 다시 열리고 <b>⏹️ 정지</b>로 끌 수 있어요. <b>🎧 바로 재생 (전곡)</b>을 고르면 30초 제한 없이 전곡이 이어집니다. <b>📺 유튜브</b> 탭에선 겨울 재즈·벽난로 캐럴 영상을 틀고, 내 유튜브 링크도 붙여 넣을 수 있어요. <b>🎤 내 수노</b> 탭에선 비공개로 둔 내 수노 곡(🎼 CMS·🎵 제작곡)을 임베드 플레이어로 들어요.</p>
     </section>
 
     <!-- ============ 비서현황 ============ -->
@@ -1064,8 +1070,8 @@ footer .xmasline{display:block;letter-spacing:6px;margin-top:4px;color:#c9a34a;o
     </section>
   </main>
 
-  <footer>보리 · 굴비 회장님 전용 비서실 🎄<br>3D 클레이 오피스 · <span id="footStamp">—</span>
-    <span class="xmasline" aria-hidden="true">✦ 🎁 ✦ 🔔 ✦</span>
+  <footer>보리 · 굴비 회장님 전용 비서실 🎆<br>2027 새해맞이 3D 클레이 오피스 · <span id="footStamp">—</span>
+    <span class="xmasline" aria-hidden="true">✦ 🥂 ✦ ✨ ✦ 🎆 ✦</span>
   </footer>
 </div>
 
@@ -1077,7 +1083,7 @@ footer .xmasline{display:block;letter-spacing:6px;margin-top:4px;color:#c9a34a;o
       <span class="bt-ico" aria-hidden="true">🎵</span>
       <div>
         <h3 id="bgmTitle">비서실 BGM</h3>
-        <p>라운지 트리 옆에서 흘러나오는 크리스마스 음악 · 창을 접어도 계속 나와요</p>
+        <p>라운지 매화나무 옆에서 흘러나오는 겨울·연말 음악 · 창을 접어도 계속 나와요</p>
       </div>
       <div class="bgm-top-acts">
         <button type="button" class="bgm-fold" id="bgmFold" aria-label="BGM 창 접기 — 음악은 계속 재생" title="접기 — 음악은 계속 나와요">— 접기</button>
@@ -1143,14 +1149,14 @@ footer .xmasline{display:block;letter-spacing:6px;margin-top:4px;color:#c9a34a;o
       </div>
       <div class="bgmframe" id="bgmFrame"></div>
       <div class="bgm-foot">
-        <span id="bgmNow">크리스마스 재즈 · Spotify</span>
+        <span id="bgmNow">겨울 재즈 · Spotify</span>
         <a id="bgmOpenLink" href="https://open.spotify.com/playlist/37i9dQZF1DX5D4gDh3HAsM" target="_blank" rel="noopener">Spotify에서 열기 ↗</a>
       </div>
     </div>
 
     <!-- ── 모드 3 : 유튜브 ── -->
     <div class="bgm-mode" id="bgmModeYt" role="tabpanel" aria-labelledby="bgmTabYt" hidden>
-      <p class="bgm-tipbar"><span aria-hidden="true">📺</span><span>유튜브 영상으로 트는 크리스마스 음악 · 재생·일시정지는 영상 안에서 눌러 주세요</span></p>
+      <p class="bgm-tipbar"><span aria-hidden="true">📺</span><span>유튜브 영상으로 트는 겨울·연말 음악 · 재생·일시정지는 영상 안에서 눌러 주세요</span></p>
       <div class="bgm-chans" id="bgmYtChans" role="group" aria-label="유튜브 채널 선택"></div>
       <div class="bgm-mine" id="bgmYtMine" hidden>
         <div class="mine-head">
@@ -1175,7 +1181,7 @@ footer .xmasline{display:block;letter-spacing:6px;margin-top:4px;color:#c9a34a;o
       <div class="bgm-ytframe" id="bgmYtFrame"></div>
       <p class="bgm-ytnote" id="bgmYtNote">📺 영상은 유튜브에서 흘러가고, 광고는 영상 안에서 나와요</p>
       <div class="bgm-foot">
-        <span id="bgmYtNow">크리스마스 재즈 · YouTube</span>
+        <span id="bgmYtNow">겨울 재즈 · YouTube</span>
         <a id="bgmYtOpen" href="https://www.youtube.com/watch?v=84snC-C5DZM" target="_blank" rel="noopener">YouTube에서 열기 ↗</a>
       </div>
     </div>
@@ -1187,7 +1193,7 @@ footer .xmasline{display:block;letter-spacing:6px;margin-top:4px;color:#c9a34a;o
       <p class="bgm-suno-hint" id="bgmSunoHint">🎧 곡을 누르면 그 곡의 Suno 플레이어가 열려요 · 재생은 플레이어 안에서 눌러 주세요</p>
       <div class="bgm-tracks bgm-sunolist" id="bgmSunoTracks" role="group" aria-label="수노 곡 선택"></div>
       <div class="bgm-foot">
-        <span id="bgmSunoNow">🎄 CMS · 52곡</span>
+        <span id="bgmSunoNow">🎼 CMS · 52곡</span>
         <a id="bgmSunoOpen" href="https://suno.com/playlist/a9ad1447-a4a5-4407-9243-ac08f2bd33bf" target="_blank" rel="noopener">Suno에서 열기 ↗</a>
       </div>
     </div>
@@ -1243,14 +1249,14 @@ footer .xmasline{display:block;letter-spacing:6px;margin-top:4px;color:#c9a34a;o
         <div>
           <div class="ov-kicker">GULBI · CHAIRMAN'S OFFICE</div>
           <h2 id="ovTitle"> 굴비 회장실</h2>
-          <p>회장님, 오늘 챙길 <mark>4개 파트</mark>가 준비돼 있어요.</p>
+          <p>2027 새해, 회장님. 오늘 챙길 <mark>4개 파트</mark>가 준비돼 있어요.</p>
         </div>
       </div>
 
       <div class="ov-chips">
         <span class="ov-chip"><i></i>비서실 가동 중</span>
         <span class="ov-chip"><i class="warm"></i>다음 실행 <b id="ovNext">--:--</b></span>
-        <span class="ov-chip"><i class="red"></i><b id="ovXmas">D-25</b>&nbsp;크리스마스</span>
+        <span class="ov-chip"><i class="red"></i><b id="ovXmas">D-1</b>&nbsp;새해</span>
       </div>
 
       <div class="ov-grid" id="ovGrid">
@@ -1292,7 +1298,7 @@ footer .xmasline{display:block;letter-spacing:6px;margin-top:4px;color:#c9a34a;o
       <div class="ov-diorama">
         <div class="ovd-head"><span>CHAIRMAN'S OFFICE · 4 PARTS</span><span class="r">핀을 눌러 이동</span></div>
         <div class="ovd-frame" id="ovFrame">
-          <img class="ovd-img" src="assets/clay3d/chairman-office.jpg" alt="굴비 회장님 3D 클레이 회장실 디오라마 — 원목 책상 앞 의자에 앉은 회장님, 벽면 GULBI 1안 엠블럼, 크리스마스 트리와 가랜드" />
+          <img class="ovd-img" src="assets/clay3d/chairman-office-ny2027.jpg" alt="굴비 회장님 3D 클레이 회장실 디오라마 — 원목 책상 앞 의자에 앉은 회장님, 2027 금빛 현수막, 벽면 GULBI 1안 엠블럼, 금빛 매화나무와 새해 화환" />
           <a class="ovpin" data-part="notion" style="left:25%;top:34%" href="https://app.notion.com/p/425b21771aca81fc8a15c5509f2adb13" target="_blank" rel="noopener"><span class="pi">🪙</span>비서실정리함</a>
           <button type="button" class="ovpin" data-part="sched" style="left:41%;top:63%"><span class="pi">📅</span>일정·알림</button>
           <a class="ovpin" data-part="drive" style="left:72%;top:78%" href="https://drive.google.com/drive/folders/1Iquv6Vp7wwh0plEk8N8w2x9AyWIVwpxa" target="_blank" rel="noopener"><span class="pi">📁</span>비서실전용함</a>
@@ -1517,13 +1523,13 @@ footer .xmasline{display:block;letter-spacing:6px;margin-top:4px;color:#c9a34a;o
      수다 대사 — 한도 0원, 브라우저 안에서 순환
   ===================================================== */
   var CHAT = [
-    ["오늘 크리스마스까지 며칠 남았어?","D-25! 트리 전구부터 점검하자 🔔"],
+    ["오늘 새해 복 많이 받으셨어요?","회장님, 2027년도 잘 부탁드립니다 🎆"],
     ["손이 시려울 때 제일 빠른 방법은?","따뜻한 머그컵 감싸기! 홍시가 제일 잘 알아요 ☕"],
     ["문어는 다리가 몇 개게?","여덟 개! 그리고 심장이 세 개래요 🐙"],
     ["펭귄은 왜 뒤뚱뒤뚱 걸어?","몸무게 중심을 좌우로 옮기며 균형 잡는 지혜래요 🐧"],
     ["벌은 단 걸 많이 먹어도 안 쪄?","꿀벌은 먹은 걸 바로 에너지로 써 버린대요 🐝"],
     ["오늘 포인트 적립은 누가 했어?","망고가 출석·클릭 다 챙겼어요. 오늘도 0원 지출! 💰"],
-    ["크리스마스 선물 뭐가 좋을까?","따뜻한 양말 어때요? 실용은 못 이기죠 🧦"],
+    ["새해 선물 뭐가 좋을까?","따뜻한 양말 어때요? 실용은 못 이기죠 🧦"],
     ["커피 대신 차를 마시면 잠이 덜 와?","카페인이 적어서 밤에도 부담이 덜해요 🍵"],
     ["노션 정리함에 뭐가 쌓였어?","이번 주 조사 자료랑 보고서 정리해 뒀어요 📚"],
     ["눈이 오면 왜 조용해져?","눈송이가 소리를 흡수해서래요. 겨울의 방음벽 ❄️"],
@@ -1535,13 +1541,13 @@ footer .xmasline{display:block;letter-spacing:6px;margin-top:4px;color:#c9a34a;o
     ["상추는 왜 손으로 찢어 먹어?","칼에 닿으면 갈변이 빨라져서래요 🥬"],
     ["키위 껍질에도 영양이 있어?","네, 껍질에 식이섬유가 많대요. 잘 씻어서 🥝"],
     ["연말엔 로또 사는 사람 많아?","연말에 복권 판매가 확 늘어난대요. 재미로만! 🎈"],
-    ["트리 아래 선물은 누구 거야?","회장님 거요! 몰래 포장해 뒀어요 🎁"],
+    ["매화나무 아래 상자는 누구 거야?","회장님 거요! 새해 복 담아 포장해 뒀어요 🎁"],
     ["사무실이 왜 이렇게 따뜻해?","보일러 올리고 조명도 노랗게 바꿨어요 🔥"],
     ["겨울에도 물 많이 마셔야 해?","네, 갈증을 덜 느껴서 더 챙겨야 해요 💧"],
     ["오늘 작업 다 끝났어?","마감 혜택 정리까지 완료! 말풍선 확인해 봐요 ✓"],
     ["손난로 대신 좋은 게 있어?","따뜻한 주머니 속 손이 최고예요 🧤"],
-    ["산타는 왜 굴뚝으로 들어와?","옛날엔 굴뚝이 유일한 출입구였대요 🎅"],
-    ["12월 25일이 왜 크리스마스야?","예수 탄생을 기리는 날로, 온 세계가 함께 쉬는 날이 됐어요 🕯️"],
+    ["새해 첫 해돋이는 어디서 볼까?","동쪽 창가가 제일 먼저 보여요 🌅"],
+    ["1월 1일이 왜 새해 첫날이야?","온 세계가 한 해를 새로 세는 날이 됐어요 🎆"],
     ["정리함 링크 어디 있어?","자료실에 핀으로 꽂아 뒀어요. 🪙 눌러 보세요!"],
     ["오늘 몇 걸음 걸었어?","사무실만 돌아다녀서 만 보는 못 채웠어요 😅"],
     ["겨울 코트 색은 뭐가 좋아?","딥네이비! 1안 엠블럼이랑 찰떡이에요 🧥"],
@@ -1648,7 +1654,7 @@ footer .xmasline{display:block;letter-spacing:6px;margin-top:4px;color:#c9a34a;o
     ],
     /* 음악·콘텐츠 · 가사 정리 · 수노/BGM */
     gamgyul: [
-      "라운지 BGM 새로 골랐어요. 크리스마스 재즈 열 곡입니다 🎧",
+      "라운지 BGM 새로 골랐어요. 겨울 재즈 열 곡입니다 🎧",
       "가사는 한 줄씩 소리 내어 읽어 보고 다듬어요. 그래야 자연스러워요 🎤",
       "세계 소식 세 줄로 요약해 뒀어요. 커피 마시면서 보세요 🌍",
       "새 곡 만드실 때 키워드만 주세요. 제목 후보 열 개 뽑아 올게요 🎵",
@@ -1946,9 +1952,9 @@ footer .xmasline{display:block;letter-spacing:6px;margin-top:4px;color:#c9a34a;o
     {id:"hq",      em:"👑", name:"지휘실", who:"보리 실장", desc:"비서실을 총괄하는 자리. GULBI 1안 클래식 엠블럼이 걸려 있어요.", x:250, y:250},
     {id:"desks",   em:"🖥️", name:"업무 데스크 1–6", who:"망고·체리·앵두·감귤·키위·홍시", desc:"여섯 요원이 각자 소품을 두고 일하는 자리예요.", x:800, y:430},
     {id:"meet",    em:"🗂️", name:"회의실", who:"브랜드 1안·2안 검토", desc:"둥근 테이블에 모여 1안·2안을 비교하는 방. GULBI 2안 마크가 있어요.", x:1240, y:420},
-    {id:"lounge",  em:"🎄", name:"크리스마스 라운지", who:"전원 쉬는 곳", desc:"트리·소파·선물 상자. 전구가 켜진 쉼터예요. GULBI 2안 마크.", x:1150, y:240},
+    {id:"lounge",  em:"🌅", name:"새해맞이 라운지", who:"전원 쉬는 곳", desc:"금빛 매화나무·소파·선물 상자. 전구가 켜진 쉼터예요. GULBI 2안 마크.", x:1150, y:240},
     {id:"archive", em:"🪙", name:"자료실", who:"비서실정리함 · 비서실전용함", desc:"노션 정리함과 구글 드라이브 전용함 핀이 나란히 있어요.", x:1250, y:770},
-    {id:"entry",   em:"🚪", name:"현관", who:"방문 응대", desc:"리스를 건 현관. 문 위에 GULBI 2안 마크가 있어요.", x:300, y:810},
+    {id:"entry",   em:"🚪", name:"현관", who:"방문 응대", desc:"새해 화환을 건 현관. 문 위에 GULBI 2안 마크가 있어요.", x:300, y:810},
     {id:"waiting", em:"🚪", name:"회장실 대기실", who:"굴비 회장실 입장", desc:"9시 쪽 대기실. 소파에 잠시 앉았다가 문을 열면 굴비 회장실로 들어가요.", x:300, y:455}
   ];
 
@@ -1962,18 +1968,23 @@ footer .xmasline{display:block;letter-spacing:6px;margin-top:4px;color:#c9a34a;o
   var chatQueue = [];
 
   /* =====================================================
-     시계 · 크리스마스
+     시계 · 2027 새해 카운트다운
   ===================================================== */
+  var NY_YEAR = 2027, NY_GREET = "2027 새해 복 많이 받으세요";
+  function newYearDays(d){
+    var target = new Date(NY_YEAR, 0, 1, 0, 0, 0);            /* 2027-01-01 00:00 */
+    var today = new Date(d.getFullYear(), d.getMonth(), d.getDate());
+    return Math.ceil((target - today) / 86400000);
+  }
   function pad(n){ return (n < 10 ? "0" : "") + n; }
   function tickClock(){
     var d = new Date();
     $("#clockTime").textContent = pad(d.getHours()) + ":" + pad(d.getMinutes()) + ":" + pad(d.getSeconds());
     $("#clockDay").textContent = (d.getMonth()+1) + "/" + d.getDate() + " (" + WEEK_KO[d.getDay()] + ")";
-    var xmas = new Date(d.getFullYear(), 11, 25, 0, 0, 0);
-    var days = Math.ceil((xmas - new Date(d.getFullYear(), d.getMonth(), d.getDate())) / 86400000);
-    $("#xmasCount").textContent = days > 0 ? "D-" + days : (days === 0 ? "D-DAY 🎄" : "D+" + (-days));
+    var days = newYearDays(d);
+    $("#xmasCount").textContent = days > 0 ? "D-" + days : (days === 0 ? "D-DAY 🎆" : NY_GREET);
     var ovx = document.getElementById("ovXmas");
-    if (ovx) ovx.textContent = days > 0 ? "D-" + days : (days === 0 ? "D-DAY" : "D+" + (-days));
+    if (ovx) ovx.textContent = days > 0 ? "D-" + days : (days === 0 ? "D-DAY" : String(NY_YEAR));
   }
 
   /* =====================================================
@@ -1982,11 +1993,14 @@ footer .xmasline{display:block;letter-spacing:6px;margin-top:4px;color:#c9a34a;o
   var SKIN_KEY = "gulbi-clay3d-skin";
   var SKIN_MODE_KEY = "gulbi-clay3d-skin-mode";   /* "auto" | "manual" */
   var DAY_FROM = 6, NIGHT_FROM = 18;               /* 06:00–17:59 낮 · 18:00–05:59 밤 */
-  var currentSkin = "xmas", skinAuto = false;
+  var currentSkin = "newyear", skinAuto = false;
+  var SKIN_LABEL = { newyear:"새해맞이", pastel:"파스텔 클레이", night:"새해 밤" };
+  /* 기존 저장값 호환: 예전 "xmas" 는 새해맞이(newyear) 스킨으로 이어 받는다 */
+  function normalizeSkin(s){ return s === "xmas" ? "newyear" : s; }
 
   function skinByHour(h){
     h = (typeof h === "number") ? h : new Date().getHours();
-    return (h >= DAY_FROM && h < NIGHT_FROM) ? "xmas" : "night";
+    return (h >= DAY_FROM && h < NIGHT_FROM) ? "newyear" : "night";
   }
   function bandName(skin){ return skin === "night" ? "밤" : "낮"; }
 
@@ -2008,8 +2022,8 @@ footer .xmasline{display:block;letter-spacing:6px;margin-top:4px;color:#c9a34a;o
       ab.classList.toggle("on", skinAuto);
       ab.setAttribute("aria-pressed", skinAuto ? "true" : "false");
       ab.title = skinAuto
-        ? "자동 모드 · 지금은 " + bandName(skin) + "이라 " + (skin === "night" ? "다크 나이트" : "크리스마스") + " 스킨이에요"
-        : "누르면 지금 시간대(" + bandName(skinByHour()) + ") 스킨으로 자동 전환해요";
+        ? "자동 모드 · 지금은 " + bandName(skin) + "이라 " + (SKIN_LABEL[skin] || skin) + " 스킨이에요"
+        : "누르면 지금 시간대(" + bandName(skinByHour()) + ") 스킨으로 자동 전환해요 (06:00~17:59 새해맞이 · 18:00~05:59 새해 밤)";
     }
     var band = document.getElementById("autoBand");
     if (band){
@@ -2045,20 +2059,29 @@ footer .xmasline{display:block;letter-spacing:6px;margin-top:4px;color:#c9a34a;o
     var mode = null, saved = null;
     try { mode = localStorage.getItem(SKIN_MODE_KEY); saved = localStorage.getItem(SKIN_KEY); } catch(e){}
     if (mode === "auto"){ applyAuto(); return; }
-    if (saved === "xmas" || saved === "pastel" || saved === "night"){ setSkin(saved, { auto: false }); return; }
-    setSkin("xmas", { auto: false });
+    saved = normalizeSkin(saved);
+    if (saved === "newyear" || saved === "pastel" || saved === "night"){ setSkin(saved, { auto: false }); return; }
+    setSkin("newyear", { auto: false });
   })();
 
   /* =====================================================
-     눈
+     새해 반짝이 (샴페인 골드 · 크림 · 연한 코랄 꽃가루/bokeh)
   ===================================================== */
   (function snow(){
-    var box = $("#snow"), n = 26, html = "";
+    var box = $("#snow"), n = 30, html = "";
+    var PAL = [
+      { c: "#f6d98a", g: "rgba(246,217,138,.65)" },   /* champagne gold */
+      { c: "#fff1c9", g: "rgba(255,241,201,.60)" },   /* cream */
+      { c: "#ffb59a", g: "rgba(255,181,154,.55)" },   /* soft coral */
+      { c: "#e8c15a", g: "rgba(232,193,90,.55)" }     /* amber gold */
+    ];
     for (var i = 0; i < n; i++){
-      var size = (2.5 + Math.random() * 5).toFixed(1);
-      html += '<span class="flake" style="left:' + (Math.random()*100).toFixed(1) + '%;width:' + size + 'px;height:' + size +
-        'px;opacity:' + (.25 + Math.random()*.55).toFixed(2) + ';animation-duration:' + (11 + Math.random()*14).toFixed(1) +
-        's;animation-delay:-' + (Math.random()*20).toFixed(1) + 's"></span>';
+      var size = (3 + Math.random() * 5).toFixed(1);
+      var p = PAL[i % PAL.length];
+      var sq = (i % 3 === 0) ? " sq" : "";            /* 1/3 은 반짝이 꽃가루(사각) */
+      html += '<span class="flake' + sq + '" style="left:' + (Math.random()*100).toFixed(1) + '%;width:' + size + 'px;height:' + size +
+        'px;--fc:' + p.c + ';--fg:' + p.g + ';opacity:' + (.25 + Math.random()*.55).toFixed(2) + ';animation-duration:' + (13 + Math.random()*15).toFixed(1) +
+        's;animation-delay:-' + (Math.random()*24).toFixed(1) + 's"></span>';
     }
     box.innerHTML = html;
   })();
@@ -3182,22 +3205,22 @@ footer .xmasline{display:block;letter-spacing:6px;margin-top:4px;color:#c9a34a;o
      🎵 BGM — 스포티파이 공식 플레이리스트 미니 플레이어
   ===================================================== */
   var BGM_LIST = [
-    {key:"jazz",  chip:"🎷 크리스마스 재즈", name:"크리스마스 재즈", id:"37i9dQZF1DX5D4gDh3HAsM"},
-    {key:"carol", chip:"🎄 크리스마스 캐롤", name:"크리스마스 캐롤", id:"37i9dQZF1DX6R7QUWePReA"},
+    {key:"jazz",  chip:"🎷 겨울 재즈", name:"겨울 재즈", id:"37i9dQZF1DX5D4gDh3HAsM"},
+    {key:"carol", chip:"🕯️ 겨울 캐럴", name:"겨울 캐럴", id:"37i9dQZF1DX6R7QUWePReA"},
     {key:"cozy",  chip:"☕ 코지 피아노",     name:"코지 피아노",     id:"37i9dQZF1DXbPHTEEyQ6Hv"},
     {key:"mine",  chip:"⭐ 내 플레이리스트", name:"내 플레이리스트", custom:true}
   ];
   /* 📺 유튜브 채널 — 임베드 재생이 확인된 영상만 넣는다 (사내 페이지에서 실측: 썸네일·재생 버튼 정상) */
   var YT_LIST = [
-    {key:"jazz",  chip:"🎷 크리스마스 재즈", name:"크리스마스 재즈", meta:"We Wish You a Jazzy Christmas · 1시간", id:"84snC-C5DZM"},
+    {key:"jazz",  chip:"🎷 겨울 재즈", name:"겨울 재즈", meta:"We Wish You a Jazzy Christmas · 1시간", id:"84snC-C5DZM"},
     {key:"fire",  chip:"🔥 벽난로 캐롤",     name:"벽난로 캐롤",     meta:"4K 벽난로 + 캐럴 · 2시간",            id:"iGwawktAMRg"},
     {key:"mine",  chip:"⭐ 내 유튜브 링크",   name:"내 유튜브 링크", custom:true}
   ];
   /* 🎤 내 수노 — 사용자 Suno 계정(gyeonin)의 비공개 플레이리스트 곡 목록 (2026-12-01 07:20~07:30 라이브 재조회 · 브라우저 세션)
-     · 🎄 CMS 52곡 / 🎵 제작곡 170곡 · 성가는 사용자 지시로 제외
+     · 🎼 CMS 52곡 / 🎵 제작곡 170곡 · 성가는 사용자 지시로 제외
      · Suno 쪽 곡·플레이리스트 공개 설정은 절대 바꾸지 않는다. 여기서는 임베드·링크로만 연결한다. */
   var SUNO_LIST = [
-    {key:"cms", name:"CMS", emoji:"🎄", playlist:"a9ad1447-a4a5-4407-9243-ac08f2bd33bf", songs:[
+    {key:"cms", name:"CMS", emoji:"🎼", playlist:"a9ad1447-a4a5-4407-9243-ac08f2bd33bf", songs:[
       {title:"주님의영광2", id:"2fcb87b6-3b12-4458-befd-b842854d42ef", len:"5:08", styles:"Cinematic"},
       {title:"주님의영광", id:"0e2103b6-14ff-4018-be54-62f7266c6dc0", len:"4:22", styles:"Cinematic"},
       {title:"십자가를 통해 드리는 감사 ii", id:"19987c39-b455-4a7c-b54e-45371187edbd", len:"5:58", styles:"Cinematic"},
